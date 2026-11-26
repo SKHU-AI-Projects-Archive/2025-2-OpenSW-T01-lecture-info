@@ -26,9 +26,8 @@ RUN pip3 install torch torchvision --index-url https://download.pytorch.org/whl/
 # 6. 애플리케이션 코드 복사
 COPY . .
 
-# 7. 포트 노출 (FastAPI: 8000, Streamlit: 8501)
+# 7. FastAPI에서 웹 화면과 API 제공
 EXPOSE 8000
-EXPOSE 8501
 
 # 8. 시작 스크립트 실행
 COPY start.sh /start.sh

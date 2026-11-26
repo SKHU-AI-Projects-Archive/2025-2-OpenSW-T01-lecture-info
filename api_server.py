@@ -1,11 +1,17 @@
-from fastapi import FastAPI
-from fastapi import Request
+import os
 from contextlib import asynccontextmanager
+from pathlib import Path
+
+import uvicorn
+from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
 
 from utils.chatbot import init_chatbot, chatbot
-from pydantic import BaseModel
-import uvicorn
-import os
+from utils.course_catalog import Course, load_courses
+
+WEB_DIR = Path(__file__).resolve().parent / "web"
 
 # ------------------ ⭐ Lifespan 정의 ⭐ ------------------
 @asynccontextmanager
@@ -19,6 +25,17 @@ async def lifespan(app: FastAPI):
 
 # lifespan 적용된 FastAPI 인스턴스 생성
 app = FastAPI(lifespan=lifespan)
+app.mount("/assets", StaticFiles(directory=WEB_DIR / "assets"), name="assets")
+
+
+@app.get("/", include_in_schema=False)
+def show_frontend():
+    return FileResponse(WEB_DIR / "index.html")
+
+
+@app.get("/api/courses", response_model=list[Course])
+def list_courses():
+    return load_courses()
 
 # ------------------ API ------------------
 class ChatRequest(BaseModel):

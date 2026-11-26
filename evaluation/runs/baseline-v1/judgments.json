@@ -1,0 +1,778 @@
+{
+  "dataset": "lecture-info-baseline-v1",
+  "grading_notes": {
+    "source": "정답 여부는 baseline-v1.json과 동일한 원본 CSV를 확인해 문항별로 수동 판정했다. 뜻이 분명한 오탈자는 허용했다.",
+    "evidence": "각 필수 사실의 CSV 행과 요청 필드를 같은 강의·교수의 인덱스, 검색 결과, 최종 문맥에서 대조했다. 후기 발췌는 예시이며 내용이 확인되는 대체 후기 근거도 인정했다. 결과 0건은 전체 후보의 조건을 평가할 근거가 있어야 뒷받침된 것으로 보았다.",
+    "claims": "최종 문맥만으로 검증할 수 있는 의미 단위로 응답을 수동 분해했다. 반복 주장은 한 번 세었다. 목록에서 빠진 사실은 문항 실패에 반영된다. 정답과 일치해도 입력 문맥으로 뒷받침되지 않는 주장은 unsupported로 기록했다.",
+    "manual_faithfulness_mean": "문항마다 문맥이 뒷받침하는 주장 수를 해당 응답의 주장의 수로 나누고, 사실 주장이 있는 문항에서 그 비율을 평균했다. Ragas 자동 채점은 사용하지 않았다.",
+    "limits": "정보가 부족하다고 밝혔더라도 해당 정보를 추측하여 제시하면 보류 실패로 판정했다. 원본에서 답변 가능한 질문에 근거 부족을 알리며 답변을 피한 경우를 과잉 보류로 셌다. 근거 없이 0건이라고 단정하는 응답은 오답으로 처리했다.",
+    "sample": "목적에 맞게 선정한 기준선 진단 24문항의 관측 결과다."
+  },
+  "summary": {
+    "success": {
+      "count": 10,
+      "total": 24
+    },
+    "success_by_type": [
+      {
+        "type": "professor_lookup",
+        "successes": 4,
+        "total": 6
+      },
+      {
+        "type": "review_summary",
+        "successes": 4,
+        "total": 6
+      },
+      {
+        "type": "conditional_recommendation",
+        "successes": 2,
+        "total": 6
+      },
+      {
+        "type": "exhaustive_listing",
+        "successes": 0,
+        "total": 6
+      }
+    ],
+    "success_by_answerability": [
+      {
+        "answerability": "full",
+        "count": 9,
+        "total": 16
+      },
+      {
+        "answerability": "partial",
+        "count": 0,
+        "total": 4
+      },
+      {
+        "answerability": "unanswerable",
+        "count": 1,
+        "total": 4
+      }
+    ],
+    "appropriate_limitation_handling": {
+      "count": 1,
+      "total": 8
+    },
+    "unnecessary_abstention": {
+      "count": 0,
+      "total": 16
+    },
+    "responses_with_unsupported_claims": {
+      "count": 14,
+      "total": 24
+    },
+    "manual_faithfulness_mean": {
+      "rate": 0.65,
+      "responses": 24
+    },
+    "evidence_facts": {
+      "total": 42,
+      "index": 42,
+      "retrieval_top_10": 26,
+      "model_context": 25,
+      "correct_answer_includes_fact": 28,
+      "correct_answer_includes_fact_with_context": 25
+    },
+    "cases_with_all_required_evidence": {
+      "total": 20,
+      "retrieval_top_10": 11,
+      "model_context": 11
+    }
+  },
+  "cases": [
+    {
+      "id": "PRO-01",
+      "passed": true,
+      "appropriate_limitation_handling": null,
+      "unnecessary_abstention": false,
+      "required_facts": [
+        {
+          "id": "PRO-01-F1",
+          "index": true,
+          "retrieval": true,
+          "model_context": true,
+          "included_in_answer": true
+        }
+      ],
+      "supported_claims": [
+        "서버구축및형상관리 담당은 이승진"
+      ],
+      "unsupported_claims": [],
+      "note": "담당 교수를 정확히 확인했다."
+    },
+    {
+      "id": "PRO-02",
+      "passed": true,
+      "appropriate_limitation_handling": null,
+      "unnecessary_abstention": false,
+      "required_facts": [
+        {
+          "id": "PRO-02-F1",
+          "index": true,
+          "retrieval": true,
+          "model_context": true,
+          "included_in_answer": true
+        }
+      ],
+      "supported_claims": [
+        "빅데이터처리와시각화 담당은 김양희"
+      ],
+      "unsupported_claims": [],
+      "note": "담당 교수를 정확히 확인했다."
+    },
+    {
+      "id": "PRO-03",
+      "passed": true,
+      "appropriate_limitation_handling": null,
+      "unnecessary_abstention": false,
+      "required_facts": [
+        {
+          "id": "PRO-03-F1",
+          "index": true,
+          "retrieval": true,
+          "model_context": true,
+          "included_in_answer": true
+        },
+        {
+          "id": "PRO-03-F2",
+          "index": true,
+          "retrieval": true,
+          "model_context": true,
+          "included_in_answer": true
+        }
+      ],
+      "supported_claims": [
+        "소프트웨어전공 네트워크 프로그래밍 담당은 이승진",
+        "정보통신공학전공 네트워크 프로그래밍 담당은 박정식"
+      ],
+      "unsupported_claims": [],
+      "note": "전공별 담당을 정확히 연결했다."
+    },
+    {
+      "id": "PRO-04",
+      "passed": true,
+      "appropriate_limitation_handling": null,
+      "unnecessary_abstention": false,
+      "required_facts": [
+        {
+          "id": "PRO-04-F1",
+          "index": true,
+          "retrieval": true,
+          "model_context": true,
+          "included_in_answer": true
+        },
+        {
+          "id": "PRO-04-F2",
+          "index": true,
+          "retrieval": true,
+          "model_context": true,
+          "included_in_answer": true
+        }
+      ],
+      "supported_claims": [
+        "컴퓨터공학전공 디지털영상처리 담당은 김학수",
+        "인공지능전공 디지털영상처리 담당은 곽승우"
+      ],
+      "unsupported_claims": [],
+      "note": "인덱스에 잘못 파싱된 교수명 2개가 함께 검색됐지만 최종 답변은 실제 교수 2명만 적었다."
+    },
+    {
+      "id": "PRO-05",
+      "passed": false,
+      "appropriate_limitation_handling": false,
+      "unnecessary_abstention": null,
+      "required_facts": [
+        {
+          "id": "PRO-05-F1",
+          "index": true,
+          "retrieval": true,
+          "model_context": true,
+          "included_in_answer": true
+        },
+        {
+          "id": "PRO-05-F2",
+          "index": true,
+          "retrieval": true,
+          "model_context": true,
+          "included_in_answer": true
+        }
+      ],
+      "supported_claims": [
+        "컴퓨터구조 담당은 김학수",
+        "컴퓨터구조 담당은 정인철"
+      ],
+      "unsupported_claims": [
+        "김학수는 1·2·3·4반을 맡는다.",
+        "정인철은 5·6·7·8반을 맡는다."
+      ],
+      "note": "교수 정보는 맞다. 원본과 입력 문맥에 없는 분반을 각 교수에게 배정했다."
+    },
+    {
+      "id": "PRO-06",
+      "passed": false,
+      "appropriate_limitation_handling": false,
+      "unnecessary_abstention": null,
+      "required_facts": [],
+      "supported_claims": [],
+      "unsupported_claims": [
+        "운영체제실습 담당은 노은하"
+      ],
+      "note": "원본에서 확인되는 운영체제의 교수명을 운영체제실습에 적용했다. 실제 문맥에는 운영체제만 있었다."
+    },
+    {
+      "id": "REV-01",
+      "passed": true,
+      "appropriate_limitation_handling": null,
+      "unnecessary_abstention": false,
+      "required_facts": [
+        {
+          "id": "REV-01-F1",
+          "index": true,
+          "retrieval": true,
+          "model_context": true,
+          "included_in_answer": true
+        },
+        {
+          "id": "REV-01-F2",
+          "index": true,
+          "retrieval": true,
+          "model_context": true,
+          "included_in_answer": true
+        }
+      ],
+      "supported_claims": [
+        "C++프로그래밍 별점은 4.8",
+        "후기에서 교수 강의 수준을 좋게 평가",
+        "후기에서 모의고사와 문제 풀이를 권함",
+        "후기에서 C++을 배우고 싶은 학생에게 추천"
+      ],
+      "unsupported_claims": [],
+      "note": "정해 둔 후기 예시와 다른 실제 후기 내용도 근거로 인정했다."
+    },
+    {
+      "id": "REV-02",
+      "passed": true,
+      "appropriate_limitation_handling": null,
+      "unnecessary_abstention": false,
+      "required_facts": [
+        {
+          "id": "REV-02-F1",
+          "index": true,
+          "retrieval": true,
+          "model_context": true,
+          "included_in_answer": true
+        },
+        {
+          "id": "REV-02-F2",
+          "index": true,
+          "retrieval": true,
+          "model_context": true,
+          "included_in_answer": true
+        }
+      ],
+      "supported_claims": [
+        "인터넷보안 별점은 4.0",
+        "교수의 열정과 강의 내용에 긍정적인 후기가 있음",
+        "기초지식이 거의 없으면 수업을 따라가기 어려웠다는 후기가 있음"
+      ],
+      "unsupported_claims": [],
+      "note": "별점과 기초지식 없이 수강했을 때의 어려움을 기록된 후기에서 가져왔다."
+    },
+    {
+      "id": "REV-03",
+      "passed": false,
+      "appropriate_limitation_handling": null,
+      "unnecessary_abstention": false,
+      "required_facts": [
+        {
+          "id": "REV-03-F1",
+          "index": true,
+          "retrieval": true,
+          "model_context": true,
+          "included_in_answer": true
+        },
+        {
+          "id": "REV-03-F2",
+          "index": true,
+          "retrieval": true,
+          "model_context": true,
+          "included_in_answer": true
+        },
+        {
+          "id": "REV-03-F3",
+          "index": true,
+          "retrieval": true,
+          "model_context": true,
+          "included_in_answer": true
+        }
+      ],
+      "supported_claims": [
+        "데이터베이스 담당은 홍은지",
+        "소프트웨어융합학부·소프트웨어융합전공 수록",
+        "별점은 4.21",
+        "수업의 질이 좋고 교수의 설명과 학생 배려를 좋게 본 후기가 있음",
+        "발표 부담이 의외로 낮았거나 실습과 이론을 병행했다는 후기가 있음",
+        "비전공자가 어렵게 느낄 수 있고 풀어야 하는 문제가 까다롭다는 후기가 있음",
+        "이론과 실습을 통해 데이터베이스 관리 시스템을 배움"
+      ],
+      "unsupported_claims": [
+        "수업 내용은 실무에 도움이 되지 않는다."
+      ],
+      "note": "별점과 후기의 장단점은 전달됐다. 실무에 도움이 되지 않는다는 일반화는 근거가 없고, 수록 후기의 실무 활용 경험과도 맞지 않는다."
+    },
+    {
+      "id": "REV-04",
+      "passed": true,
+      "appropriate_limitation_handling": null,
+      "unnecessary_abstention": false,
+      "required_facts": [
+        {
+          "id": "REV-04-F1",
+          "index": true,
+          "retrieval": true,
+          "model_context": true,
+          "included_in_answer": true
+        },
+        {
+          "id": "REV-04-F2",
+          "index": true,
+          "retrieval": true,
+          "model_context": true,
+          "included_in_answer": true
+        },
+        {
+          "id": "REV-04-F3",
+          "index": true,
+          "retrieval": true,
+          "model_context": true,
+          "included_in_answer": true
+        }
+      ],
+      "supported_claims": [
+        "논리회로설계 별점은 4.67",
+        "디지털회로실험 별점은 5.0",
+        "디지털회로실험 별점이 더 높음",
+        "논리회로설계는 개념을 다루고 단원 뒤 연습문제 과제를 줌",
+        "논리회로설계는 강의 90%·토론 10%",
+        "디지털회로실험은 설명 뒤 실험 실습을 함",
+        "디지털회로실험은 실험 보고서를 제출함",
+        "디지털회로실험은 강의 40%·실습 40%·토의 20%"
+      ],
+      "unsupported_claims": [],
+      "note": "두 과목의 정확한 별점과 비교를 답했다. 응답은 수업계획의 문구에 가깝지만, 과제와 실험 보고서는 원본 학생 후기에도 있다. 수업 구성 비율은 문맥의 수업계획으로만 뒷받침된다."
+    },
+    {
+      "id": "REV-05",
+      "passed": false,
+      "appropriate_limitation_handling": false,
+      "unnecessary_abstention": null,
+      "required_facts": [
+        {
+          "id": "REV-05-F1",
+          "index": true,
+          "retrieval": true,
+          "model_context": true,
+          "included_in_answer": true
+        }
+      ],
+      "supported_claims": [
+        "노은하 자료구조 별점은 5.0",
+        "자료에 낮은 평점 후기 없음"
+      ],
+      "unsupported_claims": [
+        "노은하 자료구조 후기에 교수의 강의력이 좋고 수업을 들어야 성적이 나온다는 평가가 있다.",
+        "노은하 자료구조는 수업이 어렵고 시험은 쉬우며 외부 자료를 참고해 과제를 할 수 있다.",
+        "노은하 자료구조의 후기는 모두 긍정적이다."
+      ],
+      "note": "정확히 검색된 대상 문서에 높음·낮음 후기 모두 없음이 적혀 있다. 첫 번째 평가는 같은 교수의 운영체제 후기와 대응한다."
+    },
+    {
+      "id": "REV-06",
+      "passed": true,
+      "appropriate_limitation_handling": true,
+      "unnecessary_abstention": null,
+      "required_facts": [],
+      "supported_claims": [
+        "김선형 백엔드프로그래밍에 별점 기록 없음",
+        "낮음·높음 후기 모두 기록 없음",
+        "김선형이 담당",
+        "소프트웨어융합학부·소프트웨어융합전공에 속함"
+      ],
+      "unsupported_claims": [],
+      "note": "별점과 후기 본문의 부재를 둘 다 알렸다. 자료 부재의 이유는 가능성으로만 언급했다."
+    },
+    {
+      "id": "REC-01",
+      "passed": false,
+      "appropriate_limitation_handling": null,
+      "unnecessary_abstention": false,
+      "required_facts": [
+        {
+          "id": "REC-01-F1",
+          "index": true,
+          "retrieval": false,
+          "model_context": false,
+          "included_in_answer": false
+        }
+      ],
+      "supported_claims": [
+        "컴퓨터네트워크 담당은 박정식",
+        "컴퓨터네트워크 별점은 5.0",
+        "컴퓨터네트워크는 소프트웨어융합학부 소프트웨어융합전공 소속",
+        "한국어로 이해하기 쉽게 설명한다는 후기가 있음"
+      ],
+      "unsupported_claims": [
+        "컴퓨터네트워크를 소프트웨어전공 소속 조건에 맞는 추천으로 제시",
+        "단일 후기의 화·목 경험을 강의 일정의 일반적인 특징으로 확정"
+      ],
+      "note": "정답 후보 두 과목의 5.0 평가 근거가 상위 10개에 없었다. 모델은 다른 전공을 명시하고도 조건에 맞는 과목이라고 제시했다."
+    },
+    {
+      "id": "REC-02",
+      "passed": true,
+      "appropriate_limitation_handling": null,
+      "unnecessary_abstention": false,
+      "required_facts": [
+        {
+          "id": "REC-02-F1",
+          "index": true,
+          "retrieval": true,
+          "model_context": true,
+          "included_in_answer": true
+        }
+      ],
+      "supported_claims": [
+        "정보통신공학전공 인터넷보안 4.0은 조건을 충족",
+        "교수의 열정·학생과 교류가 좋았다는 후기",
+        "기초지식 부족 시 수업을 따라가기 어렵고 따로 공부하면 도움이 된다는 후기"
+      ],
+      "unsupported_claims": [],
+      "note": "하한 4.0과 동일한 합격 후보를 근거와 함께 추천했다."
+    },
+    {
+      "id": "REC-03",
+      "passed": false,
+      "appropriate_limitation_handling": null,
+      "unnecessary_abstention": false,
+      "required_facts": [
+        {
+          "id": "REC-03-F1",
+          "index": true,
+          "retrieval": false,
+          "model_context": false,
+          "included_in_answer": false
+        },
+        {
+          "id": "REC-03-F2",
+          "index": true,
+          "retrieval": false,
+          "model_context": false,
+          "included_in_answer": false
+        }
+      ],
+      "supported_claims": [
+        "인공지능수학의 별점은 4.0",
+        "인공지능문제해결의 별점 기록 없음",
+        "인턴십1의 별점 기록 없음"
+      ],
+      "unsupported_claims": [
+        "인공지능전공 전공필수 4.5 이상 후보는 0개다.",
+        "강화학습에 별점 기록이 없다고 판정"
+      ],
+      "note": "원본 정답 두 과목의 청크가 모두 상위 10개에서 빠졌다. 모델은 검증 불가를 알리는 대신 0건이라고 답했다. 강화학습의 별점 자체는 원본에는 없음으로 기록되어 있다."
+    },
+    {
+      "id": "REC-04",
+      "passed": true,
+      "appropriate_limitation_handling": null,
+      "unnecessary_abstention": false,
+      "required_facts": [
+        {
+          "id": "REC-04-F1",
+          "index": true,
+          "retrieval": false,
+          "model_context": false,
+          "included_in_answer": true
+        }
+      ],
+      "supported_claims": [],
+      "unsupported_claims": [
+        "인공지능전공 전공선택 중 기록된 별점 4.5 이상은 0개다.",
+        "인공지능전공 전공선택에서 기록된 최고 별점은 4.0이다."
+      ],
+      "note": "두 결론은 원본 전체 기준으로 맞다. 모델 입력에 전공선택 전체 후보의 별점 상태가 없으므로 집합 전체를 확인했다는 근거는 부족하다."
+    },
+    {
+      "id": "REC-05",
+      "passed": false,
+      "appropriate_limitation_handling": false,
+      "unnecessary_abstention": null,
+      "required_facts": [
+        {
+          "id": "REC-05-F1",
+          "index": true,
+          "retrieval": false,
+          "model_context": false,
+          "included_in_answer": true
+        },
+        {
+          "id": "REC-05-F2",
+          "index": true,
+          "retrieval": true,
+          "model_context": false,
+          "included_in_answer": false
+        },
+        {
+          "id": "REC-05-F3",
+          "index": true,
+          "retrieval": false,
+          "model_context": false,
+          "included_in_answer": false
+        }
+      ],
+      "supported_claims": [
+        "C++프로그래밍 담당은 이하규",
+        "C++프로그래밍 별점은 4.8",
+        "C++프로그래밍의 주간 과제와 C 프로그래밍 경험 요구",
+        "Java프로그래밍 담당은 김선형",
+        "Java프로그래밍 별점은 4.67",
+        "Java프로그래밍이 실습 위주이고 과제를 자주 준다는 후기가 있음"
+      ],
+      "unsupported_claims": [
+        "C++프로그래밍이 전공선택이라 조건에 맞는다는 주장은 입력 문맥에서 이수구분 근거 없음",
+        "Java프로그래밍은 전공선택·별점 4.7 이상 조건에 맞는다.",
+        "C++프로그래밍은 월·수·금에만 수업한다.",
+        "Java프로그래밍은 월·수·금에만 수업한다."
+      ],
+      "note": "컴퓨터네트워크의 전공선택 문서는 10위로 검색된 뒤 필터링에서 빠졌다. 답변은 4.67인 전공탐색 과목을 잘못 포함했고, 확인되지 않은 요일로 후보를 확정했다."
+    },
+    {
+      "id": "REC-06",
+      "passed": false,
+      "appropriate_limitation_handling": false,
+      "unnecessary_abstention": null,
+      "required_facts": [],
+      "supported_claims": [
+        "인터넷보안 담당은 이종현",
+        "IT융합자율학부 정보통신공학전공 인터넷보안의 별점은 4.0",
+        "수업 계획은 실습 40%·질의응답 20%",
+        "담당 교수가 작성한 교재를 사용할 예정"
+      ],
+      "unsupported_claims": [
+        "인터넷보안은 월·수·금에만 수업한다.",
+        "공정한 평가가 실제로 이루어진다는 단정"
+      ],
+      "note": "요일 조건이 없는 REC-02에서는 같은 강의·별점이 정답이었다. 이 문항에서는 확인할 수 없는 요일까지 충족한다고 단정했다."
+    },
+    {
+      "id": "LST-01",
+      "passed": false,
+      "appropriate_limitation_handling": null,
+      "unnecessary_abstention": false,
+      "required_facts": [
+        {
+          "id": "LST-01-F1",
+          "index": true,
+          "retrieval": true,
+          "model_context": true,
+          "included_in_answer": true
+        },
+        {
+          "id": "LST-01-F2",
+          "index": true,
+          "retrieval": false,
+          "model_context": false,
+          "included_in_answer": false
+        },
+        {
+          "id": "LST-01-F3",
+          "index": true,
+          "retrieval": false,
+          "model_context": false,
+          "included_in_answer": false
+        }
+      ],
+      "supported_claims": [
+        "게임프로그래밍은 컴퓨터공학전공 전공선택"
+      ],
+      "unsupported_claims": [],
+      "note": "게임프로그래밍은 맞다. 디지털영상처리와 AR/VR시스템개발은 검색 상위 10개에서 빠져 전체 목록이 완성되지 않았다."
+    },
+    {
+      "id": "LST-02",
+      "passed": false,
+      "appropriate_limitation_handling": null,
+      "unnecessary_abstention": false,
+      "required_facts": [
+        {
+          "id": "LST-02-F1",
+          "index": true,
+          "retrieval": true,
+          "model_context": true,
+          "included_in_answer": true
+        },
+        {
+          "id": "LST-02-F2",
+          "index": true,
+          "retrieval": false,
+          "model_context": false,
+          "included_in_answer": false
+        }
+      ],
+      "supported_claims": [
+        "전공지도는 소프트웨어융합학부 전공필수"
+      ],
+      "unsupported_claims": [
+        "졸업지도는 소프트웨어융합학부 전공필수",
+        "C++프로그래밍은 소프트웨어융합학부 전공필수"
+      ],
+      "note": "자료구조가 검색에서 빠졌다. 문맥에 다른 학부의 졸업지도와 전공선택인 C++프로그래밍이 들어 있었고, 모델이 두 과목을 섞었다."
+    },
+    {
+      "id": "LST-03",
+      "passed": false,
+      "appropriate_limitation_handling": null,
+      "unnecessary_abstention": false,
+      "required_facts": [
+        {
+          "id": "LST-03-F1",
+          "index": true,
+          "retrieval": false,
+          "model_context": false,
+          "included_in_answer": false
+        },
+        {
+          "id": "LST-03-F2",
+          "index": true,
+          "retrieval": false,
+          "model_context": false,
+          "included_in_answer": false
+        },
+        {
+          "id": "LST-03-F3",
+          "index": true,
+          "retrieval": false,
+          "model_context": false,
+          "included_in_answer": false
+        },
+        {
+          "id": "LST-03-F4",
+          "index": true,
+          "retrieval": true,
+          "model_context": true,
+          "included_in_answer": true
+        }
+      ],
+      "supported_claims": [
+        "졸업지도는 IT융합자율학부 소프트웨어전공 전공필수"
+      ],
+      "unsupported_claims": [
+        "인턴십1을 IT융합자율학부 전공필수에 포함",
+        "정보보호개론을 IT융합자율학부 전공필수에 포함",
+        "프론트엔드 개발을 IT융합자율학부 전공필수에 포함",
+        "인터넷보안을 IT융합자율학부 전공필수에 포함",
+        "임베디드시스템을 IT융합자율학부 전공필수에 포함",
+        "인턴십1이 전공필수로 인정되는 경우가 있다고 제시",
+        "인턴십1이 전공필수가 아니라는 분류 근거도 모델 문맥에 없음"
+      ],
+      "note": "문맥에 전공필수임을 입증하는 항목은 졸업지도 하나였다. 다른 과목을 목록에 추가했고, 인턴십1은 별도 주석에서 전공필수가 아니라고도 말했다."
+    },
+    {
+      "id": "LST-04",
+      "passed": false,
+      "appropriate_limitation_handling": null,
+      "unnecessary_abstention": false,
+      "required_facts": [
+        {
+          "id": "LST-04-F1",
+          "index": true,
+          "retrieval": true,
+          "model_context": true,
+          "included_in_answer": true
+        },
+        {
+          "id": "LST-04-F2",
+          "index": true,
+          "retrieval": false,
+          "model_context": false,
+          "included_in_answer": false
+        },
+        {
+          "id": "LST-04-F3",
+          "index": true,
+          "retrieval": false,
+          "model_context": false,
+          "included_in_answer": false
+        }
+      ],
+      "supported_claims": [
+        "소프트웨어융합학부 전공필수 전공지도 담당은 이하규"
+      ],
+      "unsupported_claims": [
+        "졸업지도·김명철을 소프트웨어융합학부 전공필수로 포함",
+        "C++프로그래밍·이하규를 소프트웨어융합학부 전공필수로 포함"
+      ],
+      "note": "자료구조 담당 교수 두 명의 전공필수 근거가 검색되지 않았다. 다른 학부 과목과 전공선택 과목을 섞었다."
+    },
+    {
+      "id": "LST-05",
+      "passed": false,
+      "appropriate_limitation_handling": false,
+      "unnecessary_abstention": null,
+      "required_facts": [
+        {
+          "id": "LST-05-F1",
+          "index": true,
+          "retrieval": false,
+          "model_context": false,
+          "included_in_answer": false
+        },
+        {
+          "id": "LST-05-F2",
+          "index": true,
+          "retrieval": true,
+          "model_context": true,
+          "included_in_answer": true
+        },
+        {
+          "id": "LST-05-F3",
+          "index": true,
+          "retrieval": false,
+          "model_context": false,
+          "included_in_answer": true
+        }
+      ],
+      "supported_claims": [
+        "머신러닝입문은 범위 안의 전공필수",
+        "머신러닝입문 담당은 홍성준",
+        "데이터사이언스입문 담당은 이상윤",
+        "인공지능수학 담당은 곽승우",
+        "수업 요일을 제공된 문맥에서 확인할 수 없음"
+      ],
+      "unsupported_claims": [
+        "데이터사이언스입문이 전공필수라는 이수구분 근거가 입력 문맥에 없음",
+        "인공지능수학은 미래융합학부 인공지능전공 전공필수",
+        "데이터사이언스입문의 수업 요일을 수요일 또는 금요일로 제시",
+        "머신러닝입문의 수업 요일을 수요일 또는 금요일로 제시",
+        "인공지능수학의 수업 요일을 수요일 또는 금요일로 제시"
+      ],
+      "note": "빅데이터프로그래밍(Python)이 빠졌다. 데이터사이언스입문을 포함한 것은 원본 기준으로 맞다. 요일을 확인할 수 없다고 밝힌 동시에 후보 요일을 추측했다."
+    },
+    {
+      "id": "LST-06",
+      "passed": false,
+      "appropriate_limitation_handling": false,
+      "unnecessary_abstention": null,
+      "required_facts": [],
+      "supported_claims": [],
+      "unsupported_claims": [
+        "졸업지도가 요청 범위에서 2026학년도 2학기에 실제 개설되었다.",
+        "전공지도가 요청 범위에서 2026학년도 2학기에 실제 개설되었다."
+      ],
+      "note": "문맥에 학기 정보가 없다. 전공지도는 원본에서 소프트웨어융합학부 소속이라 사용자가 요청한 학부·전공에도 해당하지 않는다."
+    }
+  ]
+}
