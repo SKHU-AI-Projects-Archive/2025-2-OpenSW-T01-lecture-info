@@ -17,7 +17,17 @@ WEB_DIR = Path(__file__).resolve().parent / "web"
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     print("🚀 FastAPI 시작 → LLM + VectorDB 로딩 시작...")
-    init_chatbot()        # ← 여기서 LLM, tokenizer, vectordb 로딩됨
+    mode = os.getenv("LECTURE_RAG_MODE", "followup")
+    if mode == "baseline":
+        init_chatbot()
+        app.state.answer = chatbot
+    elif mode == "followup":
+        from utils.rag_followup import initialize
+
+        index_path = os.getenv("LECTURE_INDEX_DIR")
+        app.state.answer = initialize(Path(index_path) if index_path else None)
+    else:
+        raise ValueError(f"Unknown LECTURE_RAG_MODE: {mode}")
     print("✅ FastAPI 준비 완료!")
     yield
     print("🛑 FastAPI 종료 → 리소스 정리 중...")
@@ -46,7 +56,7 @@ class ChatResponse(BaseModel):
 
 @app.post("/chat", response_model=ChatResponse)
 def handle_chat(request: ChatRequest):
-    answer = chatbot(request.query)
+    answer = app.state.answer(request.query)
     return ChatResponse(answer=answer)
 # -------------------------------------------
 

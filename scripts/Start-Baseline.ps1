@@ -20,6 +20,7 @@ from pathlib import Path
 os.environ['HF_HUB_CACHE'] = str(Path('models').resolve())
 os.environ['HF_HUB_OFFLINE'] = '1'
 os.environ['ANONYMIZED_TELEMETRY'] = 'False'
+os.environ['LECTURE_RAG_MODE'] = 'baseline'
 
 import uvicorn
 

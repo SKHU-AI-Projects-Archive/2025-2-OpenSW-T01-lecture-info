@@ -32,6 +32,7 @@ def main():
             cache_dir=models_dir,
             allow_patterns=["*.json", "*.safetensors", "*.model", "*.py", "merges.txt", "vocab.txt"],
             local_files_only=args.check,
+            max_workers=1 if os.name == "nt" else 8,
             token=False,
         ))
         required = ["config.json", "tokenizer.json", "tokenizer_config.json", *extra_files]

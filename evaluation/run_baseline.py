@@ -119,7 +119,10 @@ def run_cases(cases, output, index_path, models):
 def main():
     parser = argparse.ArgumentParser(description="Run the current chatbot and capture its evidence trace.")
     parser.add_argument("--output", required=True, type=Path, help="A new directory to store this run.")
-    output = parser.parse_args().output.resolve()
+    parser.add_argument("--dataset", type=Path, default=ROOT / "evaluation/baseline-v1.json")
+    args = parser.parse_args()
+    output = args.output.resolve()
+    dataset_path = args.dataset.resolve()
     os.chdir(ROOT)
     models = (ROOT / "models").resolve(strict=True)
     os.environ["HF_HUB_CACHE"] = str(models)
@@ -127,7 +130,6 @@ def main():
     os.environ["ANONYMIZED_TELEMETRY"] = "False"
     sys.path.insert(0, str(ROOT))
 
-    dataset_path = ROOT / "evaluation/baseline-v1.json"
     dataset = json.loads(dataset_path.read_text(encoding="utf-8"))
     source = ROOT / dataset["source"]["path"]
     if hashlib.sha256(source.read_bytes()).hexdigest() != dataset["source"]["sha256"]:
