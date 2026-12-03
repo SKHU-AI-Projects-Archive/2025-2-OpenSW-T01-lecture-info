@@ -163,7 +163,8 @@ def grade(answer, case, rows):
                         relevant.append(segments[index + 1])
                 if not any(mentions_rating(part, row["별점"]) for part in relevant):
                     missing.append(f"{row['강의명']} {row['별점']}점")
-            if case.get("unit") == "pair" or sum(a["강의명"] == row["강의명"] for a in records) > 1:
+            rated_pair = "rating" in case and sum(a["강의명"] == row["강의명"] for a in records) > 1
+            if case.get("unit") == "pair" or rated_pair:
                 if not any(row["교수명"] in part for part in relevant):
                     missing.append(f"{row['강의명']} · {row['교수명']}")
     elif case["answerability"] == "full" and not re.search(ZERO, answer.replace("**", "")):

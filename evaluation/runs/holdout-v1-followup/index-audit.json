@@ -1,0 +1,44 @@
+{
+  "historical_chunks": 260,
+  "new_chunks": 312,
+  "historical_course_professor_pairs": 54,
+  "source_course_professor_pairs": 52,
+  "new_course_professor_pairs": 52,
+  "historical_extra_pairs": [
+    [
+      "디지털영상처리",
+      "곽승우-수업진행방식:1. 초반은  Python에 대한 수업과 이미지 및 비디오 데이터를 처리하는 이론 수업을 진행 2. OpenCV-Python에 구현되어 있는 이미지 데이터 처리 방법을 활용하여 이미지 처리 실습을 수행 3. 실습실에서 수업을 진행하므로, 컴퓨터가 준비되어 있으나, 실습한 코드를 저장하기 위해서 저장 매체를 가져오거나 개인 컴퓨터 지참 가능 4. 시험은 수업을 진행한 강의실에서 진행하고 개인 컴퓨터가 아닌 실습실 컴퓨터를 사용할 예정"
+    ],
+    [
+      "디지털영상처리",
+      "곽승우-학습내용:1. 규칙 기반의 고전적인 방법론부터 기계학습의 방법론까지의 원리와 기술을 폭넓게 학습한다. 2. OpenCV를 활용한 파이썬 프로그램을 구현하여 실제 문제를 해결하는 과정을 실습한다."
+    ]
+  ],
+  "historical_missing_pairs": [],
+  "review_lines": {
+    "source": 118,
+    "historical_exact": 34,
+    "new_exact": 118
+  },
+  "database_review_lines": {
+    "source": 24,
+    "historical_exact": 2,
+    "new_exact": 24
+  },
+  "field_examples": [
+    {
+      "record": 2,
+      "course": "디지털영상처리",
+      "professor": "김학수",
+      "historical_exact_pair": true,
+      "new_learning_content_exact": true
+    },
+    {
+      "record": 27,
+      "course": "디지털영상처리",
+      "professor": "곽승우",
+      "historical_exact_pair": true,
+      "new_learning_content_exact": true
+    }
+  ]
+}

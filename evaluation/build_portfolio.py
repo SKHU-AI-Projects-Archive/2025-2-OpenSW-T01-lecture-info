@@ -121,11 +121,11 @@ def baseline_page(canvas, historical, counterfactual):
     canvas.showPage()
 
 
-def followup_page(canvas, comparison, index_audit):
+def followup_page(canvas, comparison, index_audit, candidate, final):
     paper(canvas, 2, "개선과 검증")
     label(canvas, "검증 가능한 조건부터 조회하다", M, 737, 28, INK)
-    paragraph(canvas, "전공·이수구분·평점은 CSV 전체에서 확인하고, 후기와 서술형 질문에는 "
-              "같은 강의·교수의 근거를 사용했다.", M, 712, BODY, size=11.3)
+    paragraph(canvas, "전공·이수구분·평점은 CSV 전체에서 조회했다. "
+              "후기는 해당 강의·교수의 근거로 답했다.", M, 712, BODY, size=11.3)
     review = index_audit["review_lines"]
     fixes = (
         ("조건부 조회", "CSV 전체에 조건을 적용해 누락을 줄이고, 기록된 평점의 범위에서 0건을 확인했다."),
@@ -145,7 +145,7 @@ def followup_page(canvas, comparison, index_audit):
     paragraph(canvas, "같은 질문을 두 버전에 입력했다. 전체 답변 가능 48문항, 부분 16문항, "
               "답변 불가 16문항이며 질문 유형별로 20문항씩이다.", M, 487, BODY, size=9.8)
     label(canvas, f"기존 {before['success']}/80", M, 428, 17, SLATE)
-    label(canvas, f"개선 {after['success']}/80", M + 141, 428, 17, TEAL)
+    label(canvas, f"첫 개선 {after['success']}/80", M + 141, 428, 17, TEAL)
     charts = (
         ("교수 조회", "professor_lookup"), ("강의평가", "review_summary"),
         ("조건부 추천", "conditional_recommendation"), ("전체 목록", "exhaustive_listing"),
@@ -166,15 +166,21 @@ def followup_page(canvas, comparison, index_audit):
     changes = results["transitions"]
     label(canvas, f"실패 → 성공 {changes['failed_to_passed']}건   ·   성공 → 실패 {changes['passed_to_failed']}건",
           M, 252, 11, INK)
-    paragraph(canvas, (f"자료 제한에 적절히 답한 문항  {before['appropriate_abstention']} → "
-                       f"{after['appropriate_abstention']}/32   ·   과잉 보류  {before['over_abstention']} → "
+    paragraph(canvas, (f"자료 제한에 적절히 답한 문항  {before['appropriate_abstention']}/32 → "
+                       f"{after['appropriate_abstention']}/32   ·   과잉 보류  {before['over_abstention']}/48 → "
                        f"{after['over_abstention']}/48"), M, 234, BODY, size=10.2)
+    paragraph(canvas, (f"근거 없는 주장이 포함된 응답  {before['unsupported_flagged']}/80 → "
+                       f"{after['unsupported_flagged']}/80"), M, 215, BODY, size=10.2)
 
     label(canvas, "결과 해석", M, 185, 13, INK)
-    paragraph(canvas, "원본에서 검증할 수 있는 조건을 먼저 처리하면 고정 개수로 검색할 때 잃기 쉬운 "
-              "후보를 복구할 수 있다. 측정 범위는 52개 강의·교수 조합과 이번 질문 구성이다. "
-              "등록된 평점이 없는 강의의 실제 평점과 학기별 개설 정보는 자료에서 확인할 수 없다.",
+    retrieved = candidate["top10_hydrated"]
+    enumerated = candidate["catalog_or_diverse"]
+    paragraph(canvas, f"진단 12문항에서 후보 근거는 상위 10개 검색의 {retrieved['available_facts']}/23에서 "
+              f"CSV 조건 조회 적용 시 {enumerated['available_facts']}/23으로 늘었다. 측정 범위는 "
+              "52개 강의·교수 조합과 이번 질문 구성이다. 일부 문항은 진단셋의 조건을 다른 표현으로 묻는다.",
               M, 166, BODY, size=10.3)
+    paragraph(canvas, f"같은 문항에서 수정 후 재확인한 성공 수  {final['success']}/80",
+              M, 113, BODY, size=8.4)
     paragraph(canvas, "비교 환경  |  두 버전 모두 RTX 3070 · Qwen3-4B 4비트 · 동일 원본 CSV",
               M, 96, BODY, size=8.4)
     paragraph(canvas, "근거  |  80문항 실행 로그 · 전후 채점표 · 원본과 새 인덱스 대조",
@@ -197,12 +203,15 @@ def main():
                       (runs / "counterfactual-v1.jsonl").read_text(encoding="utf-8").splitlines()]
     comparison = json.loads((runs / "holdout-v1-comparison.json").read_text(encoding="utf-8"))
     index = json.loads((runs / "holdout-v1-followup/index-audit.json").read_text(encoding="utf-8"))
+    candidate = json.loads((runs / "candidate-diagnostics-judgments.json").read_text(encoding="utf-8"))["summary"]
+    final = json.loads((runs / "holdout-v1-final-comparison.json").read_text(encoding="utf-8"))["summary"]["followup"]
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    canvas = Canvas(str(args.output), pagesize=A4, invariant=True)
+    canvas = Canvas(str(args.output), pagesize=A4)
     canvas.setTitle("Lecture Info | 강의 RAG 후속 연구")
     canvas.setSubject("근거 손실 진단과 강의 검색 개선 검증")
+    canvas.setAuthor("Lecture Info")
     baseline_page(canvas, historical, counterfactual)
-    followup_page(canvas, comparison, index)
+    followup_page(canvas, comparison, index, candidate, final)
     canvas.save()
 
 

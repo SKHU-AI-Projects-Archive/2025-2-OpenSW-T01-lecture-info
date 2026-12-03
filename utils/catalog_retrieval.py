@@ -17,7 +17,9 @@ LIMITS = (
     ("개설 학기", r"\d{4}\s*(?:학년도|년)|[12]\s*학기|이번\s*학기|다음\s*학기|개설\s*학기"),
     ("강의실", r"강의실|몇\s*호"),
 )
-RATING_PATTERN = re.compile(r"(\d+(?:\.\d+)?)\s*점?\s*(이상|이하|초과|미만|짜리|인|과\s*같은|과\s*동일)?")
+RATING_PATTERN = re.compile(
+    r"(\d+(?:\.\d+)?)\s*점?\s*(?:을|를|이(?![상하])|가)?\s*(이상|이하|초과|미만|짜리|인|과\s*같은|과\s*동일)?"
+)
 RATING_OPERATORS = {
     "이상": operator.ge, "이하": operator.le, "초과": operator.gt, "미만": operator.lt,
     "짜리": operator.eq, "인": operator.eq, "과 같은": operator.eq, "과 동일": operator.eq,
@@ -81,7 +83,8 @@ def review_requested(query):
 class CourseCatalog:
     def __init__(self, rows):
         self.rows = rows
-        self.values = {field: {row[field] for _, row in rows} for field in IDENTITY_FIELDS}
+        self.values = {field: {row[field] for _, row in rows if row[field] not in MISSING_VALUES}
+                       for field in IDENTITY_FIELDS}
 
     def resolve(self, query):
         if re.search(r"말고|제외\s*하고|빼고|이외|(?:이상|초과).{0,12}\d+(?:\.\d+)?\s*점?\s*(?:이하|미만)", query):
@@ -103,7 +106,8 @@ class CourseCatalog:
         wants_professor = re.search(r"누가|누구|어느\s*교수|담당|교수진|맡|가르치|강사|교수.{0,5}(?:성함|이름)", query)
         wants_list = re.search(r"전부|모두|전체|빠짐없이|목록|리스트|어떤|뭐|있는지|몇\s*(?:개|건)|골라|추천|나열|과목과|강의와|다\s*알려", query)
         wants_department = re.search(r"전공도|전공까지|해당\s*전공|어느\s*전공|학과도|학과명", query)
-        one = re.search(r"하나|한\s*(?:개|과목|강의|건)|딱\s*한", query)
+        one = re.search(r"(?<![가-힣])(?:하나|한\s*(?:개|과목|강의|건))", query)
+        one = one and not re.search(r"전부|모두|전체|빠짐없이|하나씩", query)
         rating_filter = find_rating_filter(query)
         detail = [
             field for field, pattern in zip(
@@ -188,9 +192,16 @@ class CourseCatalog:
             context = "\n\n".join(row_document(row, fields) for _, row in selected)
             return CatalogResult(candidate_records, selected_records, context, limitation=limitation)
 
-        count_titles = bool(re.search(r"과목명만|강의명만|이름만|과목명\s*기준|강의명\s*기준|중복.{0,10}(?:빼|제외|한 번)", query))
-        answer = self.format_rows(selected, bool(wants_rating or rating_filter), count_titles,
-                                  show_department=bool(wants_department))
+        names_only = bool(re.search(r"이름만|성함만", query))
+        professor_names_only = named_course and wants_professor and names_only
+        count_titles = bool(re.search(r"과목명만|강의명만|과목명\s*기준|강의명\s*기준|중복.{0,10}(?:빼|제외|한 번)", query))
+        count_titles |= names_only and not professor_names_only
+        if professor_names_only and selected:
+            names = dict.fromkeys(row["교수명"] for _, row in selected)
+            answer = "\n".join(f"- {name} 교수" for name in names)
+        else:
+            answer = self.format_rows(selected, bool(wants_rating or rating_filter), count_titles,
+                                      show_department=bool(wants_department))
         if not selected:
             answer = "수록 자료에서 조건에 맞는 강의는 0개예요."
             if rating_filter:

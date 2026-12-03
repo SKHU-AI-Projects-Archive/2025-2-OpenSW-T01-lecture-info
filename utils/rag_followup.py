@@ -21,7 +21,7 @@ def distinct_courses(ranked, limit=6, documents_per_course=2):
     return groups
 
 
-def generate(question, context, pipe, tokenizer, *, strict=False):
+def generate(question, context, pipe, tokenizer, *, strict=False, max_new_tokens=1024):
     if strict:
         context = (
             "아래 강의별 자료의 강의명·교수명이 질문과 일치할 때만 인용하세요. "
@@ -31,7 +31,7 @@ def generate(question, context, pipe, tokenizer, *, strict=False):
             "요일·분반·시간표·개설 학기를 확정하지 마세요.\n\n" + context
         )
     prompt = apply_chat_template(tokenizer, build_prompt(question, context))
-    result = pipe(prompt, max_new_tokens=1024, do_sample=False)
+    result = pipe(prompt, max_new_tokens=max_new_tokens, do_sample=False)
     return extract_answer(result[0]["generated_text"])
 
 
@@ -56,11 +56,12 @@ def respond(question, pipe, tokenizer, store, catalog: CourseCatalog):
 
     groups = distinct_courses(store.similarity_search_with_score(question, k=40))
     context = "\n\n".join(doc.page_content for group in groups.values() for doc in group)
+    prompt_context = "질문에 직접 답하고, 가장 관련 있는 강의와 근거를 간결하게 제시하세요.\n\n" + context
     return {
         "route": "semantic",
         "candidate_courses": list(groups),
         "model_context": context,
-        "answer": generate(question, context, pipe, tokenizer, strict=True),
+        "answer": generate(question, prompt_context, pipe, tokenizer, strict=True, max_new_tokens=256),
     }
 
 
@@ -73,11 +74,12 @@ def initialize(index_path: Path | None = None):
     pipe, tokenizer = get_llm("Qwen/Qwen3-4B")
     if pipe is None:
         raise RuntimeError("The follow-up language model failed to load.")
+    embedding = get_embedding_model(cache_folder=str(EMBEDDING_CACHE), device="cpu")
     if index_path is not None or INDEX_PATH.exists():
         target = index_path or INDEX_PATH
-        store = open_source_index(target, get_embedding_model(cache_folder=str(EMBEDDING_CACHE)))
+        store = open_source_index(target, embedding)
     else:
-        store = _load_vectordb()
+        store = _load_vectordb(embedding)
     catalog = CourseCatalog(load_course_rows())
 
     def answer(query):
