@@ -2,6 +2,14 @@
 
 [인수인계](handoff.md)의 진단 계획을 이어서 실행했다. 기존 [24문항 진단 기준선](../evaluation/runs/baseline-v1/judgments.json)과 새 [80문항 비교 평가셋](../evaluation/holdout-v1.json)은 목적이 다르다. 24문항은 기존 실패 경로와 개선 후보를 진단하고, 80문항은 같은 질문에 대한 기존 버전과 개선 버전의 응답을 비교한다.
 
+## 후속 재설계 · 설명형 질문과 근거 누락
+
+초기 80문항의 첫 개선 실행은 76문항을 CSV 조회로 처리했다. 이 결과만으로는 설명형 질의에서 검색기가 정답 강의를 찾는지 평가하기 어려웠다. 후속 240문항에서 정답 강의명이 없을 때 Dense Recall@10은 79.2%였고, 강의명이 있는 문항은 97.6%였다. 여러 사실을 요구하는 질문에서는 일부 근거가 검색되더라도 답이 불완전할 수 있다. 조건 목록은 전체 후보를 검사해야 누락 여부를 판단할 수 있다. [240문항 재측정](../evaluation/runs/espresso-remeasurement-v1/report.html)
+
+재설계는 원문 질의를 유지하고, 질문과 정답 근거 쌍으로 학습한 어댑터를 검색 점수 계산에 적용했다. 비교 질문에서는 각 대상을 별도로 조회하며, 강의·교수 조합과 요청 필드별로 근거를 배정한다. 평점·전공·이수구분이 확인되는 전체 목록은 해당 CSV 범위를 전수 검사한다. 내용 판단이 필요한 목록은 강의계획서를 근거로 답한다. [구현과 문제 해결 과정](../evaluation/runs/research-redesign-v2/report.html) · [파인튜닝 재현과 학습 그래프](../evaluation/runs/research-redesign-v2/fine-tuning.html)
+
+새 64문항에서는 완전 정답이 Dense **36/64**, 검색기만 학습한 비교 조건 **40/64**, 전체 재설계 **51/64**였다. 검색기 학습 비교의 Recall@10은 **76.9% → 87.6%**, 정답 강의명이 없는 문항의 전체 재설계 완전 정답은 **17/40 → 29/40**이었다. 범위 검증을 확인하기 위해 별도로 만든 평점 목록 12문항은 전부 맞혔다. 주 평가는 범위 오류 수정 후 같은 문항으로 다시 채점했고, 개발셋 최고점인 2에포크 체크포인트는 근거 검색까지 비교했다. [주 평가 지표](../evaluation/runs/research-redesign-v2/metrics.json) · [별도 평점 목록 지표](../evaluation/runs/research-redesign-scope-check/metrics.json) · [근거 누락 분석](../evaluation/runs/research-redesign-v2/fine-tuning.html#retrieval-gaps)
+
 ## 1. 질문과 생성 조건을 고정한 근거 비교
 
 Qwen3-4B 리비전, 4비트 설정, 질문, 기존 프롬프트, 탐욕 디코딩 설정을 고정하고 모델에 전달할 문맥만 바꿨다. 실제 문맥은 기준선 실행 로그에서 그대로 읽었다. [실험 입력과 원문 답변](../evaluation/runs/counterfactual-v1.jsonl)

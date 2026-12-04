@@ -13,7 +13,33 @@
 대학생들이 수강 신청 정보를 얻기 위해 학교 포털(강의계획서)과 커뮤니티(에브리타임 강의평가)를 번갈아 확인해야 하는 불편함을 해결하고자 개발되었습니다.
 **LangChain**과 **Open Source LLM**을 활용하여 흩어진 강의 정보를 통합하고, 자연어 대화를 통해 원하는 정보를 쉽고 빠르게 얻을 수 있습니다.
 
-다른 PC에서 이어서 개발하려면 [프로젝트 인수인계](docs/handoff.md)의 환경 설정과 기준선 재실행 방법을 참고하세요. 개선 코드와 80문항 전후 결과는 [후속 연구 보고서](docs/followup.md)에 정리했습니다.
+다른 PC에서 이어서 개발하려면 [프로젝트 인수인계](docs/handoff.md)의 환경 설정과 기준선 재실행 방법을 참고하세요. 초기 개선과 후속 평가의 흐름은 [후속 연구 기록](docs/followup.md)에 정리했습니다.
+
+### 후속 연구 · 강의별 근거 검색 재설계
+
+강의명을 직접 쓰지 않은 질문, 여러 정보가 필요한 질문, 조건을 만족하는 전체 목록, 두 강의의 비교를 평가했습니다. 원문 질문으로 검색한 뒤 대상 강의와 요청 필드별로 근거를 배정합니다. 전공·이수구분·평점 조건이 확인되는 전체 목록은 CSV의 해당 범위를 전수 검사합니다. 검색기는 고정된 Snowflake 임베딩 위에 질문용·문단용 어댑터를 대조 학습으로 훈련했습니다.
+
+| 64문항 평가 | Dense | 대조 학습 검색기 | 전체 재설계 |
+| --- | ---: | ---: | ---: |
+| 검색 근거 Recall@10 | 76.9% | 87.6% | **95.2%** |
+| 완전 정답 | 36/64 | 40/64 | **51/64** |
+| 정답 강의명이 없는 질문의 완전 정답 | 17/40 | 18/40 | **29/40** |
+
+같은 강의 자료로 평가했고, 전체 재설계의 Recall에는 평점 목록 전수 조회로 확보한 근거도 들어갑니다. 별도로 만든 평점 목록 12문항의 완전 정답은 12/12였습니다.
+
+- [문제 정의, 해결 방안, 최종 수치와 오류 사례](evaluation/runs/research-redesign-v2/report.html)
+- [파인튜닝 코드, 가중치 재현, 학습 곡선과 검색 누락](evaluation/runs/research-redesign-v2/fine-tuning.html)
+- [64문항 지표](evaluation/runs/research-redesign-v2/metrics.json) · [문항별 근거와 응답](evaluation/runs/research-redesign-v2/traces.jsonl) · [별도 평점 목록 지표](evaluation/runs/research-redesign-scope-check/metrics.json)
+- [240문항 재측정 보고서](evaluation/runs/espresso-remeasurement-v1/report.html) · [초기 80문항 HTML 보고서](output/html/lecture-rag-results.html) · [초기 80문항 Word 보고서](output/docx/lecture-rag-results.docx)
+
+로컬 가상환경에서 `LECTURE_RAG_MODE=research`로 재설계 챗봇을 실행할 수 있습니다. 다음은 PowerShell 예시입니다.
+
+```powershell
+$env:LECTURE_RAG_MODE = 'research'
+python -m uvicorn api_server:app --host 127.0.0.1 --port 8000
+```
+
+수록된 어댑터와 CSV의 해시가 일치해야 합니다. 실행에는 Snowflake 임베딩과 Qwen3-4B 모델 환경이 필요합니다. [모델 설정과 평가 재현 명령](evaluation/runs/research-redesign-v2/README.md)
 
 ### 🎯 주요 기능
 * **자연어 질의응답:** "머신러닝입문 선수과목 알려줘", "이 수업 학점 잘 주나요?" 등 대화형 정보 검색.

@@ -1,0 +1,66 @@
+{
+  "NoRAG": {
+    "parsed": {
+      "count": 48,
+      "correctness": 3.583333,
+      "completeness": 3.479167,
+      "relevance": 3.75
+    },
+    "invalid": 0
+  },
+  "B0": {
+    "parsed": {
+      "count": 48,
+      "correctness": 4.916667,
+      "completeness": 4.604167,
+      "relevance": 4.958333,
+      "faithfulness": 4.895833,
+      "unsupported": 0.041667
+    },
+    "invalid": 0
+  },
+  "E1": {
+    "parsed": {
+      "count": 48,
+      "correctness": 4.833333,
+      "completeness": 4.5625,
+      "relevance": 4.916667,
+      "faithfulness": 4.833333,
+      "unsupported": 0.104167
+    },
+    "invalid": 0
+  },
+  "E3": {
+    "parsed": {
+      "count": 48,
+      "correctness": 4.75,
+      "completeness": 4.3125,
+      "relevance": 4.875,
+      "faithfulness": 4.770833,
+      "unsupported": 0.104167
+    },
+    "invalid": 0
+  },
+  "F3": {
+    "parsed": {
+      "count": 46,
+      "correctness": 4.73913,
+      "completeness": 4.369565,
+      "relevance": 4.934783,
+      "faithfulness": 4.73913,
+      "unsupported": 0.086957
+    },
+    "invalid": 2
+  },
+  "F4": {
+    "parsed": {
+      "count": 46,
+      "correctness": 4.869565,
+      "completeness": 4.478261,
+      "relevance": 4.978261,
+      "faithfulness": 4.913043,
+      "unsupported": 0.021739
+    },
+    "invalid": 2
+  }
+}

@@ -1,0 +1,419 @@
+[
+  {
+    "id": "T3-01-description",
+    "baseline": {
+      "fields": [
+        "별점"
+      ],
+      "k": 15,
+      "parsed": true
+    },
+    "redesign": {
+      "mode": "rating_list",
+      "fields": [
+        "별점"
+      ],
+      "scopes": [
+        [
+          "학과명",
+          "소프트웨어전공"
+        ],
+        [
+          "이수구분",
+          "전공선택"
+        ]
+      ],
+      "targets": [],
+      "ratings": [
+        [
+          "ge",
+          4.6
+        ]
+      ]
+    },
+    "baseline_raw": "{\n  \"k\": 15,\n  \"필요 정보\": [\"강의명\", \"별점\", \"학부명\", \"학과명\", \"이수구분\", \"강의평가\"]\n}",
+    "redesign_raw": "{\"mode\":\"rating_list\",\"fields\":[\"name\",\"rating\"],\"department\":\"소프트웨어융합전공\",\"category\":null,\"targets\":[\"소프트웨어전공\",\"소프트웨어융합전공\"],\"ratings\":[[ \"ge\",4.6 ]]}"
+  },
+  {
+    "id": "T3-01-official",
+    "baseline": {
+      "fields": [
+        "별점"
+      ],
+      "k": 15,
+      "parsed": true
+    },
+    "redesign": {
+      "mode": "rating_list",
+      "fields": [
+        "별점"
+      ],
+      "scopes": [
+        [
+          "학과명",
+          "소프트웨어전공"
+        ],
+        [
+          "이수구분",
+          "전공선택"
+        ]
+      ],
+      "targets": [],
+      "ratings": [
+        [
+          "ge",
+          4.6
+        ]
+      ]
+    },
+    "baseline_raw": "{\n  \"k\": 15,\n  \"필요 정보\": [\"학부명\", \"학과명\", \"강의명\", \"교수명\", \"별점\"]\n}",
+    "redesign_raw": "{\"mode\":\"rating_list\",\"fields\":[\"ratings\"],\"department\":\"소프트웨어전공\",\"category\":null,\"targets\":[\"소프트웨어전공 전공선택\"],\"ratings\":[[\">=\",\"4.6\"]]}\n\n{\"mode\":\"rating_list\",\"fields\":[\"ratings\"],\"department\":\"소프트웨어전공\",\"category\":null,\"targets\":[\"소프트웨어전공 전공선택\"],\"ratings\":[[\">=\",\"4.6\"]]}"
+  },
+  {
+    "id": "T3-02-description",
+    "baseline": {
+      "fields": [
+        "별점"
+      ],
+      "k": 15,
+      "parsed": true
+    },
+    "redesign": {
+      "mode": "rating_list",
+      "fields": [
+        "별점"
+      ],
+      "scopes": [
+        [
+          "학과명",
+          "소프트웨어전공"
+        ],
+        [
+          "이수구분",
+          "전공필수"
+        ]
+      ],
+      "targets": [],
+      "ratings": [
+        [
+          "lt",
+          4.4
+        ]
+      ]
+    },
+    "baseline_raw": "{\n  \"k\": 15,\n  \"필요 정보\": [\"강의명\", \"교수명\", \"별점\", \"학부명\", \"학과명\"]\n}",
+    "redesign_raw": "{\"mode\":\"rating_list\",\"fields\":[\"rating\"],\"department\":\"소프트웨어전공\",\"targets\":[\"소프트웨어전공자가 반드시 들어야 하는 것\"],\"ratings\":[[[\"ge\",4.4],[\"lt\",4.4]]]}"
+  },
+  {
+    "id": "T3-02-official",
+    "baseline": {
+      "fields": [
+        "별점"
+      ],
+      "k": 15,
+      "parsed": true
+    },
+    "redesign": {
+      "mode": "rating_list",
+      "fields": [
+        "별점"
+      ],
+      "scopes": [
+        [
+          "학과명",
+          "소프트웨어전공"
+        ],
+        [
+          "이수구분",
+          "전공필수"
+        ]
+      ],
+      "targets": [],
+      "ratings": [
+        [
+          "lt",
+          4.4
+        ]
+      ]
+    },
+    "baseline_raw": "{\n  \"k\": 15,\n  \"필요 정보\": [\"학부명\", \"학과명\", \"강의명\", \"교수명\", \"별점\"]\n}",
+    "redesign_raw": "{\"mode\":\"rating_list\",\"fields\":[\"rating\"],\"department\":\"소프트웨어전공\",\"category\":null,\"targets\":[\"소프트웨어전공에서 필수로 지정된 수업\"],\"ratings\":[[[\"lt\",4.4],[\"eq\",\"전공필수\"]]]}"
+  },
+  {
+    "id": "T3-03-description",
+    "baseline": {
+      "fields": [
+        "별점",
+        "선수과목과수강요건",
+        "학습내용"
+      ],
+      "k": 15,
+      "parsed": true
+    },
+    "redesign": {
+      "mode": "list",
+      "fields": [
+        "별점"
+      ],
+      "scopes": [
+        [
+          "학과명",
+          "정보통신공학전공"
+        ],
+        [
+          "이수구분",
+          "전공선택"
+        ]
+      ],
+      "targets": [],
+      "ratings": []
+    },
+    "baseline_raw": "{\n  \"k\": 15,\n  \"필요 정보\": [\"학부명\", \"학과명\", \"강의명\", \"교수명\", \"별점\", \"학습내용\", \"선수요건\", \"강의평가\"]\n}",
+    "redesign_raw": "{\"mode\":\"rating_list\",\"fields\":[\"rating\"],\"department\":\"통신공학\",\"category\":null,\"targets\":[\"통신공학 쪽에서 선택해 들을 수 있는 과목\"],\"ratings\":[[[\"ge\",3.0],[\"le\",5.0]]]}"
+  },
+  {
+    "id": "T3-03-official",
+    "baseline": {
+      "fields": [
+        "별점"
+      ],
+      "k": 15,
+      "parsed": true
+    },
+    "redesign": {
+      "mode": "rating_list",
+      "fields": [
+        "별점"
+      ],
+      "scopes": [
+        [
+          "학과명",
+          "정보통신공학전공"
+        ],
+        [
+          "이수구분",
+          "전공선택"
+        ]
+      ],
+      "targets": [],
+      "ratings": [
+        [
+          "le",
+          3.0
+        ]
+      ]
+    },
+    "baseline_raw": "{\n  \"k\": 15,\n  \"필요 정보\": [\"학과명\", \"강의명\", \"별점\"]\n}",
+    "redesign_raw": "{\"mode\":\"rating_list\",\"fields\":[\"name\",\"rating\"],\"department\":\"정보통신공학전공\",\"category\":null,\"targets\":[\"정보통신공학전공 전공선택\"], \"ratings\":[[\"lt\",3]]}"
+  },
+  {
+    "id": "T3-04-description",
+    "baseline": {
+      "fields": [
+        "별점"
+      ],
+      "k": 15,
+      "parsed": true
+    },
+    "redesign": {
+      "mode": "rating_list",
+      "fields": [
+        "별점"
+      ],
+      "scopes": [
+        [
+          "학과명",
+          "인공지능전공"
+        ],
+        [
+          "이수구분",
+          "전공필수"
+        ]
+      ],
+      "targets": [],
+      "ratings": [
+        [
+          "gt",
+          4.95
+        ]
+      ]
+    },
+    "baseline_raw": "{\n  \"k\": 15,\n  \"필요 정보\": [\"학과명\", \"강의명\", \"별점\", \"교수명\"]\n}",
+    "redesign_raw": "{\"mode\":\"rating_list\",\"fields\":[\"ratings\"],\"department\":\"인공지능전공\",\"category\":null,\"targets\":[\"AI 전공에서 필수로 들어야 할 수업\"],\"ratings\":[[[\"gt\",4.95],[\"eq\",4.95]]]}"
+  },
+  {
+    "id": "T3-04-official",
+    "baseline": {
+      "fields": [
+        "별점"
+      ],
+      "k": 15,
+      "parsed": true
+    },
+    "redesign": {
+      "mode": "rating_list",
+      "fields": [
+        "별점"
+      ],
+      "scopes": [
+        [
+          "학과명",
+          "인공지능전공"
+        ],
+        [
+          "이수구분",
+          "전공필수"
+        ]
+      ],
+      "targets": [],
+      "ratings": [
+        [
+          "gt",
+          4.95
+        ]
+      ]
+    },
+    "baseline_raw": "{\n  \"k\": 15,\n  \"필요 정보\": [\"학부명\", \"학과명\", \"강의명\", \"별점\"]\n}",
+    "redesign_raw": "{\"mode\":\"rating_list\",\"fields\":[\"rating\"],\"department\":\"인공지능전공\",\"category\":null,\"targets\":[\"인공지능전공 전공필수\"],\"ratings\":[[ \"gt\", 4.95 ]]}"
+  },
+  {
+    "id": "T3-05-description",
+    "baseline": {
+      "fields": [
+        "별점"
+      ],
+      "k": 15,
+      "parsed": true
+    },
+    "redesign": {
+      "mode": "rating_list",
+      "fields": [
+        "별점"
+      ],
+      "scopes": [
+        [
+          "학과명",
+          "소프트웨어융합전공"
+        ],
+        [
+          "이수구분",
+          "전공선택"
+        ]
+      ],
+      "targets": [],
+      "ratings": [
+        [
+          "eq",
+          5.0
+        ]
+      ]
+    },
+    "baseline_raw": "{\n  \"k\": 15,\n  \"필요 정보\": [\"학과명\", \"강의명\", \"교수명\", \"별점\"]\n}",
+    "redesign_raw": "{\"mode\":\"rating_list\",\"fields\":[\"rating\"],\"department\":\"소프트웨어융합전공\",\"category\":null,\"targets\":[\"SW 융합\"], \"ratings\":[[{\"lt\":5}], [{\"eq\":5}]]}"
+  },
+  {
+    "id": "T3-05-official",
+    "baseline": {
+      "fields": [
+        "별점"
+      ],
+      "k": 15,
+      "parsed": true
+    },
+    "redesign": {
+      "mode": "rating_list",
+      "fields": [
+        "별점"
+      ],
+      "scopes": [
+        [
+          "학과명",
+          "소프트웨어융합전공"
+        ],
+        [
+          "이수구분",
+          "전공선택"
+        ]
+      ],
+      "targets": [],
+      "ratings": [
+        [
+          "eq",
+          5.0
+        ]
+      ]
+    },
+    "baseline_raw": "{\n  \"k\": 15,\n  \"필요 정보\": [\"학부명\", \"학과명\", \"강의명\", \"교수명\", \"별점\"]\n}",
+    "redesign_raw": "{\"mode\":\"rating_list\",\"fields\":[\"ratings\"],\"department\":\"소프트웨어융합전공\",\"category\":null,\"targets\":[\"소프트웨어융합전공 전공선택\"],\"ratings\":[[[\"eq\",5]]]}"
+  },
+  {
+    "id": "T3-06-description",
+    "baseline": {
+      "fields": [
+        "별점"
+      ],
+      "k": 15,
+      "parsed": true
+    },
+    "redesign": {
+      "mode": "rating_list",
+      "fields": [
+        "별점"
+      ],
+      "scopes": [
+        [
+          "학과명",
+          "컴퓨터공학전공"
+        ],
+        [
+          "이수구분",
+          "전공선택"
+        ]
+      ],
+      "targets": [],
+      "ratings": [
+        [
+          "ge",
+          4.0
+        ]
+      ]
+    },
+    "baseline_raw": "{\n  \"k\": 15,\n  \"필요 정보\": [\"학부명\", \"강의명\", \"별점\", \"교수명\"]\n}",
+    "redesign_raw": "{\"mode\":\"rating_list\",\"fields\":[\"rating\"],\"department\":\"컴퓨터공학전공\",\"category\":null,\"targets\":[\"컴퓨터공학전공\"],\"ratings\":[[\"ge\",4.0]]}"
+  },
+  {
+    "id": "T3-06-official",
+    "baseline": {
+      "fields": [
+        "별점"
+      ],
+      "k": 15,
+      "parsed": true
+    },
+    "redesign": {
+      "mode": "rating_list",
+      "fields": [
+        "별점"
+      ],
+      "scopes": [
+        [
+          "학과명",
+          "컴퓨터공학전공"
+        ],
+        [
+          "이수구분",
+          "전공선택"
+        ]
+      ],
+      "targets": [],
+      "ratings": [
+        [
+          "ge",
+          4.0
+        ]
+      ]
+    },
+    "baseline_raw": "{\n  \"k\": 15,\n  \"필요 정보\": [\"학과명\", \"강의명\", \"별점\", \"교수명\", \"이수구분\", \"학부명\"]\n}",
+    "redesign_raw": "{\"mode\":\"rating_list\",\"fields\":[\"rating\"],\"department\":\"컴퓨터공학전공\",\"category\":null,\"targets\":[\"기록된 평점이 4점 이상인 강의\"],\"ratings\":[[\">=\",\"4.0\"]]}\n\n{\"mode\":\"list\",\"fields\":[\"learning\",\"teaching\",\"requirements\",\"rating\",\"reviews\"],\"department\":\"컴퓨터공학전공\",\"category\":null,\"targets\":[\"기록된 평점이 4점 이상인 강의\"],\"ratings\":[]}"
+  }
+]

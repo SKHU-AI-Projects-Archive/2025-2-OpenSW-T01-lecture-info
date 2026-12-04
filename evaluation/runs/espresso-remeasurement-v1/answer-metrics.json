@@ -1,0 +1,463 @@
+{
+  "all_240": {
+    "NoRAG": {
+      "count": 240,
+      "question_accuracy": 0.1125,
+      "fact_match_rate": 0.160417,
+      "seconds_per_batch_item": 0.624991
+    },
+    "B0": {
+      "count": 240,
+      "question_accuracy": 0.6375,
+      "fact_match_rate": 0.74375,
+      "seconds_per_batch_item": 1.291125
+    },
+    "E3": {
+      "count": 240,
+      "question_accuracy": 0.6,
+      "fact_match_rate": 0.707639,
+      "seconds_per_batch_item": 1.037292
+    },
+    "F4": {
+      "count": 240,
+      "question_accuracy": 0.595833,
+      "fact_match_rate": 0.713194,
+      "seconds_per_batch_item": 1.659467
+    }
+  },
+  "types_240": {
+    "T1": {
+      "NoRAG": {
+        "count": 60,
+        "question_accuracy": 0.2,
+        "fact_match_rate": 0.2,
+        "seconds_per_batch_item": 0.479748
+      },
+      "B0": {
+        "count": 60,
+        "question_accuracy": 0.9,
+        "fact_match_rate": 0.9,
+        "seconds_per_batch_item": 1.457843
+      },
+      "E3": {
+        "count": 60,
+        "question_accuracy": 0.933333,
+        "fact_match_rate": 0.933333,
+        "seconds_per_batch_item": 0.9182
+      },
+      "F4": {
+        "count": 60,
+        "question_accuracy": 0.933333,
+        "fact_match_rate": 0.933333,
+        "seconds_per_batch_item": 1.364011
+      }
+    },
+    "T2": {
+      "NoRAG": {
+        "count": 60,
+        "question_accuracy": 0.133333,
+        "fact_match_rate": 0.283333,
+        "seconds_per_batch_item": 0.732008
+      },
+      "B0": {
+        "count": 60,
+        "question_accuracy": 0.783333,
+        "fact_match_rate": 0.883333,
+        "seconds_per_batch_item": 1.636763
+      },
+      "E3": {
+        "count": 60,
+        "question_accuracy": 0.783333,
+        "fact_match_rate": 0.883333,
+        "seconds_per_batch_item": 1.478517
+      },
+      "F4": {
+        "count": 60,
+        "question_accuracy": 0.75,
+        "fact_match_rate": 0.866667,
+        "seconds_per_batch_item": 2.00382
+      }
+    },
+    "T3": {
+      "NoRAG": {
+        "count": 60,
+        "question_accuracy": 0.0,
+        "fact_match_rate": 0.0,
+        "seconds_per_batch_item": 0.626859
+      },
+      "B0": {
+        "count": 60,
+        "question_accuracy": 0.383333,
+        "fact_match_rate": 0.583333,
+        "seconds_per_batch_item": 0.996635
+      },
+      "E3": {
+        "count": 60,
+        "question_accuracy": 0.316667,
+        "fact_match_rate": 0.455556,
+        "seconds_per_batch_item": 0.788152
+      },
+      "F4": {
+        "count": 60,
+        "question_accuracy": 0.366667,
+        "fact_match_rate": 0.519444,
+        "seconds_per_batch_item": 1.232454
+      }
+    },
+    "T4": {
+      "NoRAG": {
+        "count": 60,
+        "question_accuracy": 0.116667,
+        "fact_match_rate": 0.158333,
+        "seconds_per_batch_item": 0.661348
+      },
+      "B0": {
+        "count": 60,
+        "question_accuracy": 0.483333,
+        "fact_match_rate": 0.608333,
+        "seconds_per_batch_item": 1.073258
+      },
+      "E3": {
+        "count": 60,
+        "question_accuracy": 0.366667,
+        "fact_match_rate": 0.558333,
+        "seconds_per_batch_item": 0.964297
+      },
+      "F4": {
+        "count": 60,
+        "question_accuracy": 0.333333,
+        "fact_match_rate": 0.533333,
+        "seconds_per_batch_item": 2.037584
+      }
+    }
+  },
+  "forms_240": {
+    "official": {
+      "NoRAG": {
+        "count": 80,
+        "question_accuracy": 0.0875,
+        "fact_match_rate": 0.125,
+        "seconds_per_batch_item": 0.569018
+      },
+      "B0": {
+        "count": 80,
+        "question_accuracy": 0.7625,
+        "fact_match_rate": 0.870833,
+        "seconds_per_batch_item": 0.99278
+      },
+      "E3": {
+        "count": 80,
+        "question_accuracy": 0.7125,
+        "fact_match_rate": 0.8125,
+        "seconds_per_batch_item": 0.961036
+      },
+      "F4": {
+        "count": 80,
+        "question_accuracy": 0.675,
+        "fact_match_rate": 0.822917,
+        "seconds_per_batch_item": 1.409828
+      }
+    },
+    "alias": {
+      "NoRAG": {
+        "count": 80,
+        "question_accuracy": 0.125,
+        "fact_match_rate": 0.1875,
+        "seconds_per_batch_item": 0.559857
+      },
+      "B0": {
+        "count": 80,
+        "question_accuracy": 0.55,
+        "fact_match_rate": 0.683333,
+        "seconds_per_batch_item": 0.943591
+      },
+      "E3": {
+        "count": 80,
+        "question_accuracy": 0.525,
+        "fact_match_rate": 0.645833,
+        "seconds_per_batch_item": 0.980668
+      },
+      "F4": {
+        "count": 80,
+        "question_accuracy": 0.525,
+        "fact_match_rate": 0.652083,
+        "seconds_per_batch_item": 1.715856
+      }
+    },
+    "description": {
+      "NoRAG": {
+        "count": 80,
+        "question_accuracy": 0.125,
+        "fact_match_rate": 0.16875,
+        "seconds_per_batch_item": 0.746097
+      },
+      "B0": {
+        "count": 80,
+        "question_accuracy": 0.6,
+        "fact_match_rate": 0.677083,
+        "seconds_per_batch_item": 1.937004
+      },
+      "E3": {
+        "count": 80,
+        "question_accuracy": 0.5625,
+        "fact_match_rate": 0.664583,
+        "seconds_per_batch_item": 1.170171
+      },
+      "F4": {
+        "count": 80,
+        "question_accuracy": 0.5875,
+        "fact_match_rate": 0.664583,
+        "seconds_per_batch_item": 1.852717
+      }
+    }
+  },
+  "field_filter_48": {
+    "B0": {
+      "count": 48,
+      "question_accuracy": 0.625,
+      "fact_match_rate": 0.736111,
+      "seconds_per_batch_item": 2.092405
+    },
+    "NoFilter": {
+      "count": 48,
+      "question_accuracy": 0.666667,
+      "fact_match_rate": 0.767361,
+      "seconds_per_batch_item": 2.171132
+    },
+    "OracleFilter": {
+      "count": 48,
+      "question_accuracy": 0.6875,
+      "fact_match_rate": 0.777778,
+      "seconds_per_batch_item": 1.672611
+    }
+  },
+  "retrieval_depth_48": {
+    "B0": {
+      "count": 48,
+      "question_accuracy": 0.625,
+      "fact_match_rate": 0.736111,
+      "seconds_per_batch_item": 2.092405
+    },
+    "K3": {
+      "count": 48,
+      "question_accuracy": 0.479167,
+      "fact_match_rate": 0.621528,
+      "seconds_per_batch_item": 0.811404
+    },
+    "K5": {
+      "count": 48,
+      "question_accuracy": 0.5,
+      "fact_match_rate": 0.631944,
+      "seconds_per_batch_item": 0.892706
+    },
+    "K15": {
+      "count": 48,
+      "question_accuracy": 0.604167,
+      "fact_match_rate": 0.756944,
+      "seconds_per_batch_item": 1.310799
+    },
+    "DynamicK": {
+      "count": 48,
+      "question_accuracy": 0.583333,
+      "fact_match_rate": 0.736111,
+      "seconds_per_batch_item": 1.688951
+    }
+  },
+  "merge_48": {
+    "B0": {
+      "count": 48,
+      "question_accuracy": 0.625,
+      "fact_match_rate": 0.736111,
+      "seconds_per_batch_item": 2.092405
+    },
+    "NoMerge": {
+      "count": 48,
+      "question_accuracy": 0.604167,
+      "fact_match_rate": 0.725694,
+      "seconds_per_batch_item": 2.096521
+    }
+  },
+  "retriever_comparison_48": {
+    "NoRAG": {
+      "count": 48,
+      "question_accuracy": 0.0625,
+      "fact_match_rate": 0.09375,
+      "seconds_per_batch_item": 0.651802
+    },
+    "B0": {
+      "count": 48,
+      "question_accuracy": 0.625,
+      "fact_match_rate": 0.736111,
+      "seconds_per_batch_item": 2.092405
+    },
+    "E1": {
+      "count": 48,
+      "question_accuracy": 0.583333,
+      "fact_match_rate": 0.715278,
+      "seconds_per_batch_item": 1.095141
+    },
+    "E3": {
+      "count": 48,
+      "question_accuracy": 0.5625,
+      "fact_match_rate": 0.715278,
+      "seconds_per_batch_item": 1.018512
+    },
+    "F3": {
+      "count": 48,
+      "question_accuracy": 0.479167,
+      "fact_match_rate": 0.642361,
+      "seconds_per_batch_item": 1.720188
+    },
+    "F4": {
+      "count": 48,
+      "question_accuracy": 0.520833,
+      "fact_match_rate": 0.684028,
+      "seconds_per_batch_item": 2.269609
+    }
+  },
+  "retrieval_answer_link_48": {
+    "B0": {
+      "retrieval_recall_at_10": {
+        "count": 48,
+        "recall": 0.871528
+      },
+      "all_gold_in_context": {
+        "count": 37,
+        "question_accuracy": 0.783784,
+        "fact_match_rate": 0.851351,
+        "seconds_per_batch_item": 2.132461
+      },
+      "some_gold_missing_from_context": {
+        "count": 11,
+        "question_accuracy": 0.090909,
+        "fact_match_rate": 0.348485,
+        "seconds_per_batch_item": 1.957669
+      }
+    },
+    "E1": {
+      "retrieval_recall_at_10": {
+        "count": 48,
+        "recall": 0.861111
+      },
+      "all_gold_in_context": {
+        "count": 36,
+        "question_accuracy": 0.75,
+        "fact_match_rate": 0.833333,
+        "seconds_per_batch_item": 1.114645
+      },
+      "some_gold_missing_from_context": {
+        "count": 12,
+        "question_accuracy": 0.083333,
+        "fact_match_rate": 0.361111,
+        "seconds_per_batch_item": 1.03663
+      }
+    },
+    "E3": {
+      "retrieval_recall_at_10": {
+        "count": 48,
+        "recall": 0.861111
+      },
+      "all_gold_in_context": {
+        "count": 36,
+        "question_accuracy": 0.722222,
+        "fact_match_rate": 0.833333,
+        "seconds_per_batch_item": 1.046487
+      },
+      "some_gold_missing_from_context": {
+        "count": 12,
+        "question_accuracy": 0.083333,
+        "fact_match_rate": 0.361111,
+        "seconds_per_batch_item": 0.934587
+      }
+    },
+    "F3": {
+      "retrieval_recall_at_10": {
+        "count": 48,
+        "recall": 0.850694
+      },
+      "all_gold_in_context": {
+        "count": 36,
+        "question_accuracy": 0.638889,
+        "fact_match_rate": 0.763889,
+        "seconds_per_batch_item": 1.846636
+      },
+      "some_gold_missing_from_context": {
+        "count": 12,
+        "question_accuracy": 0.0,
+        "fact_match_rate": 0.277778,
+        "seconds_per_batch_item": 1.340846
+      }
+    },
+    "F4": {
+      "retrieval_recall_at_10": {
+        "count": 48,
+        "recall": 0.850694
+      },
+      "all_gold_in_context": {
+        "count": 36,
+        "question_accuracy": 0.694444,
+        "fact_match_rate": 0.819444,
+        "seconds_per_batch_item": 1.641336
+      },
+      "some_gold_missing_from_context": {
+        "count": 12,
+        "question_accuracy": 0.0,
+        "fact_match_rate": 0.277778,
+        "seconds_per_batch_item": 4.154428
+      }
+    }
+  },
+  "unique_generated_prompts": 1069,
+  "prompt_token_cap": 128,
+  "ablation_questions": [
+    "T1-01-official",
+    "T1-03-alias",
+    "T1-05-description",
+    "T1-06-official",
+    "T1-08-alias",
+    "T1-10-description",
+    "T1-12-official",
+    "T1-13-alias",
+    "T1-15-description",
+    "T1-16-official",
+    "T1-18-alias",
+    "T1-20-description",
+    "T2-01-official",
+    "T2-03-alias",
+    "T2-05-description",
+    "T2-06-official",
+    "T2-08-alias",
+    "T2-10-description",
+    "T2-12-official",
+    "T2-13-alias",
+    "T2-15-description",
+    "T2-16-official",
+    "T2-18-alias",
+    "T2-20-description",
+    "T3-01-official",
+    "T3-03-alias",
+    "T3-05-description",
+    "T3-06-official",
+    "T3-08-alias",
+    "T3-10-description",
+    "T3-12-official",
+    "T3-13-alias",
+    "T3-15-description",
+    "T3-16-official",
+    "T3-18-alias",
+    "T3-20-description",
+    "T4-01-official",
+    "T4-03-alias",
+    "T4-05-description",
+    "T4-06-official",
+    "T4-08-alias",
+    "T4-10-description",
+    "T4-12-official",
+    "T4-13-alias",
+    "T4-15-description",
+    "T4-16-official",
+    "T4-18-alias",
+    "T4-20-description"
+  ],
+  "grader": "fact aliases, numeric boundaries, course-associated comparison facts"
+}

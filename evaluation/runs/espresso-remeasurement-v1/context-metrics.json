@@ -1,0 +1,145 @@
+{
+  "NoRAG": {
+    "count": 240,
+    "gold_recall_at_retrieval": 0.0,
+    "gold_recall_in_context": 0.0,
+    "context_precision": 0.0,
+    "context_chunks": 0.0,
+    "context_tokens": 0.0,
+    "context_entities": 0.0,
+    "context_units": 0.0,
+    "retrieved_count": 0.0
+  },
+  "B0": {
+    "count": 240,
+    "gold_recall_at_retrieval": 0.85625,
+    "gold_recall_in_context": 0.8375,
+    "context_precision": 0.40046,
+    "context_chunks": 4.545833,
+    "context_tokens": 539.9625,
+    "context_entities": 3.125,
+    "context_units": 3.125,
+    "retrieved_count": 10.0
+  },
+  "E1": {
+    "count": 240,
+    "gold_recall_at_retrieval": 0.825,
+    "gold_recall_in_context": 0.80625,
+    "context_precision": 0.427369,
+    "context_chunks": 4.008333,
+    "context_tokens": 451.916667,
+    "context_entities": 2.604167,
+    "context_units": 2.604167,
+    "retrieved_count": 10.0
+  },
+  "E3": {
+    "count": 240,
+    "gold_recall_at_retrieval": 0.826389,
+    "gold_recall_in_context": 0.807639,
+    "context_precision": 0.418767,
+    "context_chunks": 3.9875,
+    "context_tokens": 452.129167,
+    "context_entities": 2.558333,
+    "context_units": 2.558333,
+    "retrieved_count": 10.0
+  },
+  "F3": {
+    "count": 240,
+    "gold_recall_at_retrieval": 0.840278,
+    "gold_recall_in_context": 0.821528,
+    "context_precision": 0.344327,
+    "context_chunks": 5.283333,
+    "context_tokens": 766.454167,
+    "context_entities": 4.170833,
+    "context_units": 4.170833,
+    "retrieved_count": 10.0
+  },
+  "F4": {
+    "count": 240,
+    "gold_recall_at_retrieval": 0.848611,
+    "gold_recall_in_context": 0.829861,
+    "context_precision": 0.326141,
+    "context_chunks": 5.554167,
+    "context_tokens": 836.65,
+    "context_entities": 4.45,
+    "context_units": 4.45,
+    "retrieved_count": 10.0
+  },
+  "NoFilter": {
+    "count": 240,
+    "gold_recall_at_retrieval": 0.85625,
+    "gold_recall_in_context": 0.85625,
+    "context_precision": 0.1375,
+    "context_chunks": 10.0,
+    "context_tokens": 1251.479167,
+    "context_entities": 3.904167,
+    "context_units": 3.904167,
+    "retrieved_count": 10.0
+  },
+  "OracleFilter": {
+    "count": 240,
+    "gold_recall_at_retrieval": 0.85625,
+    "gold_recall_in_context": 0.85625,
+    "context_precision": 0.508019,
+    "context_chunks": 3.566667,
+    "context_tokens": 460.170833,
+    "context_entities": 3.0,
+    "context_units": 3.0,
+    "retrieved_count": 10.0
+  },
+  "K3": {
+    "count": 240,
+    "gold_recall_at_retrieval": 0.690972,
+    "gold_recall_in_context": 0.674306,
+    "context_precision": 0.613889,
+    "context_chunks": 1.983333,
+    "context_tokens": 244.0125,
+    "context_entities": 1.520833,
+    "context_units": 1.520833,
+    "retrieved_count": 3.0
+  },
+  "K5": {
+    "count": 240,
+    "gold_recall_at_retrieval": 0.766667,
+    "gold_recall_in_context": 0.747917,
+    "context_precision": 0.534861,
+    "context_chunks": 2.720833,
+    "context_tokens": 327.129167,
+    "context_entities": 1.9625,
+    "context_units": 1.9625,
+    "retrieved_count": 5.0
+  },
+  "K15": {
+    "count": 240,
+    "gold_recall_at_retrieval": 0.879167,
+    "gold_recall_in_context": 0.860417,
+    "context_precision": 0.315009,
+    "context_chunks": 6.191667,
+    "context_tokens": 730.533333,
+    "context_entities": 4.2875,
+    "context_units": 4.2875,
+    "retrieved_count": 15.0
+  },
+  "DynamicK": {
+    "count": 240,
+    "gold_recall_at_retrieval": 0.852083,
+    "gold_recall_in_context": 0.833333,
+    "context_precision": 0.45218,
+    "context_chunks": 4.620833,
+    "context_tokens": 528.3375,
+    "context_entities": 3.175,
+    "context_units": 3.175,
+    "retrieved_count": 10.441667
+  },
+  "NoMerge": {
+    "count": 240,
+    "gold_recall_at_retrieval": 0.85625,
+    "gold_recall_in_context": 0.8375,
+    "context_precision": 0.40046,
+    "context_chunks": 4.545833,
+    "context_tokens": 539.9125,
+    "context_entities": 3.125,
+    "context_units": 4.545833,
+    "retrieved_count": 10.0
+  }
+}

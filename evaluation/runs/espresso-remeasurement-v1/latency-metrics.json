@@ -1,0 +1,396 @@
+{
+  "unit": "seconds",
+  "count_per_method": 8,
+  "observations": [
+    {
+      "id": "T1-01-official",
+      "method": "NoRAG",
+      "query_analyzer": 0.0,
+      "query_embedding": 0.0,
+      "entity_search": 0.0,
+      "expanded_embedding": 0.0,
+      "passage_rank": 0.0,
+      "generation": 0.57606,
+      "measured_stage_sum": 0.57606
+    },
+    {
+      "id": "T1-01-official",
+      "method": "B0",
+      "query_analyzer": 2.71882,
+      "query_embedding": 0.018125700000382494,
+      "entity_search": 0.0,
+      "expanded_embedding": 0.0,
+      "passage_rank": 0.0008262999999715248,
+      "generation": 0.49519,
+      "measured_stage_sum": 3.232962000000354
+    },
+    {
+      "id": "T1-01-official",
+      "method": "E3",
+      "query_analyzer": 2.71882,
+      "query_embedding": 0.018125700000382494,
+      "entity_search": 0.00017630000002100132,
+      "expanded_embedding": 0.018193600000813603,
+      "passage_rank": 8.410000009462237e-05,
+      "generation": 0.49742,
+      "measured_stage_sum": 3.2528197000013117
+    },
+    {
+      "id": "T1-01-official",
+      "method": "F4",
+      "query_analyzer": 2.71882,
+      "query_embedding": 0.018125700000382494,
+      "entity_search": 0.00017630000002100132,
+      "expanded_embedding": 0.018193600000813603,
+      "passage_rank": 0.0011684999990393408,
+      "generation": 0.67311,
+      "measured_stage_sum": 3.4295941000002563
+    },
+    {
+      "id": "T1-13-alias",
+      "method": "NoRAG",
+      "query_analyzer": 0.0,
+      "query_embedding": 0.0,
+      "entity_search": 0.0,
+      "expanded_embedding": 0.0,
+      "passage_rank": 0.0,
+      "generation": 0.59066,
+      "measured_stage_sum": 0.59066
+    },
+    {
+      "id": "T1-13-alias",
+      "method": "B0",
+      "query_analyzer": 1.9642,
+      "query_embedding": 0.01794990000053076,
+      "entity_search": 0.0,
+      "expanded_embedding": 0.0,
+      "passage_rank": 6.510000093840063e-05,
+      "generation": 0.38793,
+      "measured_stage_sum": 2.370145000001469
+    },
+    {
+      "id": "T1-13-alias",
+      "method": "E3",
+      "query_analyzer": 1.9642,
+      "query_embedding": 0.01794990000053076,
+      "entity_search": 0.0001253000009455718,
+      "expanded_embedding": 0.021011499999076477,
+      "passage_rank": 9.240000144927762e-05,
+      "generation": 1.43273,
+      "measured_stage_sum": 3.4361091000020023
+    },
+    {
+      "id": "T1-13-alias",
+      "method": "F4",
+      "query_analyzer": 1.9642,
+      "query_embedding": 0.01794990000053076,
+      "entity_search": 0.0001253000009455718,
+      "expanded_embedding": 0.021011499999076477,
+      "passage_rank": 0.00023040000087348744,
+      "generation": 1.62171,
+      "measured_stage_sum": 3.6252271000014265
+    },
+    {
+      "id": "T2-03-alias",
+      "method": "NoRAG",
+      "query_analyzer": 0.0,
+      "query_embedding": 0.0,
+      "entity_search": 0.0,
+      "expanded_embedding": 0.0,
+      "passage_rank": 0.0,
+      "generation": 2.7221,
+      "measured_stage_sum": 2.7221
+    },
+    {
+      "id": "T2-03-alias",
+      "method": "B0",
+      "query_analyzer": 2.67726,
+      "query_embedding": 0.01839029999973718,
+      "entity_search": 0.0,
+      "expanded_embedding": 0.0,
+      "passage_rank": 7.920000098238233e-05,
+      "generation": 3.4925,
+      "measured_stage_sum": 6.18822950000072
+    },
+    {
+      "id": "T2-03-alias",
+      "method": "E3",
+      "query_analyzer": 2.67726,
+      "query_embedding": 0.01839029999973718,
+      "entity_search": 0.00012999999853491317,
+      "expanded_embedding": 0.018749500000922126,
+      "passage_rank": 0.0001052999996318249,
+      "generation": 2.47472,
+      "measured_stage_sum": 5.189355099998826
+    },
+    {
+      "id": "T2-03-alias",
+      "method": "F4",
+      "query_analyzer": 2.67726,
+      "query_embedding": 0.01839029999973718,
+      "entity_search": 0.00012999999853491317,
+      "expanded_embedding": 0.018749500000922126,
+      "passage_rank": 0.0002592999990156386,
+      "generation": 3.51926,
+      "measured_stage_sum": 6.234049099998209
+    },
+    {
+      "id": "T2-15-description",
+      "method": "NoRAG",
+      "query_analyzer": 0.0,
+      "query_embedding": 0.0,
+      "entity_search": 0.0,
+      "expanded_embedding": 0.0,
+      "passage_rank": 0.0,
+      "generation": 2.91573,
+      "measured_stage_sum": 2.91573
+    },
+    {
+      "id": "T2-15-description",
+      "method": "B0",
+      "query_analyzer": 3.06235,
+      "query_embedding": 0.019161099999109865,
+      "entity_search": 0.0,
+      "expanded_embedding": 0.0,
+      "passage_rank": 9.850000060396269e-05,
+      "generation": 4.11709,
+      "measured_stage_sum": 7.198699599999713
+    },
+    {
+      "id": "T2-15-description",
+      "method": "E3",
+      "query_analyzer": 3.06235,
+      "query_embedding": 0.019161099999109865,
+      "entity_search": 0.00013130000115779694,
+      "expanded_embedding": 0.01829619999989518,
+      "passage_rank": 7.839999852876645e-05,
+      "generation": 4.13137,
+      "measured_stage_sum": 7.231386999998692
+    },
+    {
+      "id": "T2-15-description",
+      "method": "F4",
+      "query_analyzer": 3.06235,
+      "query_embedding": 0.019161099999109865,
+      "entity_search": 0.00013130000115779694,
+      "expanded_embedding": 0.01829619999989518,
+      "passage_rank": 0.00022539999918080866,
+      "generation": 6.15181,
+      "measured_stage_sum": 9.251973999999343
+    },
+    {
+      "id": "T3-05-description",
+      "method": "NoRAG",
+      "query_analyzer": 0.0,
+      "query_embedding": 0.0,
+      "entity_search": 0.0,
+      "expanded_embedding": 0.0,
+      "passage_rank": 0.0,
+      "generation": 3.66507,
+      "measured_stage_sum": 3.66507
+    },
+    {
+      "id": "T3-05-description",
+      "method": "B0",
+      "query_analyzer": 2.82197,
+      "query_embedding": 0.01857220000056259,
+      "entity_search": 0.0,
+      "expanded_embedding": 0.0,
+      "passage_rank": 5.7899998864741065e-05,
+      "generation": 3.85807,
+      "measured_stage_sum": 6.698670099999427
+    },
+    {
+      "id": "T3-05-description",
+      "method": "E3",
+      "query_analyzer": 2.82197,
+      "query_embedding": 0.01857220000056259,
+      "entity_search": 0.00012319999950705096,
+      "expanded_embedding": 0.01899269999921671,
+      "passage_rank": 6.209999992279336e-05,
+      "generation": 3.3287,
+      "measured_stage_sum": 6.188420199999209
+    },
+    {
+      "id": "T3-05-description",
+      "method": "F4",
+      "query_analyzer": 2.82197,
+      "query_embedding": 0.01857220000056259,
+      "entity_search": 0.00012319999950705096,
+      "expanded_embedding": 0.01899269999921671,
+      "passage_rank": 0.00021209999977145344,
+      "generation": 7.52283,
+      "measured_stage_sum": 10.382700199999057
+    },
+    {
+      "id": "T3-12-official",
+      "method": "NoRAG",
+      "query_analyzer": 0.0,
+      "query_embedding": 0.0,
+      "entity_search": 0.0,
+      "expanded_embedding": 0.0,
+      "passage_rank": 0.0,
+      "generation": 1.32908,
+      "measured_stage_sum": 1.32908
+    },
+    {
+      "id": "T3-12-official",
+      "method": "B0",
+      "query_analyzer": 3.15491,
+      "query_embedding": 0.018840999999156338,
+      "entity_search": 0.0,
+      "expanded_embedding": 0.0,
+      "passage_rank": 0.00014449999980570283,
+      "generation": 0.48392,
+      "measured_stage_sum": 3.657815499998962
+    },
+    {
+      "id": "T3-12-official",
+      "method": "E3",
+      "query_analyzer": 3.15491,
+      "query_embedding": 0.018840999999156338,
+      "entity_search": 0.00020509999922069255,
+      "expanded_embedding": 0.0198660000005475,
+      "passage_rank": 9.229999886883888e-05,
+      "generation": 0.55538,
+      "measured_stage_sum": 3.7492943999977935
+    },
+    {
+      "id": "T3-12-official",
+      "method": "F4",
+      "query_analyzer": 3.15491,
+      "query_embedding": 0.018840999999156338,
+      "entity_search": 0.00020509999922069255,
+      "expanded_embedding": 0.0198660000005475,
+      "passage_rank": 0.000234499999351101,
+      "generation": 0.7165,
+      "measured_stage_sum": 3.9105565999982757
+    },
+    {
+      "id": "T4-01-official",
+      "method": "NoRAG",
+      "query_analyzer": 0.0,
+      "query_embedding": 0.0,
+      "entity_search": 0.0,
+      "expanded_embedding": 0.0,
+      "passage_rank": 0.0,
+      "generation": 3.80529,
+      "measured_stage_sum": 3.80529
+    },
+    {
+      "id": "T4-01-official",
+      "method": "B0",
+      "query_analyzer": 2.30915,
+      "query_embedding": 0.01964410000073258,
+      "entity_search": 0.0,
+      "expanded_embedding": 0.0,
+      "passage_rank": 8.009999874047935e-05,
+      "generation": 3.40931,
+      "measured_stage_sum": 5.738184199999473
+    },
+    {
+      "id": "T4-01-official",
+      "method": "E3",
+      "query_analyzer": 2.30915,
+      "query_embedding": 0.01964410000073258,
+      "entity_search": 0.00012859999878855888,
+      "expanded_embedding": 0.020441599999685423,
+      "passage_rank": 8.010000055946875e-05,
+      "generation": 3.43015,
+      "measured_stage_sum": 5.779594399999766
+    },
+    {
+      "id": "T4-01-official",
+      "method": "F4",
+      "query_analyzer": 2.30915,
+      "query_embedding": 0.01964410000073258,
+      "entity_search": 0.00012859999878855888,
+      "expanded_embedding": 0.020441599999685423,
+      "passage_rank": 0.00024060000032477546,
+      "generation": 3.44318,
+      "measured_stage_sum": 5.792784899999531
+    },
+    {
+      "id": "T4-13-alias",
+      "method": "NoRAG",
+      "query_analyzer": 0.0,
+      "query_embedding": 0.0,
+      "entity_search": 0.0,
+      "expanded_embedding": 0.0,
+      "passage_rank": 0.0,
+      "generation": 1.40797,
+      "measured_stage_sum": 1.40797
+    },
+    {
+      "id": "T4-13-alias",
+      "method": "B0",
+      "query_analyzer": 2.84485,
+      "query_embedding": 0.019986899998912122,
+      "entity_search": 0.0,
+      "expanded_embedding": 0.0,
+      "passage_rank": 7.329999971261714e-05,
+      "generation": 5.42515,
+      "measured_stage_sum": 8.290060199998624
+    },
+    {
+      "id": "T4-13-alias",
+      "method": "E3",
+      "query_analyzer": 2.84485,
+      "query_embedding": 0.019986899998912122,
+      "entity_search": 0.00014759999976377003,
+      "expanded_embedding": 0.022724300000845687,
+      "passage_rank": 7.279999954334926e-05,
+      "generation": 1.84919,
+      "measured_stage_sum": 4.736971599999065
+    },
+    {
+      "id": "T4-13-alias",
+      "method": "F4",
+      "query_analyzer": 2.84485,
+      "query_embedding": 0.019986899998912122,
+      "entity_search": 0.00014759999976377003,
+      "expanded_embedding": 0.022724300000845687,
+      "passage_rank": 0.0002330999996047467,
+      "generation": 1.76108,
+      "measured_stage_sum": 4.649021899999126
+    }
+  ],
+  "median": {
+    "NoRAG": {
+      "query_analyzer": 0.0,
+      "query_embedding": 0.0,
+      "entity_search": 0.0,
+      "expanded_embedding": 0.0,
+      "passage_rank": 0.0,
+      "generation": 2.065035,
+      "measured_stage_sum": 2.065035
+    },
+    "B0": {
+      "query_analyzer": 2.7703949999999997,
+      "query_embedding": 0.018706599999859463,
+      "entity_search": 0.0,
+      "expanded_embedding": 0.0,
+      "passage_rank": 7.964999986143084e-05,
+      "generation": 3.450905,
+      "measured_stage_sum": 5.9632068500000965
+    },
+    "E3": {
+      "query_analyzer": 2.7703949999999997,
+      "query_embedding": 0.018706599999859463,
+      "entity_search": 0.00013064999984635506,
+      "expanded_embedding": 0.019429349999882106,
+      "passage_rank": 8.210000032704556e-05,
+      "generation": 2.161955,
+      "measured_stage_sum": 4.963163349998945
+    },
+    "F4": {
+      "query_analyzer": 2.7703949999999997,
+      "query_embedding": 0.018706599999859463,
+      "entity_search": 0.00013064999984635506,
+      "expanded_embedding": 0.019429349999882106,
+      "passage_rank": 0.00023379999947792385,
+      "generation": 2.60213,
+      "measured_stage_sum": 5.220903399999329
+    }
+  }
+}

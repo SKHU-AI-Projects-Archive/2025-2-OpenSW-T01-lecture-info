@@ -26,6 +26,11 @@ async def lifespan(app: FastAPI):
 
         index_path = os.getenv("LECTURE_INDEX_DIR")
         app.state.answer = initialize(Path(index_path) if index_path else None)
+    elif mode == "research":
+        from utils.evidence_rag import DEFAULT_MODEL, initialize
+
+        model_path = Path(os.environ.get("LECTURE_RESEARCH_MODEL", str(DEFAULT_MODEL)))
+        app.state.answer = initialize(model_path)
     else:
         raise ValueError(f"Unknown LECTURE_RAG_MODE: {mode}")
     print("✅ FastAPI 준비 완료!")

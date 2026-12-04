@@ -1,0 +1,409 @@
+{
+  "source_sha256": "9b332467cc78c53f362512e4518c6b6ace26019eb100b6e7bd543e8ede330789",
+  "test": [
+    {
+      "id": "T3-01-description",
+      "group": "T3-01",
+      "type": "T3",
+      "form": "description",
+      "question": "소프트웨어 쪽 전공 선택 수업에서 수강평 숫자가 최소 4.6은 되는 과목 이름과 점수를 전부 써 줘.",
+      "facts": [
+        {
+          "passage": "10:별점:1",
+          "record": 10,
+          "field": "별점",
+          "aliases": [
+            "5.0"
+          ],
+          "include_professor": false
+        },
+        {
+          "passage": "12:별점:1",
+          "record": 12,
+          "field": "별점",
+          "aliases": [
+            "4.67"
+          ],
+          "include_professor": false
+        },
+        {
+          "passage": "16:별점:1",
+          "record": 16,
+          "field": "별점",
+          "aliases": [
+            "5.0"
+          ],
+          "include_professor": false
+        }
+      ],
+      "list_request": true,
+      "exact_title_present": false,
+      "entities": [
+        10,
+        12,
+        16
+      ],
+      "gold_passages": [
+        "10:별점:1",
+        "12:별점:1",
+        "16:별점:1"
+      ],
+      "gold_fields": [
+        "별점"
+      ]
+    },
+    {
+      "id": "T3-01-official",
+      "group": "T3-01",
+      "type": "T3",
+      "form": "official",
+      "question": "소프트웨어전공 전공선택 중 별점이 4.6 이상인 수업 전체를 점수와 같이 보여 주세요.",
+      "facts": [
+        {
+          "passage": "10:별점:1",
+          "record": 10,
+          "field": "별점",
+          "aliases": [
+            "5.0"
+          ],
+          "include_professor": false
+        },
+        {
+          "passage": "12:별점:1",
+          "record": 12,
+          "field": "별점",
+          "aliases": [
+            "4.67"
+          ],
+          "include_professor": false
+        },
+        {
+          "passage": "16:별점:1",
+          "record": 16,
+          "field": "별점",
+          "aliases": [
+            "5.0"
+          ],
+          "include_professor": false
+        }
+      ],
+      "list_request": true,
+      "exact_title_present": false,
+      "entities": [
+        10,
+        12,
+        16
+      ],
+      "gold_passages": [
+        "10:별점:1",
+        "12:별점:1",
+        "16:별점:1"
+      ],
+      "gold_fields": [
+        "별점"
+      ]
+    },
+    {
+      "id": "T3-02-description",
+      "group": "T3-02",
+      "type": "T3",
+      "form": "description",
+      "question": "소프트웨어 전공자가 반드시 들어야 하는 것 가운데 받은 점수가 4.4에 못 닿는 강의를 점수와 함께 전부 알려줘.",
+      "facts": [
+        {
+          "passage": "6:별점:1",
+          "record": 6,
+          "field": "별점",
+          "aliases": [
+            "4.25"
+          ],
+          "include_professor": false
+        }
+      ],
+      "list_request": true,
+      "exact_title_present": false,
+      "entities": [
+        6
+      ],
+      "gold_passages": [
+        "6:별점:1"
+      ],
+      "gold_fields": [
+        "별점"
+      ]
+    },
+    {
+      "id": "T3-02-official",
+      "group": "T3-02",
+      "type": "T3",
+      "form": "official",
+      "question": "소프트웨어전공에서 필수로 지정된 수업 중 평점 4.4 미만에 해당하는 강의와 점수를 모두 적어줘.",
+      "facts": [
+        {
+          "passage": "6:별점:1",
+          "record": 6,
+          "field": "별점",
+          "aliases": [
+            "4.25"
+          ],
+          "include_professor": false
+        }
+      ],
+      "list_request": true,
+      "exact_title_present": false,
+      "entities": [
+        6
+      ],
+      "gold_passages": [
+        "6:별점:1"
+      ],
+      "gold_fields": [
+        "별점"
+      ]
+    },
+    {
+      "id": "T3-03-description",
+      "group": "T3-03",
+      "type": "T3",
+      "form": "description",
+      "question": "통신공학 쪽에서 선택해 들을 수 있는 과목 중 수강생 점수가 3을 넘지 않는 수업과 점수를 빠뜨리지 말고 알려줘.",
+      "facts": [
+        {
+          "passage": "17:별점:1",
+          "record": 17,
+          "field": "별점",
+          "aliases": [
+            "3.0"
+          ],
+          "include_professor": false
+        }
+      ],
+      "list_request": true,
+      "exact_title_present": false,
+      "entities": [
+        17
+      ],
+      "gold_passages": [
+        "17:별점:1"
+      ],
+      "gold_fields": [
+        "별점"
+      ]
+    },
+    {
+      "id": "T3-03-official",
+      "group": "T3-03",
+      "type": "T3",
+      "form": "official",
+      "question": "정보통신공학전공 전공선택 중 수강평 점수가 3 이하인 강의 전체의 이름과 점수를 알려줘.",
+      "facts": [
+        {
+          "passage": "17:별점:1",
+          "record": 17,
+          "field": "별점",
+          "aliases": [
+            "3.0"
+          ],
+          "include_professor": false
+        }
+      ],
+      "list_request": true,
+      "exact_title_present": false,
+      "entities": [
+        17
+      ],
+      "gold_passages": [
+        "17:별점:1"
+      ],
+      "gold_fields": [
+        "별점"
+      ]
+    },
+    {
+      "id": "T3-04-description",
+      "group": "T3-04",
+      "type": "T3",
+      "form": "description",
+      "question": "AI 전공에서 필수로 들어야 할 수업 중 수강평 점수가 4.95보다 높은 걸 점수와 함께 하나도 빠짐없이 알려 줘.",
+      "facts": [
+        {
+          "passage": "49:별점:1",
+          "record": 49,
+          "field": "별점",
+          "aliases": [
+            "5.0"
+          ],
+          "include_professor": false
+        },
+        {
+          "passage": "50:별점:1",
+          "record": 50,
+          "field": "별점",
+          "aliases": [
+            "5.0"
+          ],
+          "include_professor": false
+        }
+      ],
+      "list_request": true,
+      "exact_title_present": false,
+      "entities": [
+        49,
+        50
+      ],
+      "gold_passages": [
+        "49:별점:1",
+        "50:별점:1"
+      ],
+      "gold_fields": [
+        "별점"
+      ]
+    },
+    {
+      "id": "T3-04-official",
+      "group": "T3-04",
+      "type": "T3",
+      "form": "official",
+      "question": "인공지능전공 전공필수에서 평점이 4.95를 초과한 과목 전체와 점수를 알려 주세요.",
+      "facts": [
+        {
+          "passage": "49:별점:1",
+          "record": 49,
+          "field": "별점",
+          "aliases": [
+            "5.0"
+          ],
+          "include_professor": false
+        },
+        {
+          "passage": "50:별점:1",
+          "record": 50,
+          "field": "별점",
+          "aliases": [
+            "5.0"
+          ],
+          "include_professor": false
+        }
+      ],
+      "list_request": true,
+      "exact_title_present": false,
+      "entities": [
+        49,
+        50
+      ],
+      "gold_passages": [
+        "49:별점:1",
+        "50:별점:1"
+      ],
+      "gold_fields": [
+        "별점"
+      ]
+    },
+    {
+      "id": "T3-05-description",
+      "group": "T3-05",
+      "type": "T3",
+      "form": "description",
+      "question": "SW 융합의 선택 강의들 가운데 평점이 딱 5점인 것들을 빠짐없이 점수와 함께 알려 줘.",
+      "facts": [
+        {
+          "passage": "41:별점:1",
+          "record": 41,
+          "field": "별점",
+          "aliases": [
+            "5.0"
+          ],
+          "include_professor": false
+        },
+        {
+          "passage": "42:별점:1",
+          "record": 42,
+          "field": "별점",
+          "aliases": [
+            "5.0"
+          ],
+          "include_professor": false
+        }
+      ],
+      "list_request": true,
+      "exact_title_present": false,
+      "entities": [
+        41,
+        42
+      ],
+      "gold_passages": [
+        "41:별점:1",
+        "42:별점:1"
+      ],
+      "gold_fields": [
+        "별점"
+      ]
+    },
+    {
+      "id": "T3-05-official",
+      "group": "T3-05",
+      "type": "T3",
+      "form": "official",
+      "question": "소프트웨어융합전공 전공선택 강의 중 평점이 정확히 5인 강의를 점수와 함께 모두 알려 주세요.",
+      "facts": [
+        {
+          "passage": "41:별점:1",
+          "record": 41,
+          "field": "별점",
+          "aliases": [
+            "5.0"
+          ],
+          "include_professor": false
+        },
+        {
+          "passage": "42:별점:1",
+          "record": 42,
+          "field": "별점",
+          "aliases": [
+            "5.0"
+          ],
+          "include_professor": false
+        }
+      ],
+      "list_request": true,
+      "exact_title_present": false,
+      "entities": [
+        41,
+        42
+      ],
+      "gold_passages": [
+        "41:별점:1",
+        "42:별점:1"
+      ],
+      "gold_fields": [
+        "별점"
+      ]
+    },
+    {
+      "id": "T3-06-description",
+      "group": "T3-06",
+      "type": "T3",
+      "form": "description",
+      "question": "컴공 쪽에서 선택할 수 있는 수업 중 들은 사람들 점수가 적어도 4인 과목을 점수까지 전부 알려 줘.",
+      "facts": [],
+      "list_request": true,
+      "exact_title_present": false,
+      "entities": [],
+      "gold_passages": [],
+      "gold_fields": []
+    },
+    {
+      "id": "T3-06-official",
+      "group": "T3-06",
+      "type": "T3",
+      "form": "official",
+      "question": "컴퓨터공학전공 전공선택 중 기록된 평점이 4점 이상인 강의가 있으면 점수와 함께 모두 알려줘.",
+      "facts": [],
+      "list_request": true,
+      "exact_title_present": false,
+      "entities": [],
+      "gold_passages": [],
+      "gold_fields": []
+    }
+  ]
+}
