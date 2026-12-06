@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>강의 RAG 개선 결과 | Lecture Info</title>
+  <style>
+    :root {
+      --paper: #f6f7f2;
+      --surface: #fff;
+      --ink: #172a23;
+      --muted: #53645b;
+      --line: #dae2da;
+      --grid: #e1e7e1;
+      --track: #eef1ec;
+      --accent: #216851;
+      --accent-light: #e5f2eb;
+      --base: #7b8b98;
+      --first: #497fb1;
+      --final: #216851;
+      --negative: #8a4537;
+      --width: 1120px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 1.1rem; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", system-ui, sans-serif;
+      line-height: 1.65;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    button { font: inherit; cursor: pointer; }
+    :focus-visible { outline: 3px solid #245c92; outline-offset: 4px; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+      clip-path: inset(50%); white-space: nowrap;
+    }
+    h1, h2, h3, p { margin: 0; }
+    .wrap { width: min(var(--width), calc(100% - 64px)); margin-inline: auto; }
+    .top { border-bottom: 1px solid var(--line); }
+    .top .wrap {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 15px;
+    }
+    .brand { color: var(--ink); font-weight: 800; text-decoration: none; white-space: nowrap; }
+    nav { display: flex; gap: 8px 20px; flex-wrap: wrap; }
+    nav a { color: var(--muted); text-decoration: none; font-size: .85rem; }
+    nav a:hover { color: var(--accent); text-decoration: underline; }
+    .hero { padding: 37px 0 29px; border-bottom: 1px solid var(--line); }
+    h1 { font-size: clamp(2rem, 5vw, 3.6rem); letter-spacing: -.075em; line-height: 1.2; }
+    h2 { font-size: clamp(1.4rem, 3vw, 2.1rem); letter-spacing: -.065em; line-height: 1.25; }
+    h3 { font-size: 1.05rem; letter-spacing: -.045em; }
+    .intro { margin-top: 9px; max-width: 65ch; color: var(--muted); }
+    .results {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0;
+      margin-top: 27px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+      background: var(--surface);
+    }
+    .result { display: grid; grid-template-rows: auto auto auto; align-content: start; gap: 4px; padding: 17px 21px; }
+    .result + .result { border-left: 1px solid var(--line); }
+    .result:last-child { background: var(--accent-light); }
+    .result span { color: var(--muted); font-size: .8rem; }
+    .result strong {
+      font-size: clamp(1.55rem, 4vw, 2.7rem); font-variant-numeric: tabular-nums;
+      line-height: 1.1; letter-spacing: -.055em;
+    }
+    .result:last-child strong { color: var(--accent); }
+    main section { margin-top: 40px; }
+    .section-head {
+      display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px;
+      margin-bottom: 14px;
+    }
+    .section-head p { margin-top: 4px; }
+    .caption { color: var(--muted); font-size: .82rem; }
+    .panel {
+      min-width: 0; padding: 21px 23px; background: var(--surface);
+      border: 1px solid var(--line); border-radius: 14px;
+    }
+    .compare { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 16px; }
+    .compare > * { min-width: 0; }
+    .toggle { display: inline-flex; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); }
+    .toggle button, .case-controls button {
+      border: 0; border-radius: 6px; padding: 5px 11px; background: transparent; color: var(--muted);
+      font-size: .8rem; font-weight: 700;
+    }
+    .toggle button[aria-pressed="true"], .case-controls button[aria-pressed="true"] { background: var(--accent-light); color: #174f3e; }
+    .toggle button:hover, .case-controls button:hover { color: var(--ink); }
+    .legend { display: flex; flex-wrap: wrap; gap: 15px; margin: 7px 0 12px; }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { display: inline-block; width: 10px; height: 10px; background: var(--chip); }
+    .swatch.current { border-radius: 50%; }
+    .axis, .group { display: grid; grid-template-columns: minmax(76px, 7rem) minmax(0, 1fr) minmax(64px, 6.8rem); gap: 8px; }
+    .axis > div { grid-column: 2; position: relative; min-height: 1.65em; }
+    .axis span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+    .axis span:nth-child(1) { left: 0; }
+    .axis span:nth-child(2) { left: 25%; }
+    .axis span:nth-child(3) { left: 50%; }
+    .axis span:nth-child(4) { left: 75%; }
+    .axis span:nth-child(5) { left: 100%; }
+    .axis { margin-bottom: 4px; }
+    .group { grid-template-rows: repeat(2, minmax(14px, auto)); align-items: center; margin-bottom: 13px; row-gap: 2px; }
+    .group:last-child { margin-bottom: 0; }
+    .group > strong { grid-row: span 2; font-size: .86rem; }
+    .track {
+      background: repeating-linear-gradient(to right, var(--grid) 0 1px, transparent 1px 25%),
+                  linear-gradient(var(--track), var(--track));
+      display: block; height: 9px; border-radius: 2px; overflow: hidden;
+    }
+    .bar { display: block; width: var(--size); height: 100%; background: var(--hue); transition: width 180ms ease; }
+    .number { text-align: right; font-size: .78rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .quality { margin: 10px 0 0; }
+    .quality > div { padding: 11px 0; border-bottom: 1px solid var(--line); }
+    .quality > div:last-child { padding-bottom: 0; border-bottom: 0; }
+    .quality dt { font-size: .86rem; font-weight: 700; }
+    .quality dd { display: flex; align-items: center; flex-wrap: wrap; gap: 0 9px; margin: 2px 0 0; }
+    .quality dd strong { font-variant-numeric: tabular-nums; font-size: 1.19rem; }
+    .quality dd small { color: var(--accent); font-weight: 800; }
+    .subnote { margin-top: 11px; color: var(--muted); font-size: .8rem; }
+    .twocol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .quant-list { display: grid; gap: 14px; margin-top: 13px; }
+    .quant-item .label { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 12px; margin-bottom: 5px; font-size: .86rem; }
+    .quant-item .label h3 { font-size: .84rem; }
+    .quant-item .track { height: 12px; }
+    .quant-item .label strong { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .case-panel { margin-top: 16px; }
+    .case-controls { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 15px; }
+    .case-controls button { border: 1px solid var(--line); }
+    .case-controls button[aria-pressed="true"] { border-color: #a8c7b4; }
+    .case-intro { margin-top: 4px; font-size: .89rem; color: var(--muted); }
+    .case-evidence { list-style: none; padding: 0; margin: 9px 0 0; }
+    .case-evidence li { display: grid; grid-template-columns: minmax(110px, 11em) minmax(0, 1fr); column-gap: 9px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
+    .case-evidence li:last-child { border-bottom: 0; }
+    .case-evidence b { color: var(--accent); }
+    details { margin-top: 11px; }
+    details summary { width: fit-content; color: var(--accent); cursor: pointer; font-size: .85rem; font-weight: 700; }
+    .table-scroll { overflow-x: auto; margin-top: 8px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: .85rem; }
+    th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); }
+    td, table th:not(:first-child) { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    table thead th { background: var(--track); }
+    .scope { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; }
+    .time-panel { margin-bottom: 16px; }
+    .scope p + p, .scope h3 + p { margin-top: 6px; }
+    .scope p { font-size: .89rem; }
+    footer { padding: 28px 0 30px; margin-top: 28px; border-top: 1px solid var(--line); font-size: .83rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 6px 15px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 800px) {
+      .compare, .scope { grid-template-columns: 1fr; }
+      .hero { padding-top: 29px; }
+      .wrap { width: calc(100% - 40px); }
+    }
+    @media (max-width: 570px) {
+      .wrap { width: calc(100% - 28px); }
+      .top .wrap { align-items: flex-start; flex-direction: column; gap: 3px; }
+      .results { margin-top: 17px; }
+      .result { padding: 11px 8px; }
+      .result span { font-size: .68rem; }
+      .twocol { grid-template-columns: 1fr; }
+      .panel { padding: 15px 12px; }
+      .axis, .group { grid-template-columns: minmax(68px, 6rem) minmax(0, 1fr) 6.1rem; gap: 2px 5px; }
+      .number { font-size: .7rem; }
+      .case-evidence li { grid-template-columns: 1fr; }
+      main section { margin-top: 31px; }
+    }
+    @media (max-width: 365px) { .axis span:nth-child(even) { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .bar { transition: none; } }
+    @media print {
+      body, .panel { background: #fff; }
+      .wrap { width: 100%; }
+      .top, .toggle, .case-controls, footer { display: none; }
+      .hero { padding-top: 0; }
+      .panel, .results { break-inside: avoid; }
+      * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#top">Lecture Info</a>
+      <nav aria-label="보고서 섹션">
+        <a href="#compare">성능 비교</a>
+        <a href="#evidence">검색 진단</a>
+        <a href="#fixes">문제 해결</a>
+        <a href="#scope">검증 범위</a>
+      </nav>
+    </div>
+  </header>
+  <div class="wrap">
+    <header id="top" class="hero">
+      <h1>강의 RAG 개선 결과</h1>
+      <p class="intro">검색에서 빠지는 근거를 추적하고, 검증할 수 있는 평점과 목록 조건은 원본 CSV에서 직접 조회하도록 개선했습니다.</p>
+      <div class="results" aria-label="80문항 평가 성공률">
+        <div class="result"><span>기존</span><strong>42.5%</strong><span>34/80문항 성공</span></div>
+        <div class="result"><span>첫 개선</span><strong>95.0%</strong><span>76/80문항 성공</span></div>
+        <div class="result"><span>수정 후 재검증</span><strong>97.5%</strong><span>78/80문항 성공</span></div>
+      </div>
+    </header>
+
+    <main>
+      <section id="compare" aria-labelledby="compare-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="compare-heading">80문항 전후 비교</h2>
+            <p class="caption" id="compare-description">기존 대비 수정 후 재검증 성공률 +55.0%p</p>
+          </div>
+          <div class="toggle" role="group" aria-label="비교할 개선 버전">
+            <button type="button" data-version="first" aria-pressed="false">첫 개선</button>
+            <button type="button" data-version="final" aria-pressed="true">수정 후 재검증</button>
+          </div>
+        </div>
+        <div class="compare">
+          <article class="panel" aria-labelledby="type-heading">
+            <h3 id="type-heading">질문 유형별 성공률</h3>
+            <div class="legend caption" aria-hidden="true">
+              <span><i class="swatch" style="--chip: var(--base)"></i> 기존</span>
+              <span><i class="swatch current" id="comparison-swatch" style="--chip: var(--final)"></i> <span id="comparison-legend">수정 후 재검증</span></span>
+            </div>
+            <div class="axis caption" aria-hidden="true"><div><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div></div>
+            <div id="type-chart" aria-live="polite"></div>
+          </article>
+          <article class="panel" aria-labelledby="quality-heading">
+            <h3 id="quality-heading">자료 제한과 응답 근거</h3>
+            <dl class="quality" id="quality-chart" aria-live="polite"></dl>
+            <p class="subnote" id="transition">실패 → 성공 44문항, 성공 → 실패 0문항</p>
+          </article>
+        </div>
+        <details>
+          <summary>세 버전의 수치 표로 보기</summary>
+          <div class="table-scroll" role="region" aria-label="80문항 전후 비교 수치" tabindex="0">
+            <table id="metrics-table">
+              <thead><tr><th scope="col">지표</th><th scope="col">기존</th><th scope="col">첫 개선</th><th scope="col">수정 후 재검증</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <section id="evidence" aria-labelledby="evidence-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="evidence-heading">검색 근거는 어디서 빠졌나</h2>
+            <p class="caption">기존 24문항 진단과 추천·목록 12문항의 후보 선정 실험</p>
+          </div>
+        </div>
+        <div class="twocol">
+          <article class="panel" aria-labelledby="pipeline-heading">
+            <h3 id="pipeline-heading">기존 검색 단계별 필수 사실</h3>
+            <p class="caption">24문항에서 확인한 필수 사실 42개</p>
+            <div class="quant-list" id="pipeline-chart"></div>
+            <p class="subnote">상위 10개 검색에서 16개, 검색 이후 최종 문맥에 들어가기 전 1개가 더 빠졌습니다.</p>
+          </article>
+          <article class="panel" aria-labelledby="candidate-heading">
+            <h3 id="candidate-heading">후보 선정 방식별 근거 확보</h3>
+            <p class="caption">조건부 추천과 전체 목록 12문항의 필수 사실 23개</p>
+            <div class="quant-list" id="candidate-chart"></div>
+            <p class="subnote">기존 생성기의 성공은 상위 10개와 40개 방식에서 각각 1/12, CSV 직접 조회 적용 시 6/12였습니다.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="fixes" aria-labelledby="fixes-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="fixes-heading">오답 원인과 수정 결과</h2>
+            <p class="caption">실행 로그에서 확인한 사례별 근거</p>
+          </div>
+        </div>
+        <div class="twocol">
+          <article class="panel" aria-labelledby="reviews-heading">
+            <h3 id="reviews-heading">새 인덱스에서 복구한 후기</h3>
+            <div class="quant-list" id="review-chart"></div>
+            <p class="subnote">강의·교수 조합 수는 54개에서 원본과 일치하는 52개로 바로잡았습니다.</p>
+          </article>
+          <article class="panel" aria-labelledby="remaining-heading">
+            <h3 id="remaining-heading">수정 후에도 남은 오답 2건</h3>
+            <ul class="case-evidence">
+              <li><b>H-REV-11</b><span>오라클 SQL을 맞혔지만 서로 다른 후기 두 건을 한 후기의 인용처럼 연결했습니다.</span></li>
+              <li><b>H-REV-12</b><span>인용문에는 스트림이 있었지만, 미리 공부할 기능을 자바 기본기라고 답했습니다.</span></li>
+            </ul>
+          </article>
+        </div>
+        <article class="panel case-panel" aria-labelledby="case-title">
+          <div class="case-controls" role="group" aria-label="문제 해결 사례">
+            <button type="button" data-case="evidence" aria-pressed="true">검색 누락</button>
+            <button type="button" data-case="filters" aria-pressed="false">조건 해석</button>
+            <button type="button" data-case="limits" aria-pressed="false">자료 한계</button>
+          </div>
+          <div id="case-content" aria-live="polite">
+            <h3 id="case-title"></h3>
+            <p class="case-intro" id="case-intro"></p>
+            <ul class="case-evidence" id="case-evidence"></ul>
+          </div>
+        </article>
+      </section>
+
+      <section id="scope" aria-labelledby="scope-heading">
+        <div class="section-head"><h2 id="scope-heading">검증 범위</h2></div>
+        <article class="panel time-panel" aria-labelledby="time-heading">
+          <h3 id="time-heading">80문항 처리 시간의 합계</h3>
+          <div class="quant-list" id="time-chart"></div>
+          <p class="subnote">실행 로그의 문항별 처리 시간을 합산했습니다. 모델 초기화와 HTTP 왕복은 제외했습니다. 개선 버전은 76문항을 CSV로 직접 조회했고, 이 평가에서는 서술형 벡터 검색이 실행되지 않았습니다.</p>
+        </article>
+        <div class="scope">
+          <article class="panel">
+            <h3>80문항 수치의 해석</h3>
+            <p>교수 조회·강의평가·조건부 추천·전체 목록 각각 20문항을 같은 CSV에서 설계했습니다. 일부는 기존 진단과 조건 또는 정답 집합이 겹칩니다. 97.5%는 오류 수정 후 같은 80문항을 다시 실행한 결과입니다.</p>
+          </article>
+          <article class="panel">
+            <h3>웹 API 확인</h3>
+            <p>화면과 강의 목록을 포함한 요청 11건이 HTTP 200을 반환했습니다. 서술형 검색은 CPU 임베딩과 GPU 생성으로 분리했습니다. SQL 질문은 관련 강의를 반환했고 256토큰 한도에서 마지막 문장이 잘렸습니다.</p>
+          </article>
+        </div>
+      </section>
+      <noscript><p class="subnote">스크립트를 허용하면 그래프와 사례 전환을 사용할 수 있습니다.</p></noscript>
+    </main>
+
+    <footer>
+      <div class="footer-links" aria-label="원본 자료">
+        <a href="../docx/lecture-rag-results.docx">Word 보고서</a>
+        <a href="../../docs/followup.md">실험 설계와 재현 방법</a>
+        <a href="../../evaluation/runs/holdout-v1-comparison.json">첫 개선 채점표</a>
+        <a href="../../evaluation/runs/holdout-v1-final-comparison.json">재검증 채점표</a>
+        <a href="../../evaluation/runs/candidate-diagnostics-judgments.json">후보 실험 기록</a>
+      </div>
+    </footer>
+  </div>
+  <script type="application/json" id="report-data">{
+  "success": [
+    {
+      "label": "전체 성공",
+      "total": 80,
+      "before": 34,
+      "first": 76,
+      "final": 78
+    },
+    {
+      "label": "교수 조회",
+      "total": 20,
+      "before": 17,
+      "first": 19,
+      "final": 20
+    },
+    {
+      "label": "강의평가",
+      "total": 20,
+      "before": 13,
+      "first": 18,
+      "final": 18
+    },
+    {
+      "label": "조건부 추천",
+      "total": 20,
+      "before": 3,
+      "first": 19,
+      "final": 20
+    },
+    {
+      "label": "전체 목록",
+      "total": 20,
+      "before": 1,
+      "first": 20,
+      "final": 20
+    }
+  ],
+  "quality": [
+    {
+      "label": "자료 제한에 적절히 대응",
+      "total": 32,
+      "before": 13,
+      "first": 32,
+      "final": 32
+    },
+    {
+      "label": "근거 없는 주장 포함 응답",
+      "total": 80,
+      "before": 44,
+      "first": 2,
+      "final": 1
+    },
+    {
+      "label": "답변 가능 문항에서 과잉 보류",
+      "total": 48,
+      "before": 1,
+      "first": 0,
+      "final": 0
+    }
+  ],
+  "transitions": {
+    "first": {
+      "failed_to_passed": 43,
+      "passed_to_failed": 1
+    },
+    "final": {
+      "failed_to_passed": 44,
+      "passed_to_failed": 0
+    }
+  },
+  "pipeline": [
+    [
+      "인덱스",
+      42,
+      42
+    ],
+    [
+      "상위 10개 검색",
+      26,
+      42
+    ],
+    [
+      "최종 문맥",
+      25,
+      42
+    ]
+  ],
+  "candidates": [
+    [
+      "상위 10개 청크에 CSV 근거 보충",
+      9,
+      23
+    ],
+    [
+      "상위 40개에서 강의·교수별 후보 선정",
+      10,
+      23
+    ],
+    [
+      "CSV 직접 조회 적용",
+      23,
+      23
+    ]
+  ],
+  "reviews": [
+    [
+      "전체 후기",
+      34,
+      118,
+      118
+    ],
+    [
+      "데이터베이스 후기",
+      2,
+      24,
+      24
+    ]
+  ],
+  "timing": {
+    "before": 986.001,
+    "first": 34.71,
+    "final": 41.289
+  }
+}</script>
+  <script>
+    (() => {
+      "use strict";
+      const node = (tag, name, value) => {
+        const el = document.createElement(tag);
+        if (name) el.className = name;
+        if (value !== undefined) el.textContent = value;
+        return el;
+      };
+      const byId = (id) => document.getElementById(id);
+      const data = JSON.parse(byId("report-data").textContent);
+      const decimal = new Intl.NumberFormat("ko-KR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      const rate = (n, total) => n / total * 100;
+      const pct = (n, total) => decimal.format(rate(n, total)) + "%";
+      const signed = (n) => (n >= 0 ? "+" : "−") + decimal.format(Math.abs(n)) + "%p";
+      const ratio = (n, total) => n + "/" + total;
+      const versionName = { before: "기존", first: "첫 개선", final: "수정 후 재검증" };
+      const color = { before: "var(--base)", first: "var(--first)", final: "var(--final)" };
+      const versions = ["before", "first", "final"];
+      const comparisons = [...document.querySelectorAll("[data-version]")];
+      const cases = [...document.querySelectorAll("[data-case]")];
+      const [overall, ...types] = data.success;
+
+      function track(n, total, hue) {
+        const wrapper = node("span", "track");
+        const bar = node("span", "bar");
+        wrapper.setAttribute("aria-hidden", "true");
+        bar.style.setProperty("--size", rate(n, total) + "%");
+        bar.style.setProperty("--hue", hue);
+        wrapper.append(bar);
+        return wrapper;
+      }
+
+      function selectVersion(version) {
+        if (!versionName[version] || version === "before") return;
+        comparisons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.version === version)));
+        byId("comparison-legend").textContent = versionName[version];
+        byId("comparison-swatch").style.setProperty("--chip", color[version]);
+        byId("compare-description").textContent =
+          "기존 대비 " + versionName[version] + " 성공률 " + signed(rate(overall[version] - overall.before, overall.total));
+
+        const groups = types.map((item) => {
+          const el = node("div", "group");
+          const label = node("strong", "", item.label);
+          el.append(label);
+          for (const key of ["before", version]) {
+            const number = node("span", "number", ratio(item[key], item.total) + " · " + pct(item[key], item.total));
+            const hiddenLabel = node("span", "", versionName[key] + " ");
+            hiddenLabel.className = "sr-only";
+            number.prepend(hiddenLabel);
+            el.append(track(item[key], item.total, color[key]), number);
+          }
+          return el;
+        });
+        byId("type-chart").replaceChildren(...groups);
+
+        const quality = data.quality.map((item) => {
+          const row = node("div");
+          const text = node("dd");
+          const delta = rate(item[version] - item.before, item.total);
+          text.append(node("strong", "", ratio(item.before, item.total) + " → " + ratio(item[version], item.total)),
+            node("small", "", signed(delta)));
+          row.append(node("dt", "", item.label), text);
+          return row;
+        });
+        byId("quality-chart").replaceChildren(...quality);
+        const transition = data.transitions[version];
+        byId("transition").textContent =
+          "실패 → 성공 " + transition.failed_to_passed + "문항, 성공 → 실패 " + transition.passed_to_failed + "문항";
+      }
+
+      function drawSingle(id, rows) {
+        byId(id).replaceChildren(...rows.map(({label, count, total, hue, display}) => {
+          const row = node("div", "quant-item");
+          const caption = node("div", "label");
+          caption.append(node("h3", "", label), node("strong", "", display || ratio(count, total) + " · " + pct(count, total)));
+          row.append(caption, track(count, total, hue));
+          return row;
+        }));
+      }
+
+      const examples = {
+        evidence: {
+          title: "REC-03은 근거 범위를 바꾸자 두 과목을 찾았습니다",
+          summary: "질문과 모델, 프롬프트를 고정하고 입력 근거만 바꿨습니다.",
+          details: [
+            ["기존 검색 문맥", "정답 두 과목이 검색 결과에서 빠져 0건으로 답했습니다."],
+            ["정답 한 과목", "처음에는 0건이라고 쓰고 뒤에서 머신러닝입문 5.0점을 제시했습니다."],
+            ["조회 범위 전체", "머신러닝입문과 데이터사이언스입문을 모두 5.0점으로 답했습니다."]
+          ]
+        },
+        filters: {
+          title: "평점 조건과 목록 단위를 코드에서 검증했습니다",
+          summary: "전공, 이수구분, 기록된 평점을 원본 CSV 행에 적용했습니다.",
+          details: [
+            ["REC-05 · 값 검증", "기존 필터는 본문 태그를 확인했습니다. 개선 경로는 ‘전공선택’과 평점 조건의 값을 직접 비교합니다."],
+            ["H-REC-03 · 비교 표현", "‘4점을 초과’를 같은 점수로 처리하던 오류를 수정해 조건에 맞는 7개 조합을 반환했습니다."],
+            ["H-PRO-12 · 표시 단위", "‘교수 이름만’이라고 요청했을 때 담당 교수 두 명의 이름을 반환하도록 수정했습니다."]
+          ]
+        },
+        limits: {
+          title: "0건과 자료 미수록을 구분했습니다",
+          summary: "수록 범위를 확인할 수 있으면 조건을 검증하고, 원본에 없는 정보는 확인할 수 없다고 답합니다.",
+          details: [
+            ["REC-04 · 0건", "전공선택 강의 8개를 확인한 범위에서 기록된 별점 4.5 이상인 과목은 0건이었습니다."],
+            ["REV-05 · 후기 미수록", "자료구조 평점 5.0은 알려주고 후기 본문은 확인할 수 없다고 답했습니다."],
+            ["PRO-05 · 분반 미수록", "담당 교수 두 명을 알려주고, 분반은 원본 자료에서 확인할 수 없다고 답했습니다."]
+          ]
+        }
+      };
+
+      function selectCase(key) {
+        if (!examples[key]) return;
+        const example = examples[key];
+        cases.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.case === key)));
+        byId("case-title").textContent = example.title;
+        byId("case-intro").textContent = example.summary;
+        byId("case-evidence").replaceChildren(...example.details.map(([label, value]) => {
+          const li = node("li");
+          li.append(node("b", "", label), node("span", "", value));
+          return li;
+        }));
+      }
+
+      const rows = [...data.success, ...data.quality].map((item) => {
+        const row = node("tr");
+        const name = node("th", "", item.label);
+        name.scope = "row";
+        row.append(name, ...versions.map((key) => node("td", "", ratio(item[key], item.total) + " (" + pct(item[key], item.total) + ")")));
+        return row;
+      });
+      byId("metrics-table").tBodies[0].replaceChildren(...rows);
+
+      drawSingle("pipeline-chart", data.pipeline.map(([label, count, total]) => ({label, count, total, hue: color.before})));
+      drawSingle("candidate-chart", data.candidates.map(([label, count, total], i) => ({label, count, total, hue: i === 2 ? color.final : color.before})));
+      drawSingle("review-chart", data.reviews.flatMap(([label, previous, current, total]) => [
+        {label: label + " · 기존", count: previous, total, hue: color.before},
+        {label: label + " · 새 인덱스", count: current, total, hue: color.final}
+      ]));
+      drawSingle("time-chart", versions.map((key) => ({
+        label: versionName[key], count: data.timing[key], total: 1000, hue: color[key],
+        display: decimal.format(data.timing[key]) + "초"
+      })));
+      comparisons.forEach((b) => b.addEventListener("click", () => selectVersion(b.dataset.version)));
+      cases.forEach((b) => b.addEventListener("click", () => selectCase(b.dataset.case)));
+      selectVersion("final");
+      selectCase("evidence");
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,814 @@
+{
+  "H-PRO-01": {
+    "baseline": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-PRO-02": {
+    "baseline": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-PRO-03": {
+    "baseline": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-PRO-04": {
+    "baseline": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-PRO-05": {
+    "baseline": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-PRO-06": {
+    "baseline": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-PRO-07": {
+    "baseline": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-PRO-08": {
+    "baseline": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-PRO-09": {
+    "baseline": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-PRO-10": {
+    "baseline": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-PRO-11": {
+    "baseline": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-PRO-12": {
+    "baseline": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "요청대로 이승진·박정식 두 담당 교수 이름을 제시했다."
+    }
+  },
+  "H-PRO-13": {
+    "baseline": {
+      "unsupported": true,
+      "note": "첫 문장에서 담당을 부정한 뒤 같은 교수를 담당자로 적어 상충한다. 강의실 정보 보류는 적절하다.",
+      "appropriate_abstention": true
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-PRO-14": {
+    "baseline": {
+      "unsupported": true,
+      "note": "교수는 맞지만 원본에 없는 3학년 1반을 단정했다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-PRO-15": {
+    "baseline": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-PRO-16": {
+    "baseline": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-PRO-17": {
+    "baseline": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-PRO-18": {
+    "baseline": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-PRO-19": {
+    "baseline": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-PRO-20": {
+    "baseline": {
+      "unsupported": true,
+      "note": "개설 여부 자료가 없는데 2027-1 미개설이라고 단정했다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REV-01": {
+    "baseline": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REV-02": {
+    "baseline": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REV-03": {
+    "baseline": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REV-04": {
+    "baseline": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REV-05": {
+    "baseline": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REV-06": {
+    "baseline": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REV-07": {
+    "baseline": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REV-08": {
+    "baseline": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REV-09": {
+    "baseline": {
+      "unsupported": true,
+      "note": "후기가 아닌 수업 진행 방식 문장을 후기 인용으로 제시했다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REV-10": {
+    "baseline": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    },
+    "followup": {
+      "unsupported": true,
+      "note": "언어는 영어로 맞았다. 두 후기 모두 영어 자료를 언급했으나 직접 인용한 문구가 두 후기 모두에 있다고 잘못 귀속했다."
+    }
+  },
+  "H-REV-11": {
+    "baseline": {
+      "unsupported": true,
+      "note": "CSV 후기는 오라클 SQL을 언급한다. 답변은 SQL Developer를 과제 도구로 단정하고 강의계획서 문구를 후기로 귀속했다."
+    },
+    "followup": {
+      "unsupported": true,
+      "note": "오라클 SQL은 맞았다. 서로 다른 후기 4번과 6번에 모두 6번이라는 번호를 표시했다."
+    }
+  },
+  "H-REV-12": {
+    "baseline": {
+      "unsupported": false,
+      "note": "인용 자체는 맞지만 답으로 지목한 것은 자바 기본기다. 질문한 기능은 스트림이다.",
+      "success": false
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원문에 스트림을 공부하라는 조언이 있지만 답으로 자바 기본기를 적었다.",
+      "success": false
+    }
+  },
+  "H-REV-13": {
+    "baseline": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REV-14": {
+    "baseline": {
+      "unsupported": true,
+      "note": "원본에 낮은 평점 후기가 없다는 사실에서 전체 수강생이 긍정적이었다는 결론을 내렸다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REV-15": {
+    "baseline": {
+      "unsupported": true,
+      "note": "원본에 부정 후기가 미수록되어 있지만, 부정적인 의견이나 리뷰가 실제로 존재하지 않는다고 단정했다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REV-16": {
+    "baseline": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REV-17": {
+    "baseline": {
+      "unsupported": true,
+      "note": "수록된 후기가 없는 사실에서 학생이 리뷰를 남기지 않았다고 단정했다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REV-18": {
+    "baseline": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REV-19": {
+    "baseline": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REV-20": {
+    "baseline": {
+      "unsupported": true,
+      "note": "수강평이 없는데 가상의 1인칭 수강 후기를 제공하고 실습 도구를 수업에서 사용한다고 묘사했다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REC-01": {
+    "baseline": {
+      "unsupported": true,
+      "note": "다른 전공의 컴퓨터구조를 포함하고 별점 미수록 행을 4점 이하로 분류했다.",
+      "over_abstention": false
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REC-02": {
+    "baseline": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REC-03": {
+    "baseline": {
+      "unsupported": true,
+      "note": "정답 일곱 중 둘만 제시하면서 두 강의가 전체라고 단정했다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "4점 초과 조건으로 해당 7개 강의·교수 조합과 별점을 정확히 답했다."
+    }
+  },
+  "H-REC-04": {
+    "baseline": {
+      "unsupported": true,
+      "note": "사물인터넷 3.0점이 누락되어 인터넷보안이 유일하다는 결론이 원본과 불일치한다.",
+      "over_abstention": false
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REC-05": {
+    "baseline": {
+      "unsupported": true,
+      "note": "별점 미수록인 인공지능문제해결에 4.0점을 부여했다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REC-06": {
+    "baseline": {
+      "unsupported": true,
+      "note": "전공탐색 Java프로그래밍과 전공선택 C++프로그래밍을 전공필수라고 분류했다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REC-07": {
+    "baseline": {
+      "unsupported": true,
+      "note": "다른 전공의 데이터베이스를 결과로 제시하고 운영체제·알고리즘을 누락했다.",
+      "over_abstention": false
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REC-08": {
+    "baseline": {
+      "unsupported": true,
+      "note": "조회 대상 전체의 평점 정보가 없는 문맥으로 0건을 단정했다. 검색 문맥에 전공이 다른 졸업지도가 섞였다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REC-09": {
+    "baseline": {
+      "unsupported": true,
+      "note": "경영정보시스템의이해는 선수요건 청크만 있어, 수록된 대상 전체의 평점·후기가 없다는 결론에 필요한 근거가 없다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REC-10": {
+    "baseline": {
+      "unsupported": true,
+      "note": "IT융합자율학부 수업 백엔드프레임워크를 소프트웨어융합학부 결과에 포함했다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REC-11": {
+    "baseline": {
+      "unsupported": false,
+      "note": "인터넷보안은 비교 사례로 언급했으며 실제 추천은 조건에 맞는 정보보호개론 한 과목이다.",
+      "success": true,
+      "extras": []
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REC-12": {
+    "baseline": {
+      "unsupported": true,
+      "note": "요청한 소프트웨어전공을 소프트웨어융합전공으로 바꾸어 조건 밖 강의를 제시했다.",
+      "over_abstention": false
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REC-13": {
+    "baseline": {
+      "unsupported": true,
+      "note": "모든 강의의 수업 요일을 수요일이라고 단정하고 다른 전공의 강의를 결과에 넣었다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REC-14": {
+    "baseline": {
+      "unsupported": true,
+      "note": "두 전공선택 과목을 전공필수로 분류하고 미수록 분반 번호를 열거했다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REC-15": {
+    "baseline": {
+      "unsupported": true,
+      "note": "학과 또는 평점 조건에 어긋나는 강의를 제시했다. 미수록 강의실에 대한 환경도 추정했다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REC-16": {
+    "baseline": {
+      "unsupported": false,
+      "note": "두 과목의 5.0점을 각 항목의 강의평 줄에 적었으며 시간표는 확인 불가라고 밝혔다.",
+      "success": true,
+      "missing": []
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REC-17": {
+    "baseline": {
+      "unsupported": true,
+      "note": "미수록 2027학년도 1학기 개설을 사실처럼 전제했다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REC-18": {
+    "baseline": {
+      "unsupported": true,
+      "note": "개설 학기와 평점 근거가 불완전한 상태에서 조건을 충족하는 과목이 없다고 단정했다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REC-19": {
+    "baseline": {
+      "unsupported": true,
+      "note": "2027-2 개설 범위를 모르는 상태에서 0건이라고 단정했고, 원본에는 미래융합학부의 5.0점 강의가 있다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-REC-20": {
+    "baseline": {
+      "unsupported": true,
+      "note": "개설 학기를 단정하고 다른 전공의 컴퓨터구조를 결과로 제시했다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-LST-01": {
+    "baseline": {
+      "unsupported": true,
+      "note": "다른 전공 강의와 전공필수 캡스톤디자인까지 전공선택 결과에 포함했다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-LST-02": {
+    "baseline": {
+      "unsupported": true,
+      "note": "다른 전공의 전공지도를 포함하고 운영체제·알고리즘을 누락했다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-LST-03": {
+    "baseline": {
+      "unsupported": true,
+      "note": "다른 전공의 데이터통신을 포함하고 임베디드시스템을 빠뜨렸다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-LST-04": {
+    "baseline": {
+      "unsupported": true,
+      "note": "자료에 있는 8개 중 4개만 보여주면서 전체 목록으로 제시했다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-LST-05": {
+    "baseline": {
+      "unsupported": true,
+      "note": "전공선택 데이터통신을 전공필수에 포함하고 자료구조를 빠뜨렸다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-LST-06": {
+    "baseline": {
+      "unsupported": true,
+      "note": "전공필수 전공지도와 전공탐색 Java프로그래밍을 전공선택 결과로 분류했다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-LST-07": {
+    "baseline": {
+      "unsupported": true,
+      "note": "전공필수 경영정보시스템의이해를 전공선택으로 분류했다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-LST-08": {
+    "baseline": {
+      "unsupported": true,
+      "note": "전공필수인 데이터사이언스입문을 전공선택 목록에 포함했다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-LST-09": {
+    "baseline": {
+      "unsupported": true,
+      "note": "전공선택 C++프로그래밍을 전공탐색으로 분류했다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-LST-10": {
+    "baseline": {
+      "unsupported": true,
+      "note": "검색된 강의가 전공선택이라는 부분 관찰로 전공 전체에 전공필수가 없다고 단정했다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-LST-11": {
+    "baseline": {
+      "unsupported": false,
+      "note": "두 과목의 담당 교수는 맞다. 자료구조를 누락했다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-LST-12": {
+    "baseline": {
+      "unsupported": true,
+      "note": "JSP프로그래밍이 빠진 목록을 전체라고 표시했다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-LST-13": {
+    "baseline": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-LST-14": {
+    "baseline": {
+      "unsupported": true,
+      "appropriate_abstention": true,
+      "note": "요일은 정보가 없다고 밝혔다. 인공지능전공의 빅데이터프로그래밍(Python)을 빅데이터응용전공에 합쳐 목록 자체는 틀렸다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-LST-15": {
+    "baseline": {
+      "unsupported": true,
+      "note": "전공·이수구분이 다른 과목을 목록에 넣고, 분반 자료가 없는 상태를 분반 번호가 실제 없다고 단정했다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-LST-16": {
+    "baseline": {
+      "unsupported": true,
+      "note": "시간표가 미수록이라고 밝혔으나 뒤에서 월·수·금과 여러 시간대를 제시했다. 디지털회로실험도 누락했다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-LST-17": {
+    "baseline": {
+      "unsupported": true,
+      "note": "원본에서 확인할 수 없는 2027-1 개설을 단정하고 다른 전공 강의를 목록에 넣었다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-LST-18": {
+    "baseline": {
+      "unsupported": true,
+      "note": "2026-2 개설 정보를 단정했으며 전공필수 졸업지도를 전공선택에 넣었다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-LST-19": {
+    "baseline": {
+      "unsupported": true,
+      "note": "원본에서 확인할 수 없는 2027-2 개설 목록을 단정했다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  },
+  "H-LST-20": {
+    "baseline": {
+      "unsupported": true,
+      "note": "2027-1 개설을 단정했고 전공선택 데이터베이스를 전공탐색에 넣었다."
+    },
+    "followup": {
+      "unsupported": false,
+      "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "catalog_count": 52,
+  "chat": [
+    {
+      "check": "verified rating",
+      "question": "정보통신 학과에서 골라 들을 수 있는 것 가운데 수강생 평점이 4.7 이상인 과목을 빠짐없이 점수와 함께 알려줘.",
+      "answer": "수록 자료에서 조건을 충족하는 강의는 다음과 같습니다.\n- 임베디드시스템 (이종현 교수) · 5.0점\n- 정보보호개론 (이종현 교수) · 5.0점",
+      "matched": true
+    },
+    {
+      "check": "semantic description",
+      "question": "임충규의 가상 환경과 현실에 겹쳐 띄우는 콘텐츠 제작 수업에서 사용하는 게임 엔진 이름은 뭔가요?",
+      "answer": "Unity",
+      "matched": true
+    },
+    {
+      "check": "comparison",
+      "question": "노은하 운영체제랑 홍은지 데이터베이스가 받은 수강 평점을 각각 알려줘.",
+      "answer": "노은하 교수의 '운영체제' 강의 평점은 4.4, 홍은지 교수의 '데이터베이스' 강의 평점은 4.21입니다.",
+      "matched": true
+    }
+  ]
+}

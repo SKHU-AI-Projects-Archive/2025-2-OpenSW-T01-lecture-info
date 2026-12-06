@@ -1,0 +1,74 @@
+[
+  {
+    "id": "T1-01-official",
+    "query_embedding": 0.018125700000382494,
+    "entity_search": 0.00017630000002100132,
+    "expanded_embedding": 0.018193600000813603,
+    "B0_passage_rank": 0.0008262999999715248,
+    "E3_passage_rank": 8.410000009462237e-05,
+    "F4_passage_rank": 0.0011684999990393408
+  },
+  {
+    "id": "T1-13-alias",
+    "query_embedding": 0.01794990000053076,
+    "entity_search": 0.0001253000009455718,
+    "expanded_embedding": 0.021011499999076477,
+    "B0_passage_rank": 6.510000093840063e-05,
+    "E3_passage_rank": 9.240000144927762e-05,
+    "F4_passage_rank": 0.00023040000087348744
+  },
+  {
+    "id": "T2-03-alias",
+    "query_embedding": 0.01839029999973718,
+    "entity_search": 0.00012999999853491317,
+    "expanded_embedding": 0.018749500000922126,
+    "B0_passage_rank": 7.920000098238233e-05,
+    "E3_passage_rank": 0.0001052999996318249,
+    "F4_passage_rank": 0.0002592999990156386
+  },
+  {
+    "id": "T2-15-description",
+    "query_embedding": 0.019161099999109865,
+    "entity_search": 0.00013130000115779694,
+    "expanded_embedding": 0.01829619999989518,
+    "B0_passage_rank": 9.850000060396269e-05,
+    "E3_passage_rank": 7.839999852876645e-05,
+    "F4_passage_rank": 0.00022539999918080866
+  },
+  {
+    "id": "T3-05-description",
+    "query_embedding": 0.01857220000056259,
+    "entity_search": 0.00012319999950705096,
+    "expanded_embedding": 0.01899269999921671,
+    "B0_passage_rank": 5.7899998864741065e-05,
+    "E3_passage_rank": 6.209999992279336e-05,
+    "F4_passage_rank": 0.00021209999977145344
+  },
+  {
+    "id": "T3-12-official",
+    "query_embedding": 0.018840999999156338,
+    "entity_search": 0.00020509999922069255,
+    "expanded_embedding": 0.0198660000005475,
+    "B0_passage_rank": 0.00014449999980570283,
+    "E3_passage_rank": 9.229999886883888e-05,
+    "F4_passage_rank": 0.000234499999351101
+  },
+  {
+    "id": "T4-01-official",
+    "query_embedding": 0.01964410000073258,
+    "entity_search": 0.00012859999878855888,
+    "expanded_embedding": 0.020441599999685423,
+    "B0_passage_rank": 8.009999874047935e-05,
+    "E3_passage_rank": 8.010000055946875e-05,
+    "F4_passage_rank": 0.00024060000032477546
+  },
+  {
+    "id": "T4-13-alias",
+    "query_embedding": 0.019986899998912122,
+    "entity_search": 0.00014759999976377003,
+    "expanded_embedding": 0.022724300000845687,
+    "B0_passage_rank": 7.329999971261714e-05,
+    "E3_passage_rank": 7.279999954334926e-05,
+    "F4_passage_rank": 0.0002330999996047467
+  }
+]

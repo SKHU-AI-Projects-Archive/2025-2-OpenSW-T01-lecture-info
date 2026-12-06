@@ -13,9 +13,38 @@
 대학생들이 수강 신청 정보를 얻기 위해 학교 포털(강의계획서)과 커뮤니티(에브리타임 강의평가)를 번갈아 확인해야 하는 불편함을 해결하고자 개발되었습니다.
 **LangChain**과 **Open Source LLM**을 활용하여 흩어진 강의 정보를 통합하고, 자연어 대화를 통해 원하는 정보를 쉽고 빠르게 얻을 수 있습니다.
 
+다른 PC에서 이어서 개발하려면 [프로젝트 인수인계](docs/handoff.md)의 환경 설정과 기준선 재실행 방법을 참고하세요. 초기 개선과 후속 평가의 흐름은 [후속 연구 기록](docs/followup.md)에 정리했습니다.
+
+### 후속 연구 · 강의별 근거 검색 재설계
+
+강의명을 직접 쓰지 않은 질문, 여러 정보가 필요한 질문, 조건을 만족하는 전체 목록, 두 강의의 비교를 평가했습니다. 원문 질문으로 검색한 뒤 대상 강의와 요청 필드별로 근거를 배정합니다. 전공·이수구분·평점 조건이 확인되는 전체 목록은 CSV의 해당 범위를 전수 검사합니다. 검색기는 고정된 Snowflake 임베딩 위에 질문용·문단용 어댑터를 대조 학습으로 훈련했습니다.
+
+| 64문항 평가 | Dense | 대조 학습 검색기 | 전체 재설계 |
+| --- | ---: | ---: | ---: |
+| 검색 근거 Recall@10 | 76.9% | 87.6% | **95.2%** |
+| 완전 정답 | 36/64 | 40/64 | **51/64** |
+| 정답 강의명이 없는 질문의 완전 정답 | 17/40 | 18/40 | **29/40** |
+
+같은 강의 자료로 평가했고, 전체 재설계의 Recall에는 평점 목록 전수 조회로 확보한 근거도 들어갑니다. 별도로 만든 평점 목록 12문항의 완전 정답은 12/12였습니다.
+
+- [문제 정의, 해결 방안, 최종 수치와 오류 사례](evaluation/runs/research-redesign-v2/report.html)
+- [파인튜닝 코드, 가중치 재현, 학습 곡선과 검색 누락](evaluation/runs/research-redesign-v2/fine-tuning.html)
+- [64문항 지표](evaluation/runs/research-redesign-v2/metrics.json) · [문항별 근거와 응답](evaluation/runs/research-redesign-v2/traces.jsonl) · [별도 평점 목록 지표](evaluation/runs/research-redesign-scope-check/metrics.json)
+- [240문항 재측정 보고서](evaluation/runs/espresso-remeasurement-v1/report.html) · [초기 80문항 HTML 보고서](output/html/lecture-rag-results.html) · [초기 80문항 Word 보고서](output/docx/lecture-rag-results.docx)
+
+로컬 가상환경에서 `LECTURE_RAG_MODE=research`로 재설계 챗봇을 실행할 수 있습니다. 다음은 PowerShell 예시입니다.
+
+```powershell
+$env:LECTURE_RAG_MODE = 'research'
+python -m uvicorn api_server:app --host 127.0.0.1 --port 8000
+```
+
+수록된 어댑터와 CSV의 해시가 일치해야 합니다. 실행에는 Snowflake 임베딩과 Qwen3-4B 모델 환경이 필요합니다. [모델 설정과 평가 재현 명령](evaluation/runs/research-redesign-v2/README.md)
+
 ### 🎯 주요 기능
 * **자연어 질의응답:** "머신러닝입문 선수과목 알려줘", "이 수업 학점 잘 주나요?" 등 대화형 정보 검색.
 * **통합 정보 제공:** 강의 학습 내용, 선수 과목, 수업 방식, 그리고 실제 수강생들의 장단점 평가 요약 제공.
+* **강의 탐색:** 강의명·교수명·전공으로 검색하고 이수구분으로 필터링. 최근 질문과 저장한 강의는 브라우저에 보관.
 * **검색 증강 생성 (RAG):** 환각(Hallucination)을 최소화하고 정확한 데이터베이스 기반 답변 생성.
 
 ---
@@ -28,7 +57,7 @@
 | **Embedding** | **Snowflake/arctic-embed-l-v2.0** | 다국어 및 검색 성능이 최적화된 임베딩 모델 |
 | **Vector DB** | **ChromaDB** | 로컬 환경에서의 문서 벡터 저장 및 검색 |
 | **Backend** | **FastAPI** | REST API 서버 구축 및 모델 서빙 |
-| **Frontend** | **Streamlit** | 사용자 친화적인 채팅 인터페이스 구현 |
+| **Frontend** | **HTML, CSS, JavaScript** | 채팅, 강의 검색, 즐겨찾기를 제공하는 반응형 웹 화면 |
 | **Infra** | **Docker & NVIDIA CUDA** | GPU 가속 환경 및 배포 자동화 (CUDA 12.1) |
 
 ---
@@ -52,7 +81,7 @@
 
 ```bash
 graph TD
-    User([사용자]) -->|질문 입력| FE[Frontend (Streamlit)]
+    User([사용자]) -->|질문 입력| FE[Frontend (HTML/CSS/JS)]
     FE -->|REST API 요청| BE[Backend (FastAPI)]
     
     subgraph "RAG Engine"
@@ -75,14 +104,14 @@ graph TD
 ## Sub LLM 출력 예시
 {'k': 5, '필요 정보': ['교수명', '강의명', '학습내용']}
 ```
-3. k개 개수만큼 문서 검색(검색기: similarity_search_with_score)
+3. 현재 기준선은 `similarity_search_with_score`로 상위 10개 청크를 검색합니다. 질문 분석기가 반환한 `k`는 로그에 기록됩니다.
 ```
 ## 문서 검색 예시
 [Document(metadata={'강의명': '고급Python프로그래밍', '교수명': '홍성준', 'type': '선수과목과수강요건'}, page_content='강의명: 고급Python프로그래밍\n교수명: 홍성준\n학부명: 미래융합학부\n학과명: 인공지능전공\n\n[선수과목과수강요건]\n- Python프로그래밍'),
  Document(metadata={'강의명': '머신러닝입문', 'type': '선수과목과수강요건', '교수명': '홍성준'}, page_content='강의명: 머신러닝입문\n교수명: 홍성준\n학부명: 미래융합학부\n학과명: 인공지능전공\n\n[선수과목과수강요건]\n- Python프로그래밍')...]
  ```
  4. 검색된 문서를 필요 정보 항목으로 필터링
- 5. 전처리 된 검색 문서를 프롬프트에 추가
+ 5. 필터를 통과한 문서를 강의명·교수명 기준으로 병합한 뒤 프롬프트에 추가
  ```
  ## 최종 프롬프트 예시
  당신은 강의 추천을 돕는 AI 조교입니다. 아래 정보를 바탕으로 질문에 답해주세요.
@@ -136,7 +165,7 @@ graph TD
 
 **1) 저장소 복제**
 ```bash
-git clone [https://github.com/SKHU-OSS-2025-2/final-project-a-lecture-info.git](https://github.com/SKHU-OSS-2025-2/final-project-a-lecture-info.git)
+git clone https://github.com/SKHU-OSS-2025-2/final-project-a-lecture-info.git
 cd final-project-a-lecture-info
 ```
 
@@ -147,7 +176,7 @@ docker build -t skhu-lecture-bot .
 
 **3) 컨테이너 실행**
 ```bash
-docker run --gpus all -p 8501:8501 -p 8000:8000 --name lecture-bot skhu-lecture-bot
+docker run --gpus all -p 8501:8000 -p 8000:8000 --name lecture-bot skhu-lecture-bot
 ```
 
 **4) 접속**
@@ -160,25 +189,26 @@ API Docs: http://localhost:8000/docs
 
 ```bash
 .
-├── api_server.py       # FastAPI 백엔드 서버 (LLM 통신)
-├── ui_app.py           # Streamlit 프론트엔드 (채팅 UI)
+├── api_server.py       # FastAPI 웹 화면, 채팅 API, 강의 목록 API
+├── web/                # HTML과 CSS·JavaScript 등 화면 파일
+├── ui_app.py           # 초기 Streamlit 화면 소스
 ├── .github/workflows   # GitHub Actions
-│   └── deploy.yaml
+│   └── deploy.yml
 ├── models/             # model 저장 폴더
-├── .github/workflows   # GitHub Actions
-│   └── config.toml     # Streamlit 배경 설정
-├── images/s            # Streamlit 이미지 모음
+├── images/             # 초기 Streamlit 화면 이미지
 ├── data/
+│   ├── cleaned_data.csv # 강의 탐색 데이터
 │   └── text_data.txt   # 강의 정보 원본 데이터
 ├── utils/              # 핵심 로직 모듈
 │   ├── chatbot.py      # RAG 파이프라인 제어
+│   ├── course_catalog.py # 강의 탐색 데이터 로드
 │   ├── ingest.py       # 텍스트 데이터 전처리 및 Vector DB 생성
 │   ├── llm.py          # LLM 모델 로딩 (BitsAndBytes 4-bit)
 │   ├── rag.py          # 문서 검색 (Retriever) 로직
 │   ├── prompt.py       # 프롬프트 엔지니어링 템플릿
 │   └── embedding.py    # 임베딩 모델 설정
 ├── Dockerfile          # Docker 이미지 빌드 설정
-├── start.sh            # 서비스 실행 스크립트 (Backend + Frontend)
+├── start.sh            # FastAPI 실행 스크립트
 └── requirements.txt    # 의존성 패키지 목록
 ```
 ## 모델 비교(Qwen3-4B, Qwen2.5-3B-instruct)
@@ -214,8 +244,8 @@ API Docs: http://localhost:8000/docs
 답변: "데이터사이언스입문" 강의는 데이터 분석의 기초를 배우는 강의입니다. 이 강의는 데이터 전처리, 시각화, 결과 분석 등 데이터 분석의 주요 과정을 학습하며, 주어진 데이터로부터 문제를 정의하고 단계적으로 해결할 수 있는 능력을 키웁니다. 또한, 파이썬 라이브러리를 이용하여 데이터를 분석하고 그 결과를 시각화하는 실습 능력도 배우게 됩니다. 학습한 내용을 공공 데이터 등의 실전 데이터에 적용할 수 있는 실전적인 학습이 이루어집니다. 이 강의는 데이터 기반 사고의 기초를 습득하고, 데이터 분석의 기본적인 개념을 이해하는 데 도움이 되는 좋은 강의입니다.
 ```
 ---
-## 최종화면
-![최종화면](./images/최종화면.png)
+## 초기 Streamlit 화면
+![초기 Streamlit 화면](./images/최종화면.png)
 
 ## 역할 분담
 - 이상민 : 팀장, 기능 구현 및 전체적인 코드 리팩토링

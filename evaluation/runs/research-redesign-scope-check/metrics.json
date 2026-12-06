@@ -1,0 +1,217 @@
+{
+  "benchmark_sha256": "a9cc71ed2615f8b9d79bf33a7729edf8d57e7240fed1ae1c9ffef6cb588cdab3",
+  "groups": {
+    "all": {
+      "Dense": {
+        "n": 12,
+        "correct": 0,
+        "R@10": 0.3,
+        "context_recall": 0.3,
+        "avg_context_tokens": 259.08,
+        "routes": {
+          "rag": 12
+        }
+      },
+      "Clean": {
+        "n": 12,
+        "correct": 1,
+        "R@10": 0.4,
+        "context_recall": 0.4,
+        "avg_context_tokens": 621.92,
+        "routes": {
+          "rag": 12
+        }
+      },
+      "Redesign": {
+        "n": 12,
+        "correct": 12,
+        "R@10": 1.0,
+        "context_recall": 1.0,
+        "avg_context_tokens": 92.67,
+        "routes": {
+          "verified_rating_list": 12
+        }
+      }
+    },
+    "no_exact_title": {
+      "Dense": {
+        "n": 12,
+        "correct": 0,
+        "R@10": 0.3,
+        "context_recall": 0.3,
+        "avg_context_tokens": 259.08,
+        "routes": {
+          "rag": 12
+        }
+      },
+      "Clean": {
+        "n": 12,
+        "correct": 1,
+        "R@10": 0.4,
+        "context_recall": 0.4,
+        "avg_context_tokens": 621.92,
+        "routes": {
+          "rag": 12
+        }
+      },
+      "Redesign": {
+        "n": 12,
+        "correct": 12,
+        "R@10": 1.0,
+        "context_recall": 1.0,
+        "avg_context_tokens": 92.67,
+        "routes": {
+          "verified_rating_list": 12
+        }
+      }
+    },
+    "T3": {
+      "Dense": {
+        "n": 12,
+        "correct": 0,
+        "R@10": 0.3,
+        "context_recall": 0.3,
+        "avg_context_tokens": 259.08,
+        "routes": {
+          "rag": 12
+        }
+      },
+      "Clean": {
+        "n": 12,
+        "correct": 1,
+        "R@10": 0.4,
+        "context_recall": 0.4,
+        "avg_context_tokens": 621.92,
+        "routes": {
+          "rag": 12
+        }
+      },
+      "Redesign": {
+        "n": 12,
+        "correct": 12,
+        "R@10": 1.0,
+        "context_recall": 1.0,
+        "avg_context_tokens": 92.67,
+        "routes": {
+          "verified_rating_list": 12
+        }
+      }
+    },
+    "official": {
+      "Dense": {
+        "n": 6,
+        "correct": 0,
+        "R@10": 0.5,
+        "context_recall": 0.5,
+        "avg_context_tokens": 278.17,
+        "routes": {
+          "rag": 6
+        }
+      },
+      "Clean": {
+        "n": 6,
+        "correct": 1,
+        "R@10": 0.4,
+        "context_recall": 0.4,
+        "avg_context_tokens": 599.83,
+        "routes": {
+          "rag": 6
+        }
+      },
+      "Redesign": {
+        "n": 6,
+        "correct": 6,
+        "R@10": 1.0,
+        "context_recall": 1.0,
+        "avg_context_tokens": 92.67,
+        "routes": {
+          "verified_rating_list": 6
+        }
+      }
+    },
+    "description": {
+      "Dense": {
+        "n": 6,
+        "correct": 0,
+        "R@10": 0.1,
+        "context_recall": 0.1,
+        "avg_context_tokens": 240.0,
+        "routes": {
+          "rag": 6
+        }
+      },
+      "Clean": {
+        "n": 6,
+        "correct": 0,
+        "R@10": 0.4,
+        "context_recall": 0.4,
+        "avg_context_tokens": 644.0,
+        "routes": {
+          "rag": 6
+        }
+      },
+      "Redesign": {
+        "n": 6,
+        "correct": 6,
+        "R@10": 1.0,
+        "context_recall": 1.0,
+        "avg_context_tokens": 92.67,
+        "routes": {
+          "verified_rating_list": 6
+        }
+      }
+    },
+    "numeric_list": {
+      "Dense": {
+        "n": 12,
+        "correct": 0,
+        "R@10": 0.3,
+        "context_recall": 0.3,
+        "avg_context_tokens": 259.08,
+        "routes": {
+          "rag": 12
+        }
+      },
+      "Clean": {
+        "n": 12,
+        "correct": 1,
+        "R@10": 0.4,
+        "context_recall": 0.4,
+        "avg_context_tokens": 621.92,
+        "routes": {
+          "rag": 12
+        }
+      },
+      "Redesign": {
+        "n": 12,
+        "correct": 12,
+        "R@10": 1.0,
+        "context_recall": 1.0,
+        "avg_context_tokens": 92.67,
+        "routes": {
+          "verified_rating_list": 12
+        }
+      }
+    }
+  },
+  "unique_generated_prompts": 24,
+  "clean_rgl_query_only_R@10": 0.4,
+  "paired_deltas": {
+    "recall": {
+      "intents": 5,
+      "delta": 0.7,
+      "cluster_ci95": [
+        0.5,
+        0.9
+      ]
+    },
+    "complete": {
+      "intents": 6,
+      "delta": 1.0,
+      "cluster_ci95": [
+        1.0,
+        1.0
+      ]
+    }
+  }
+}

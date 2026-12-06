@@ -1,0 +1,27 @@
+{
+  "validation": {
+    "BM25": {
+      "count": 28,
+      "P@1": 0.892857,
+      "P@3": 0.428571,
+      "gold_coverage@3": 0.946429,
+      "gold_coverage@5": 0.964286
+    },
+    "Dense": {
+      "count": 28,
+      "P@1": 0.642857,
+      "P@3": 0.369048,
+      "gold_coverage@3": 0.821429,
+      "gold_coverage@5": 0.982143
+    },
+    "BM25+Qwen": {
+      "count": 28,
+      "P@1": 0.964286,
+      "P@3": 0.428571,
+      "gold_coverage@3": 0.946429,
+      "gold_coverage@5": 0.964286
+    }
+  },
+  "parse_failures": 0,
+  "count": 136
+}

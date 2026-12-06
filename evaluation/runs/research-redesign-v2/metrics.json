@@ -1,0 +1,388 @@
+{
+  "benchmark_sha256": "9467939a1d36db4a4236e973000030f549c69aa39e8eed16f295d713ba1b2209",
+  "groups": {
+    "all": {
+      "Dense": {
+        "n": 64,
+        "correct": 36,
+        "R@10": 0.768817,
+        "context_recall": 0.744624,
+        "avg_context_tokens": 497.48,
+        "routes": {
+          "rag": 64
+        }
+      },
+      "Clean": {
+        "n": 64,
+        "correct": 40,
+        "R@10": 0.876344,
+        "context_recall": 0.86828,
+        "avg_context_tokens": 908.81,
+        "routes": {
+          "rag": 64
+        }
+      },
+      "Redesign": {
+        "n": 64,
+        "correct": 51,
+        "R@10": 0.951613,
+        "context_recall": 0.951613,
+        "avg_context_tokens": 874.44,
+        "routes": {
+          "semantic": 43,
+          "verified_rating_list": 10,
+          "semantic_list": 11
+        }
+      }
+    },
+    "no_exact_title": {
+      "Dense": {
+        "n": 40,
+        "correct": 17,
+        "R@10": 0.662281,
+        "context_recall": 0.635965,
+        "avg_context_tokens": 526.88,
+        "routes": {
+          "rag": 40
+        }
+      },
+      "Clean": {
+        "n": 40,
+        "correct": 18,
+        "R@10": 0.798246,
+        "context_recall": 0.798246,
+        "avg_context_tokens": 1015.23,
+        "routes": {
+          "rag": 40
+        }
+      },
+      "Redesign": {
+        "n": 40,
+        "correct": 29,
+        "R@10": 0.921053,
+        "context_recall": 0.921053,
+        "avg_context_tokens": 822.4,
+        "routes": {
+          "semantic": 20,
+          "verified_rating_list": 10,
+          "semantic_list": 10
+        }
+      }
+    },
+    "T1": {
+      "Dense": {
+        "n": 16,
+        "correct": 15,
+        "R@10": 1.0,
+        "context_recall": 1.0,
+        "avg_context_tokens": 705.31,
+        "routes": {
+          "rag": 16
+        }
+      },
+      "Clean": {
+        "n": 16,
+        "correct": 16,
+        "R@10": 1.0,
+        "context_recall": 1.0,
+        "avg_context_tokens": 1332.75,
+        "routes": {
+          "rag": 16
+        }
+      },
+      "Redesign": {
+        "n": 16,
+        "correct": 14,
+        "R@10": 1.0,
+        "context_recall": 1.0,
+        "avg_context_tokens": 1182.94,
+        "routes": {
+          "semantic": 16
+        }
+      }
+    },
+    "T2": {
+      "Dense": {
+        "n": 16,
+        "correct": 12,
+        "R@10": 0.9375,
+        "context_recall": 0.90625,
+        "avg_context_tokens": 636.5,
+        "routes": {
+          "rag": 16
+        }
+      },
+      "Clean": {
+        "n": 16,
+        "correct": 11,
+        "R@10": 0.96875,
+        "context_recall": 0.9375,
+        "avg_context_tokens": 946.12,
+        "routes": {
+          "rag": 16
+        }
+      },
+      "Redesign": {
+        "n": 16,
+        "correct": 12,
+        "R@10": 0.9375,
+        "context_recall": 0.9375,
+        "avg_context_tokens": 990.25,
+        "routes": {
+          "semantic": 16
+        }
+      }
+    },
+    "T3": {
+      "Dense": {
+        "n": 16,
+        "correct": 4,
+        "R@10": 0.583333,
+        "context_recall": 0.511905,
+        "avg_context_tokens": 333.0,
+        "routes": {
+          "rag": 16
+        }
+      },
+      "Clean": {
+        "n": 16,
+        "correct": 5,
+        "R@10": 0.738095,
+        "context_recall": 0.738095,
+        "avg_context_tokens": 1009.0,
+        "routes": {
+          "rag": 16
+        }
+      },
+      "Redesign": {
+        "n": 16,
+        "correct": 15,
+        "R@10": 1.0,
+        "context_recall": 1.0,
+        "avg_context_tokens": 472.75,
+        "routes": {
+          "verified_rating_list": 10,
+          "semantic_list": 6
+        }
+      }
+    },
+    "T4": {
+      "Dense": {
+        "n": 16,
+        "correct": 5,
+        "R@10": 0.53125,
+        "context_recall": 0.53125,
+        "avg_context_tokens": 315.12,
+        "routes": {
+          "rag": 16
+        }
+      },
+      "Clean": {
+        "n": 16,
+        "correct": 8,
+        "R@10": 0.78125,
+        "context_recall": 0.78125,
+        "avg_context_tokens": 347.38,
+        "routes": {
+          "rag": 16
+        }
+      },
+      "Redesign": {
+        "n": 16,
+        "correct": 10,
+        "R@10": 0.875,
+        "context_recall": 0.875,
+        "avg_context_tokens": 851.81,
+        "routes": {
+          "semantic": 11,
+          "semantic_list": 5
+        }
+      }
+    },
+    "official": {
+      "Dense": {
+        "n": 32,
+        "correct": 22,
+        "R@10": 0.913978,
+        "context_recall": 0.897849,
+        "avg_context_tokens": 422.38,
+        "routes": {
+          "rag": 32
+        }
+      },
+      "Clean": {
+        "n": 32,
+        "correct": 25,
+        "R@10": 0.973118,
+        "context_recall": 0.956989,
+        "avg_context_tokens": 792.22,
+        "routes": {
+          "rag": 32
+        }
+      },
+      "Redesign": {
+        "n": 32,
+        "correct": 30,
+        "R@10": 1.0,
+        "context_recall": 1.0,
+        "avg_context_tokens": 839.06,
+        "routes": {
+          "semantic": 23,
+          "verified_rating_list": 5,
+          "semantic_list": 4
+        }
+      }
+    },
+    "description": {
+      "Dense": {
+        "n": 32,
+        "correct": 14,
+        "R@10": 0.623656,
+        "context_recall": 0.591398,
+        "avg_context_tokens": 572.59,
+        "routes": {
+          "rag": 32
+        }
+      },
+      "Clean": {
+        "n": 32,
+        "correct": 15,
+        "R@10": 0.77957,
+        "context_recall": 0.77957,
+        "avg_context_tokens": 1025.41,
+        "routes": {
+          "rag": 32
+        }
+      },
+      "Redesign": {
+        "n": 32,
+        "correct": 21,
+        "R@10": 0.903226,
+        "context_recall": 0.903226,
+        "avg_context_tokens": 909.81,
+        "routes": {
+          "semantic": 20,
+          "verified_rating_list": 5,
+          "semantic_list": 7
+        }
+      }
+    },
+    "numeric_list": {
+      "Dense": {
+        "n": 10,
+        "correct": 1,
+        "R@10": 0.395833,
+        "context_recall": 0.395833,
+        "avg_context_tokens": 277.7,
+        "routes": {
+          "rag": 10
+        }
+      },
+      "Clean": {
+        "n": 10,
+        "correct": 1,
+        "R@10": 0.666667,
+        "context_recall": 0.666667,
+        "avg_context_tokens": 656.0,
+        "routes": {
+          "rag": 10
+        }
+      },
+      "Redesign": {
+        "n": 10,
+        "correct": 10,
+        "R@10": 1.0,
+        "context_recall": 1.0,
+        "avg_context_tokens": 97.4,
+        "routes": {
+          "verified_rating_list": 10
+        }
+      }
+    },
+    "text_list": {
+      "Dense": {
+        "n": 6,
+        "correct": 3,
+        "R@10": 0.833333,
+        "context_recall": 0.666667,
+        "avg_context_tokens": 425.17,
+        "routes": {
+          "rag": 6
+        }
+      },
+      "Clean": {
+        "n": 6,
+        "correct": 4,
+        "R@10": 0.833333,
+        "context_recall": 0.833333,
+        "avg_context_tokens": 1597.33,
+        "routes": {
+          "rag": 6
+        }
+      },
+      "Redesign": {
+        "n": 6,
+        "correct": 5,
+        "R@10": 1.0,
+        "context_recall": 1.0,
+        "avg_context_tokens": 1098.33,
+        "routes": {
+          "semantic_list": 6
+        }
+      }
+    },
+    "semantic_questions": {
+      "Dense": {
+        "n": 54,
+        "correct": 35,
+        "R@10": 0.824074,
+        "context_recall": 0.796296,
+        "avg_context_tokens": 538.19,
+        "routes": {
+          "rag": 54
+        }
+      },
+      "Clean": {
+        "n": 54,
+        "correct": 39,
+        "R@10": 0.907407,
+        "context_recall": 0.898148,
+        "avg_context_tokens": 955.63,
+        "routes": {
+          "rag": 54
+        }
+      },
+      "Redesign": {
+        "n": 54,
+        "correct": 41,
+        "R@10": 0.944444,
+        "context_recall": 0.944444,
+        "avg_context_tokens": 1018.33,
+        "routes": {
+          "semantic": 43,
+          "semantic_list": 11
+        }
+      }
+    }
+  },
+  "unique_generated_prompts": 176,
+  "clean_rgl_query_only_R@10": 0.86828,
+  "paired_deltas": {
+    "recall": {
+      "intents": 31,
+      "delta": 0.1827956989247312,
+      "cluster_ci95": [
+        0.08870967741935484,
+        0.2850134408602153
+      ]
+    },
+    "complete": {
+      "intents": 32,
+      "delta": 0.234375,
+      "cluster_ci95": [
+        0.09375,
+        0.375
+      ]
+    }
+  }
+}

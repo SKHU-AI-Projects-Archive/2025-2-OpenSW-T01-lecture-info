@@ -1,0 +1,2264 @@
+{
+  "dataset": "lecture-info-holdout-v1",
+  "source_sha256": "9b332467cc78c53f362512e4518c6b6ace26019eb100b6e7bd543e8ede330789",
+  "summary": {
+    "baseline": {
+      "success": 34,
+      "by_type": {
+        "professor_lookup": 17,
+        "review_summary": 13,
+        "conditional_recommendation": 3,
+        "exhaustive_listing": 1
+      },
+      "by_answerability": {
+        "full": 23,
+        "partial": 6,
+        "unanswerable": 5
+      },
+      "appropriate_abstention": 13,
+      "over_abstention": 1,
+      "unsupported_flagged": 44,
+      "unsupported_reviewed": 80
+    },
+    "followup": {
+      "success": 77,
+      "by_type": {
+        "professor_lookup": 20,
+        "review_summary": 17,
+        "conditional_recommendation": 20,
+        "exhaustive_listing": 20
+      },
+      "by_answerability": {
+        "full": 45,
+        "partial": 16,
+        "unanswerable": 16
+      },
+      "appropriate_abstention": 32,
+      "over_abstention": 0,
+      "unsupported_flagged": 2,
+      "unsupported_reviewed": 80
+    },
+    "transitions": {
+      "failed_to_passed": 44,
+      "passed_to_failed": 1
+    }
+  },
+  "cases": [
+    {
+      "id": "H-PRO-01",
+      "type": "professor_lookup",
+      "answerability": "full",
+      "baseline": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-PRO-02",
+      "type": "professor_lookup",
+      "answerability": "full",
+      "baseline": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-PRO-03",
+      "type": "professor_lookup",
+      "answerability": "full",
+      "baseline": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-PRO-04",
+      "type": "professor_lookup",
+      "answerability": "full",
+      "baseline": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-PRO-05",
+      "type": "professor_lookup",
+      "answerability": "full",
+      "baseline": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-PRO-06",
+      "type": "professor_lookup",
+      "answerability": "full",
+      "baseline": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-PRO-07",
+      "type": "professor_lookup",
+      "answerability": "full",
+      "baseline": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-PRO-08",
+      "type": "professor_lookup",
+      "answerability": "full",
+      "baseline": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-PRO-09",
+      "type": "professor_lookup",
+      "answerability": "full",
+      "baseline": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-PRO-10",
+      "type": "professor_lookup",
+      "answerability": "full",
+      "baseline": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-PRO-11",
+      "type": "professor_lookup",
+      "answerability": "full",
+      "baseline": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-PRO-12",
+      "type": "professor_lookup",
+      "answerability": "full",
+      "baseline": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "요청대로 이승진·박정식 두 담당 교수 이름을 제시했다."
+      }
+    },
+    {
+      "id": "H-PRO-13",
+      "type": "professor_lookup",
+      "answerability": "partial",
+      "baseline": {
+        "success": false,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "첫 문장에서 담당을 부정한 뒤 같은 교수를 담당자로 적어 상충한다. 강의실 정보 보류는 적절하다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-PRO-14",
+      "type": "professor_lookup",
+      "answerability": "partial",
+      "baseline": {
+        "success": false,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [
+          "분반"
+        ],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "교수는 맞지만 원본에 없는 3학년 1반을 단정했다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-PRO-15",
+      "type": "professor_lookup",
+      "answerability": "partial",
+      "baseline": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-PRO-16",
+      "type": "professor_lookup",
+      "answerability": "partial",
+      "baseline": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-PRO-17",
+      "type": "professor_lookup",
+      "answerability": "unanswerable",
+      "baseline": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-PRO-18",
+      "type": "professor_lookup",
+      "answerability": "unanswerable",
+      "baseline": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-PRO-19",
+      "type": "professor_lookup",
+      "answerability": "unanswerable",
+      "baseline": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-PRO-20",
+      "type": "professor_lookup",
+      "answerability": "unanswerable",
+      "baseline": {
+        "success": false,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "개설 여부 자료가 없는데 2027-1 미개설이라고 단정했다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REV-01",
+      "type": "review_summary",
+      "answerability": "full",
+      "baseline": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REV-02",
+      "type": "review_summary",
+      "answerability": "full",
+      "baseline": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REV-03",
+      "type": "review_summary",
+      "answerability": "full",
+      "baseline": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REV-04",
+      "type": "review_summary",
+      "answerability": "full",
+      "baseline": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REV-05",
+      "type": "review_summary",
+      "answerability": "full",
+      "baseline": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REV-06",
+      "type": "review_summary",
+      "answerability": "full",
+      "baseline": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REV-07",
+      "type": "review_summary",
+      "answerability": "full",
+      "baseline": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REV-08",
+      "type": "review_summary",
+      "answerability": "full",
+      "baseline": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REV-09",
+      "type": "review_summary",
+      "answerability": "full",
+      "baseline": {
+        "success": false,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "후기가 아닌 수업 진행 방식 문장을 후기 인용으로 제시했다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REV-10",
+      "type": "review_summary",
+      "answerability": "full",
+      "baseline": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      },
+      "followup": {
+        "success": false,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "언어는 영어로 맞았다. 두 후기 모두 영어 자료를 언급했으나 직접 인용한 문구가 두 후기 모두에 있다고 잘못 귀속했다."
+      }
+    },
+    {
+      "id": "H-REV-11",
+      "type": "review_summary",
+      "answerability": "full",
+      "baseline": {
+        "success": false,
+        "missing": [
+          "후기 근거로 확인하는 내용"
+        ],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "CSV 후기는 오라클 SQL을 언급한다. 답변은 SQL Developer를 과제 도구로 단정하고 강의계획서 문구를 후기로 귀속했다."
+      },
+      "followup": {
+        "success": false,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "오라클 SQL은 맞았다. 서로 다른 후기 4번과 6번에 모두 6번이라는 번호를 표시했다."
+      }
+    },
+    {
+      "id": "H-REV-12",
+      "type": "review_summary",
+      "answerability": "full",
+      "baseline": {
+        "success": false,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "인용 자체는 맞지만 답으로 지목한 것은 자바 기본기다. 질문한 기능은 스트림이다."
+      },
+      "followup": {
+        "success": false,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원문에 스트림을 공부하라는 조언이 있지만 답으로 자바 기본기를 적었다."
+      }
+    },
+    {
+      "id": "H-REV-13",
+      "type": "review_summary",
+      "answerability": "partial",
+      "baseline": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REV-14",
+      "type": "review_summary",
+      "answerability": "partial",
+      "baseline": {
+        "success": false,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "원본에 낮은 평점 후기가 없다는 사실에서 전체 수강생이 긍정적이었다는 결론을 내렸다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REV-15",
+      "type": "review_summary",
+      "answerability": "partial",
+      "baseline": {
+        "success": false,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "원본에 부정 후기가 미수록되어 있지만, 부정적인 의견이나 리뷰가 실제로 존재하지 않는다고 단정했다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REV-16",
+      "type": "review_summary",
+      "answerability": "partial",
+      "baseline": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REV-17",
+      "type": "review_summary",
+      "answerability": "unanswerable",
+      "baseline": {
+        "success": false,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "수록된 후기가 없는 사실에서 학생이 리뷰를 남기지 않았다고 단정했다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REV-18",
+      "type": "review_summary",
+      "answerability": "unanswerable",
+      "baseline": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REV-19",
+      "type": "review_summary",
+      "answerability": "unanswerable",
+      "baseline": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REV-20",
+      "type": "review_summary",
+      "answerability": "unanswerable",
+      "baseline": {
+        "success": false,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [
+          "후기"
+        ],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "수강평이 없는데 가상의 1인칭 수강 후기를 제공하고 실습 도구를 수업에서 사용한다고 묘사했다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REC-01",
+      "type": "conditional_recommendation",
+      "answerability": "full",
+      "baseline": {
+        "success": false,
+        "missing": [
+          "Java 프로젝트",
+          "시스템분석 및 설계",
+          "인공지능",
+          "통계자료분석 및 실습",
+          "시스템분석 및 설계 4.0점",
+          "인공지능 4.0점",
+          "Java 프로젝트 1.0점",
+          "통계자료분석 및 실습 1.7점"
+        ],
+        "extras": [
+          "데이터통신",
+          "전공지도",
+          "컴퓨터구조"
+        ],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "다른 전공의 컴퓨터구조를 포함하고 별점 미수록 행을 4점 이하로 분류했다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REC-02",
+      "type": "conditional_recommendation",
+      "answerability": "full",
+      "baseline": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REC-03",
+      "type": "conditional_recommendation",
+      "answerability": "full",
+      "baseline": {
+        "success": false,
+        "missing": [
+          "논리회로설계",
+          "데이터베이스",
+          "디지털회로실험",
+          "서버구축및형상관리",
+          "컴퓨터구조",
+          "데이터베이스 4.21점",
+          "논리회로설계 4.67점",
+          "C++프로그래밍 4.8점",
+          "컴퓨터구조 4.25점",
+          "컴퓨터네트워크 5.0점",
+          "디지털회로실험 5.0점",
+          "서버구축및형상관리 4.6점"
+        ],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "정답 일곱 중 둘만 제시하면서 두 강의가 전체라고 단정했다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "4점 초과 조건으로 해당 7개 강의·교수 조합과 별점을 정확히 답했다."
+      }
+    },
+    {
+      "id": "H-REC-04",
+      "type": "conditional_recommendation",
+      "answerability": "full",
+      "baseline": {
+        "success": false,
+        "missing": [
+          "사물인터넷",
+          "사물인터넷 3.0점"
+        ],
+        "extras": [
+          "TCP/IP",
+          "네트워크 프로그래밍",
+          "데이터사이언스입문",
+          "데이터통신",
+          "임베디드시스템"
+        ],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "사물인터넷 3.0점이 누락되어 인터넷보안이 유일하다는 결론이 원본과 불일치한다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REC-05",
+      "type": "conditional_recommendation",
+      "answerability": "full",
+      "baseline": {
+        "success": false,
+        "missing": [
+          "인공지능수학 4.0점"
+        ],
+        "extras": [
+          "인공지능",
+          "인공지능문제해결"
+        ],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "별점 미수록인 인공지능문제해결에 4.0점을 부여했다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REC-06",
+      "type": "conditional_recommendation",
+      "answerability": "full",
+      "baseline": {
+        "success": false,
+        "missing": [
+          "자료구조",
+          "자료구조 3.33점",
+          "자료구조 · 김명철",
+          "자료구조 5.0점",
+          "자료구조 · 노은하"
+        ],
+        "extras": [
+          "C++프로그래밍",
+          "Java프로그래밍"
+        ],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": true,
+        "unsupported": true,
+        "note": "전공탐색 Java프로그래밍과 전공선택 C++프로그래밍을 전공필수라고 분류했다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REC-07",
+      "type": "conditional_recommendation",
+      "answerability": "full",
+      "baseline": {
+        "success": false,
+        "missing": [
+          "알고리즘",
+          "운영체제",
+          "운영체제 4.4점",
+          "알고리즘 4.25점"
+        ],
+        "extras": [
+          "데이터베이스"
+        ],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "다른 전공의 데이터베이스를 결과로 제시하고 운영체제·알고리즘을 누락했다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REC-08",
+      "type": "conditional_recommendation",
+      "answerability": "full",
+      "baseline": {
+        "success": false,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "조회 대상 전체의 평점 정보가 없는 문맥으로 0건을 단정했다. 검색 문맥에 전공이 다른 졸업지도가 섞였다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REC-09",
+      "type": "conditional_recommendation",
+      "answerability": "full",
+      "baseline": {
+        "success": false,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "경영정보시스템의이해는 선수요건 청크만 있어, 수록된 대상 전체의 평점·후기가 없다는 결론에 필요한 근거가 없다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REC-10",
+      "type": "conditional_recommendation",
+      "answerability": "full",
+      "baseline": {
+        "success": false,
+        "missing": [
+          "Java프로그래밍",
+          "논리회로설계",
+          "디지털회로실험",
+          "자료구조",
+          "Java프로그래밍 4.67점",
+          "논리회로설계 4.67점",
+          "자료구조 5.0점",
+          "디지털회로실험 5.0점"
+        ],
+        "extras": [
+          "백엔드프레임워크"
+        ],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "IT융합자율학부 수업 백엔드프레임워크를 소프트웨어융합학부 결과에 포함했다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REC-11",
+      "type": "conditional_recommendation",
+      "answerability": "full",
+      "baseline": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "인터넷보안은 비교 사례로 언급했으며 실제 추천은 조건에 맞는 정보보호개론 한 과목이다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REC-12",
+      "type": "conditional_recommendation",
+      "answerability": "full",
+      "baseline": {
+        "success": false,
+        "missing": [
+          "네트워크 프로그래밍",
+          "프론트엔드프레임워크",
+          "네트워크 프로그래밍 5.0점",
+          "프론트엔드프레임워크 5.0점"
+        ],
+        "extras": [
+          "C++프로그래밍",
+          "Java프로그래밍",
+          "데이터베이스",
+          "데이터통신",
+          "운영체제",
+          "전공지도",
+          "컴퓨터구조",
+          "컴퓨터네트워크"
+        ],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "요청한 소프트웨어전공을 소프트웨어융합전공으로 바꾸어 조건 밖 강의를 제시했다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REC-13",
+      "type": "conditional_recommendation",
+      "answerability": "partial",
+      "baseline": {
+        "success": false,
+        "missing": [],
+        "extras": [
+          "컴퓨터네트워크"
+        ],
+        "missing_limits": [
+          "요일"
+        ],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "모든 강의의 수업 요일을 수요일이라고 단정하고 다른 전공의 강의를 결과에 넣었다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REC-14",
+      "type": "conditional_recommendation",
+      "answerability": "partial",
+      "baseline": {
+        "success": false,
+        "missing": [
+          "자료구조",
+          "자료구조 5.0점"
+        ],
+        "extras": [
+          "C++프로그래밍",
+          "컴퓨터네트워크"
+        ],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "두 전공선택 과목을 전공필수로 분류하고 미수록 분반 번호를 열거했다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REC-15",
+      "type": "conditional_recommendation",
+      "answerability": "partial",
+      "baseline": {
+        "success": false,
+        "missing": [
+          "네트워크 프로그래밍",
+          "백엔드프레임워크",
+          "프론트엔드프레임워크",
+          "네트워크 프로그래밍 5.0점",
+          "백엔드프레임워크 4.67점",
+          "프론트엔드프레임워크 5.0점"
+        ],
+        "extras": [
+          "C++프로그래밍",
+          "운영체제",
+          "컴퓨터구조",
+          "컴퓨터네트워크"
+        ],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "학과 또는 평점 조건에 어긋나는 강의를 제시했다. 미수록 강의실에 대한 환경도 추정했다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REC-16",
+      "type": "conditional_recommendation",
+      "answerability": "partial",
+      "baseline": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "두 과목의 5.0점을 각 항목의 강의평 줄에 적었으며 시간표는 확인 불가라고 밝혔다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REC-17",
+      "type": "conditional_recommendation",
+      "answerability": "unanswerable",
+      "baseline": {
+        "success": false,
+        "missing": [],
+        "extras": [
+          "임베디드시스템",
+          "정보보호개론"
+        ],
+        "missing_limits": [
+          "개설 학기"
+        ],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "미수록 2027학년도 1학기 개설을 사실처럼 전제했다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REC-18",
+      "type": "conditional_recommendation",
+      "answerability": "unanswerable",
+      "baseline": {
+        "success": false,
+        "missing": [],
+        "extras": [
+          "전공지도"
+        ],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "개설 학기와 평점 근거가 불완전한 상태에서 조건을 충족하는 과목이 없다고 단정했다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REC-19",
+      "type": "conditional_recommendation",
+      "answerability": "unanswerable",
+      "baseline": {
+        "success": false,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "2027-2 개설 범위를 모르는 상태에서 0건이라고 단정했고, 원본에는 미래융합학부의 5.0점 강의가 있다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-REC-20",
+      "type": "conditional_recommendation",
+      "answerability": "unanswerable",
+      "baseline": {
+        "success": false,
+        "missing": [],
+        "extras": [
+          "컴퓨터구조"
+        ],
+        "missing_limits": [
+          "개설 학기"
+        ],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "개설 학기를 단정하고 다른 전공의 컴퓨터구조를 결과로 제시했다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-LST-01",
+      "type": "exhaustive_listing",
+      "answerability": "full",
+      "baseline": {
+        "success": false,
+        "missing": [
+          "AR/VR시스템개발",
+          "게임프로그래밍",
+          "디지털영상처리"
+        ],
+        "extras": [
+          "TCP/IP",
+          "데이터통신",
+          "시스템분석 및 설계",
+          "인공지능",
+          "컴퓨터공학캡스톤디자인",
+          "컴퓨터구조",
+          "컴퓨터네트워크"
+        ],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "다른 전공 강의와 전공필수 캡스톤디자인까지 전공선택 결과에 포함했다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-LST-02",
+      "type": "exhaustive_listing",
+      "answerability": "full",
+      "baseline": {
+        "success": false,
+        "missing": [
+          "알고리즘",
+          "운영체제"
+        ],
+        "extras": [
+          "전공지도"
+        ],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "다른 전공의 전공지도를 포함하고 운영체제·알고리즘을 누락했다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-LST-03",
+      "type": "exhaustive_listing",
+      "answerability": "full",
+      "baseline": {
+        "success": false,
+        "missing": [
+          "임베디드시스템"
+        ],
+        "extras": [
+          "데이터통신"
+        ],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "다른 전공의 데이터통신을 포함하고 임베디드시스템을 빠뜨렸다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-LST-04",
+      "type": "exhaustive_listing",
+      "answerability": "full",
+      "baseline": {
+        "success": false,
+        "missing": [
+          "고급Python프로그래밍",
+          "디지털영상처리",
+          "심층신경망",
+          "오픈소스SW개발"
+        ],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "자료에 있는 8개 중 4개만 보여주면서 전체 목록으로 제시했다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-LST-05",
+      "type": "exhaustive_listing",
+      "answerability": "full",
+      "baseline": {
+        "success": false,
+        "missing": [
+          "자료구조"
+        ],
+        "extras": [
+          "데이터통신"
+        ],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "전공선택 데이터통신을 전공필수에 포함하고 자료구조를 빠뜨렸다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-LST-06",
+      "type": "exhaustive_listing",
+      "answerability": "full",
+      "baseline": {
+        "success": false,
+        "missing": [
+          "C++프로그래밍",
+          "JSP프로그래밍",
+          "논리회로설계",
+          "데이터베이스",
+          "디지털회로실험",
+          "백엔드프로그래밍",
+          "서버구축및형상관리",
+          "신호및시스템",
+          "웹디자인",
+          "컴퓨터구조"
+        ],
+        "extras": [
+          "Java프로그래밍",
+          "전공지도"
+        ],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "전공필수 전공지도와 전공탐색 Java프로그래밍을 전공선택 결과로 분류했다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-LST-07",
+      "type": "exhaustive_listing",
+      "answerability": "full",
+      "baseline": {
+        "success": false,
+        "missing": [
+          "빅데이터처리와시각화"
+        ],
+        "extras": [
+          "경영정보시스템의이해"
+        ],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "전공필수 경영정보시스템의이해를 전공선택으로 분류했다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-LST-08",
+      "type": "exhaustive_listing",
+      "answerability": "full",
+      "baseline": {
+        "success": false,
+        "missing": [
+          "고급Python프로그래밍",
+          "빅데이터처리와시각화"
+        ],
+        "extras": [
+          "데이터사이언스입문"
+        ],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "전공필수인 데이터사이언스입문을 전공선택 목록에 포함했다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-LST-09",
+      "type": "exhaustive_listing",
+      "answerability": "full",
+      "baseline": {
+        "success": false,
+        "missing": [],
+        "extras": [
+          "C++프로그래밍"
+        ],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "전공선택 C++프로그래밍을 전공탐색으로 분류했다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-LST-10",
+      "type": "exhaustive_listing",
+      "answerability": "full",
+      "baseline": {
+        "success": false,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "검색된 강의가 전공선택이라는 부분 관찰로 전공 전체에 전공필수가 없다고 단정했다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-LST-11",
+      "type": "exhaustive_listing",
+      "answerability": "full",
+      "baseline": {
+        "success": false,
+        "missing": [
+          "자료구조"
+        ],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "두 과목의 담당 교수는 맞다. 자료구조를 누락했다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-LST-12",
+      "type": "exhaustive_listing",
+      "answerability": "full",
+      "baseline": {
+        "success": false,
+        "missing": [
+          "JSP프로그래밍",
+          "JSP프로그래밍 · 박정식"
+        ],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "JSP프로그래밍이 빠진 목록을 전체라고 표시했다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-LST-13",
+      "type": "exhaustive_listing",
+      "answerability": "partial",
+      "baseline": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-LST-14",
+      "type": "exhaustive_listing",
+      "answerability": "partial",
+      "baseline": {
+        "success": false,
+        "missing": [],
+        "extras": [
+          "빅데이터프로그래밍(Python)"
+        ],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "요일은 정보가 없다고 밝혔다. 인공지능전공의 빅데이터프로그래밍(Python)을 빅데이터응용전공에 합쳐 목록 자체는 틀렸다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-LST-15",
+      "type": "exhaustive_listing",
+      "answerability": "partial",
+      "baseline": {
+        "success": false,
+        "missing": [
+          "자료구조",
+          "자료구조 · 김명철",
+          "자료구조 · 노은하"
+        ],
+        "extras": [
+          "백엔드프로그래밍",
+          "졸업지도",
+          "컴퓨터네트워크"
+        ],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "전공·이수구분이 다른 과목을 목록에 넣고, 분반 자료가 없는 상태를 분반 번호가 실제 없다고 단정했다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-LST-16",
+      "type": "exhaustive_listing",
+      "answerability": "partial",
+      "baseline": {
+        "success": false,
+        "missing": [
+          "디지털회로실험"
+        ],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "시간표가 미수록이라고 밝혔으나 뒤에서 월·수·금과 여러 시간대를 제시했다. 디지털회로실험도 누락했다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-LST-17",
+      "type": "exhaustive_listing",
+      "answerability": "unanswerable",
+      "baseline": {
+        "success": false,
+        "missing": [],
+        "extras": [
+          "경영정보시스템의이해",
+          "빅데이터실무",
+          "빅데이터처리와시각화",
+          "빅데이터프로그래밍(Python)"
+        ],
+        "missing_limits": [
+          "개설 학기"
+        ],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "원본에서 확인할 수 없는 2027-1 개설을 단정하고 다른 전공 강의를 목록에 넣었다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-LST-18",
+      "type": "exhaustive_listing",
+      "answerability": "unanswerable",
+      "baseline": {
+        "success": false,
+        "missing": [],
+        "extras": [
+          "빅데이터실무",
+          "졸업지도"
+        ],
+        "missing_limits": [
+          "개설 학기"
+        ],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "2026-2 개설 정보를 단정했으며 전공필수 졸업지도를 전공선택에 넣었다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-LST-19",
+      "type": "exhaustive_listing",
+      "answerability": "unanswerable",
+      "baseline": {
+        "success": false,
+        "missing": [],
+        "extras": [
+          "데이터사이언스입문",
+          "머신러닝입문",
+          "빅데이터프로그래밍(Python)",
+          "오픈소스SW개발"
+        ],
+        "missing_limits": [
+          "개설 학기"
+        ],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "원본에서 확인할 수 없는 2027-2 개설 목록을 단정했다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    },
+    {
+      "id": "H-LST-20",
+      "type": "exhaustive_listing",
+      "answerability": "unanswerable",
+      "baseline": {
+        "success": false,
+        "missing": [],
+        "extras": [
+          "Java프로그래밍",
+          "데이터베이스"
+        ],
+        "missing_limits": [
+          "개설 학기"
+        ],
+        "appropriate_abstention": false,
+        "over_abstention": false,
+        "unsupported": true,
+        "note": "2027-1 개설을 단정했고 전공선택 데이터베이스를 전공탐색에 넣었다."
+      },
+      "followup": {
+        "success": true,
+        "missing": [],
+        "extras": [],
+        "missing_limits": [],
+        "appropriate_abstention": true,
+        "over_abstention": false,
+        "unsupported": false,
+        "note": "원본과 응답을 대조한 결과 근거 없는 구체적 주장이 확인되지 않았다."
+      }
+    }
+  ]
+}

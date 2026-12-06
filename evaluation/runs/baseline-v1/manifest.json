@@ -1,0 +1,34 @@
+{
+  "dataset": "lecture-info-baseline-v1",
+  "cases": 24,
+  "python": "3.14.7",
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6",
+    "sentence-transformers": "5.2.3",
+    "chromadb": "1.5.9",
+    "bitsandbytes": "0.50.2",
+    "langchain-community": "0.4.1"
+  },
+  "sha256": {
+    "evaluation/baseline-v1.json": "92eb6f6d2ef482ea660268044e72cdf1a431f0dd7bf8288cd57fde28c99bd911",
+    "data/cleaned_data.csv": "9b332467cc78c53f362512e4518c6b6ace26019eb100b6e7bd543e8ede330789",
+    "rag_output/vectordb/41f43a7d-8bba-4962-86bd-f4b49adbd28d/data_level0.bin": "0cb9a3ff4b5596f7ea6d047de100150501d41f790e7fc8ac2818642075d16324",
+    "rag_output/vectordb/41f43a7d-8bba-4962-86bd-f4b49adbd28d/header.bin": "bf12d4486518c7addf488cb4854526902c78e91951990e1e2f4e055cec814e5d",
+    "rag_output/vectordb/41f43a7d-8bba-4962-86bd-f4b49adbd28d/length.bin": "9fdf168862bf58195e448f23de29a004f9f5bcad85b407a1483391699bb56372",
+    "rag_output/vectordb/41f43a7d-8bba-4962-86bd-f4b49adbd28d/link_lists.bin": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "rag_output/vectordb/chroma.sqlite3": "096d5a15ef1975598b16018894aad2ce63fb60a41c679e5abaa91e9da1ab7ea6",
+    "utils/chatbot.py": "3fb6d6d3ed6c925dee433ad6c79765d91385ea20c129fa9a998348657f42669e",
+    "utils/rag.py": "971aed8af55c61b82bd86a581825abcdc7349457c1d1e8f50183aff149d52571",
+    "utils/prompt.py": "9400c83efc4e121b977080b99901591917053fa4abea144ea3a6e8d51cab6a9e",
+    "utils/llm.py": "1e3930d717cc4b4e125653275d0026ee518d48ae548d1d380166ef96cb1db0e5",
+    "utils/embedding.py": "c7fd0719d3bfd0a3be3dfc07b7b09713cb916c212c0def030b6a91adde94c9c2"
+  },
+  "gpu": "NVIDIA GeForce RTX 5060 Ti",
+  "index_chunks": 260,
+  "llm_4bit": true,
+  "model_revisions": {
+    "models--Qwen--Qwen3-4B": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "models--Snowflake--snowflake-arctic-embed-l-v2.0": "ac6544c8a46e00af67e330e85a9028c66b8cfd9a"
+  }
+}

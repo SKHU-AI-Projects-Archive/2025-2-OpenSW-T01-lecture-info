@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>강의 검색기 파인튜닝 핵심 코드와 재현 증거</title>
+<style>
+* {box-sizing:border-box}
+body {margin:2rem auto; max-width:67rem; padding:0 1.2rem; color:#182536; font:1rem/1.65 system-ui,"Malgun Gothic",sans-serif}
+h1 {line-height:1.25; font-size:2rem}
+h2 {border-bottom:1px solid #cbd6e1; padding-bottom:.35rem; margin-top:2rem}
+h3 {font-size:1.06rem}
+figure {margin:1rem 0}
+figcaption {font-weight:650; margin-bottom:.3rem}
+.charts {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.2rem}
+.charts img {display:block; width:100%; height:auto; border:1px solid #d7dfe8}
+pre {padding:.9rem; overflow:auto; background:#f0f4f8; border:1px solid #d7dfe8; tab-size:4; line-height:1.5}
+code {font-family:Consolas,"D2Coding",monospace}
+.table {overflow-x:auto}
+table {width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums}
+td,th {border:1px solid #d0d9e4; text-align:left; padding:.45rem .55rem}
+thead {background:#eaf1f8}
+.hashes td {overflow-wrap:anywhere}
+blockquote {margin:1rem 0; padding:.2rem 1rem; border-left:3px solid #5d7691}
+summary {cursor:pointer; font-weight:650}
+@media (max-width:48rem) {.charts {grid-template-columns:1fr; gap:0}}
+@media print {body {margin:0} pre {white-space:pre-wrap} figure {break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1>강의 검색기 파인튜닝 핵심 코드와 재현 증거</h1>
+<p>Snowflake로 만든 고정 임베딩 위에 <strong>질문용과 문단용 저차원 잔차 어댑터</strong>를 학습했다. CL과 RGL을 같은 정답 근거로 비교했고, 재설계 챗봇의 <code>research</code> 모드에는 CL로 학습한 어댑터를 연결했다.</p>
+<nav aria-label="문서 목차"><a href="#training">학습 핵심 코드</a> · <a href="#curves">학습 그래프</a> · <a href="#inference">검색 적용</a> · <a href="#proof">재현 결과</a> · <a href="#retrieval-gaps">검색 누락</a> · <a href="#replay">재현 명령</a></nav>
+<section id="training">
+<h2>1. 무엇을 어떻게 학습했나</h2>
+<div class="table"><table><thead><tr><th scope="col">항목</th><th scope="col">이번 구현</th></tr></thead><tbody><tr><td>입력</td><td>Snowflake snowflake-arctic-embed-l-v2.0의 1,024차원 질문·문단 벡터</td></tr><tr><td>훈련 자료</td><td>22개 강의·교수 레코드에서 만든 질문 108개, CSV에서 확인한 질문–정답 문단 쌍 151개</td></tr><tr><td>문항별 정답</td><td>정답 문단 1개인 문항 65개, 2개인 문항 43개</td></tr><tr><td>학습 파라미터</td><td>질문용·문단용으로 각각 1,024 → 24 → 1,024 변환, 두 어댑터 합계 98,304개</td></tr><tr><td>설정</td><td>AdamW 학습률 0.0018, 8 epoch, 배치 크기 24, 온도 0.07, 시드 13</td></tr></tbody></table></div>
+<h3>고정 벡터에 학습할 보정값을 더한다</h3>
+<figure><figcaption>실제 어댑터 · <a href="../../../evaluation/espresso_study/training.py">evaluation/espresso_study/training.py 22–30행</a></figcaption><pre><code>class Adapter(nn.Module):
+    def __init__(self, dimension):
+        super().__init__()
+        self.down = nn.Linear(dimension, ADAPTER_RANK, bias=False)
+        self.up = nn.Linear(ADAPTER_RANK, dimension, bias=False)
+        nn.init.zeros_(self.up.weight)
+
+    def forward(self, vectors):
+        return F.normalize(vectors + self.up(self.down(vectors)), dim=-1)</code></pre></figure>
+<p><code>down</code>으로 벡터를 줄이고 <code>up</code>으로 원래 크기에 돌린 뒤, 그 보정값을 원본 벡터에 더하고 길이를 1로 정규화한다. <code>up</code>을 0으로 초기화해 처음에는 어댑터가 보정값을 더하지 않는다. 최적화기에 전달하는 변수는 이 어댑터 두 개의 가중치다.</p>
+<h3>정답 문단의 점수를 오답 후보와 비교한다</h3>
+<p>실제 학습에 사용한 <code>clean</code> 정답은 CSV에서 확인한 문단이다. 오답 후보에는 정답을 제외한 BM25 상위 문단을 최대 4개 넣고, 훈련 후보에서 무작위로 뽑아 총 8개를 채운다. 같은 배치에 있는 다른 질문의 첫 정답 문단도 오답 후보로 활용하고, 현재 질문의 정답과 겹치는 문단은 점수 비교에서 제외한다.</p>
+<figure><figcaption>유사도 계산과 가중치 갱신 · <a href="../../../evaluation/espresso_study/training.py">evaluation/espresso_study/training.py 103–115행</a></figcaption><pre><code>            mask = torch.tensor(pm)
+            qv = q_model(q[qi])
+            pv, nv = p_model(p[pi]), p_model(p[ni])
+            pos = (qv[:, None] * pv).sum(-1) / TEMPERATURE
+            neg = (qv[:, None] * nv).sum(-1) / TEMPERATURE
+            in_batch = pi[:, 0]
+            excluded = torch.tensor([[data[&quot;ids&quot;][j] in row[&quot;excluded_negative&quot;] for j in in_batch.tolist()]
+                                     for row in batch])
+            shared = (qv @ pv[:, 0].T / TEMPERATURE).masked_fill(excluded, -torch.inf)
+            loss = grouped_loss(pos, mask, torch.cat((neg, shared), dim=1), strategy)
+            optimizer.zero_grad()
+            loss.backward()
+            optimizer.step()</code></pre></figure>
+<p><code>pos</code>와 <code>neg</code>는 질문 벡터와 각 문단 벡터의 내적을 온도 0.07로 나눈 점수다. CL에서는 <code>grouped_loss</code>에 실제 정답 문단의 점수를 하나씩 넣는다. 예를 들어 정답의 점수를 <code>s</code>라 두면 손실은 <code>log(exp(s) + Σ exp(오답 점수)) − s</code>이고, 이를 줄이도록 <code>backward()</code>와 <code>step()</code>이 가중치를 갱신한다.</p>
+<figure><figcaption>CL과 RGL의 분기 · <a href="../../../evaluation/espresso_study/training.py">evaluation/espresso_study/training.py 33–46행</a></figcaption><pre><code>def grouped_loss(pos, mask, neg, strategy):
+    if strategy == &quot;cl&quot;:
+        groups, valid = pos, mask
+    else:
+        weighted = pos.masked_fill(~mask, 0)
+        count = mask.cumsum(1).clamp_min(1)
+        if strategy == &quot;group&quot;:
+            groups, valid = weighted.sum(1, keepdim=True) / count[:, -1:], mask[:, :1]
+        elif strategy == &quot;rgl&quot;:
+            groups, valid = weighted.cumsum(1) / count, mask
+        else:
+            raise ValueError(strategy)
+    negative_mass = torch.logsumexp(neg, dim=1, keepdim=True)
+    return (torch.logaddexp(groups, negative_mass) - groups)[valid].mean()</code></pre></figure>
+<p>CL은 정답 문단별 점수를 사용하고, RGL은 누적 그룹의 평균 점수를 사용한다. 논문의 RGL은 관련도 순으로 상위 1개, 상위 2개처럼 그룹을 구성한다. 이번 정답 라벨 비교는 저장된 정답 목록의 순서로 최대 두 문단을 사용했다. 저자 코드의 누적 그룹 로직을 강의 데이터의 잔차 어댑터에 적용하고, 패딩을 제외한 유효 항목의 손실을 평균했다. <a href="https://github.com/Bigdasgit/ESPRESSO/blob/main/model_play/ours/train_know_retrieve.py#L102-L111">ESPRESSO 저자 코드</a></p>
+</section>
+<section id="curves">
+<h2>2. 에포크별 학습 손실과 개발셋 검색 성능</h2>
+<p>같은 훈련 문항 108개와 시드 13으로 학습을 다시 실행하면서 배치별 손실과 에포크 종료 시점의 검색 순위를 기록했다. 한 에포크는 가중치 갱신 5회에 해당한다. 8에포크가 끝난 뒤 CL과 RGL 모두 가중치 배열 4개가 각각 저장된 모델과 원소 단위로 일치했다.</p>
+<div class="charts">
+<figure><figcaption>훈련 손실</figcaption><img src="fine-tuning-training-loss.png" width="1220" height="640" alt="1에서 8에포크까지 평균 훈련 손실이 CL 0.940에서 0.046, RGL 0.961에서 0.045로 감소한 선그래프"></figure>
+<figure><figcaption>개발셋 28문항의 Recall@3</figcaption><img src="fine-tuning-dev-recall.png" width="1220" height="640" alt="개발셋 Recall@3이 학습 전 82.1퍼센트에서 8에포크 종료 시 CL과 RGL 모두 94.6퍼센트가 된 선그래프. 세로축은 80에서 100퍼센트"></figure>
+</div>
+<p>훈련 손실은 실제 정답과 그룹 항목 수로 배치별 평균에 가중치를 주어 집계했다. CL은 <strong>0.940 → 0.046</strong>, RGL은 <strong>0.961 → 0.045</strong>로 감소했다. 각 곡선은 해당 방식의 손실이 학습 중 어떻게 변했는지 보여준다.</p>
+<p>개발셋 Recall@3은 학습 전 <strong>82.1%</strong>에서 8에포크 후 두 방식 모두 <strong>94.6%</strong>가 됐다. 그래프의 0에포크는 어댑터를 학습하기 전의 Dense 점수이며, 세로축은 80~100%다. 에포크에 따라 검색 점수가 오르내렸으므로 손실 감소와 검색 성능을 함께 확인한다. 별도 64문항 평가의 검색 결과는 아래 재현 결과에 있다. <a href="fine-tuning-curves.json">배치별 손실·에포크별 개발셋 점수 원자료</a></p>
+</section>
+<section id="inference">
+<h2>3. 학습 결과를 실제 검색에 연결한 코드</h2>
+<figure><figcaption>CL과 RGL 가중치를 별도 파일로 저장 · <a href="../../../evaluation/espresso_study/redesign.py">evaluation/espresso_study/redesign.py 39–45행</a></figcaption><pre><code>    examples = make_examples(dataset, annotations, 'clean', 2)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    for name, path in (('cl', target), ('rgl', target.with_name(f'{target.stem}-rgl.npz'))):
+        query, passage = fit(examples, name, data, seed=PRIMARY_SEED, train_records=set(dataset['train_records']))
+        np.savez_compressed(path, source_sha256=np.array(dataset['source_sha256']), ids=np.array(ids), passages=passages,
+                            query_down=query.down.weight.detach().numpy(), query_up=query.up.weight.detach().numpy(),
+                            passage_down=passage.down.weight.detach().numpy(), passage_up=passage.up.weight.detach().numpy())</code></pre></figure>
+<p><code>lecture-evidence-v1.npz</code>는 CL 가중치이고, <code>lecture-evidence-v1-rgl.npz</code>는 비교용 RGL 가중치다. FastAPI의 <code>research</code> 모드는 모델 경로를 따로 지정하지 않으면 CL 파일을 연다. 초기화할 때 CSV 해시와 문단 ID를 대조하고 문단 벡터를 미리 보정한다. <a href="../../../api_server.py">API 진입점</a> · <a href="../../../utils/evidence_rag.py">모델 로드와 검색</a></p>
+<figure><figcaption>질문 벡터 보정과 내적 검색 · <a href="../../../utils/evidence_rag.py">utils/evidence_rag.py 216–219행</a></figcaption><pre><code>    def rank(self, embeddings, question, plan):
+        vectors = np.asarray(embeddings, dtype=np.float32)
+        scores = project(vectors, self.query_down, self.query_up) @ self.learned.T
+        return self.allocate(scores, question, plan)</code></pre></figure>
+<p><code>project</code>는 학습 때 사용한 잔차 변환과 정규화를 NumPy로 계산한다. 보정한 질문 벡터와 미리 보정한 문단 벡터의 내적이 검색 점수다. 이후 <code>allocate</code>가 강의·필드별 근거를 배정한다. 따라서 학습된 가중치는 답변 근거를 고르기 전에 검색 순위에 영향을 준다.</p>
+</section>
+<section id="proof">
+<h2>4. 실제로 학습하고 사용한 것을 확인하는 기록</h2>
+<p>기존 질문·문단 벡터와 시드 13로 어댑터를 다시 학습해 저장 파일의 가중치와 비교했다. CL과 RGL에서 각각 4개 배열이 모두 원소 단위로 같았고, 최대 절대 오차는 <strong>0.0</strong>이었다. 두 파일의 <code>up</code> 배열에는 학습 후 0이 아닌 값이 들어 있었다.</p>
+<div class="table"><table><thead><tr><th scope="col">저장 가중치</th><th scope="col">배열 크기</th><th scope="col">CL 재학습</th><th scope="col">RGL 재학습</th><th scope="col">CL 최대 절대 오차</th></tr></thead><tbody><tr><td>query_down</td><td>24 × 1024</td><td>일치</td><td>일치</td><td>0</td></tr><tr><td>query_up</td><td>1024 × 24</td><td>일치</td><td>일치</td><td>0</td></tr><tr><td>passage_down</td><td>24 × 1024</td><td>일치</td><td>일치</td><td>0</td></tr><tr><td>passage_up</td><td>1024 × 24</td><td>일치</td><td>일치</td><td>0</td></tr></tbody></table></div>
+<p>저장된 가중치를 불러와 평가를 다시 준비했을 때, Dense·CL·재설계 각각 64문항의 검색 순위와 선택 근거가 당시 기록과 일치했다. CL을 적용하면 Dense와 비교해 64/64문항에서 상위 10개 순서 또는 구성이 달라졌다. 별도의 FastAPI 테스트에서는 <code>research</code> 모드에서 평점 목록, 설명형 질문, 강의 비교가 정상 응답했다. <a href="traces.jsonl">평가 순위·근거 원자료</a> · <a href="api-smoke.json">FastAPI 실행 기록</a></p>
+<div class="table"><table><thead><tr><th scope="col">같은 평가셋에서 비교한 조건</th><th scope="col">Recall@10</th></tr></thead><tbody><tr><td>Dense 원문 검색</td><td>76.9%</td></tr><tr><td>정답 라벨 + CL</td><td>87.6%</td></tr><tr><td>같은 정답 라벨 + RGL</td><td>86.8%</td></tr></tbody></table></div>
+<p>평가셋은 64문항이며, 정답 문단이 있는 62문항에서 검색 Recall을 계산했다. Dense와 CL 사이의 <strong>10.8%p</strong> 차이는 같은 질의 분석과 문맥 필터를 둔 채 검색기 학습을 비교한 관측값이다. 강의별 배정과 전수 조회까지 포함한 최종 재설계의 수치는 전체 평가 보고서에 따로 실었다. <a href="metrics.json">검색 집계</a> · <a href="report.html">전체 재설계 보고서</a></p>
+<h3>강의명을 쓰지 않은 질문의 실제 순위 변화</h3>
+<p>박정식의 인터넷 프로토콜 계층 수업과 이승진의 서버 환경 관리 강의에 수강생이 매긴 점수를 각각 알려주세요. <span>(T4-08-description)</span></p>
+<div class="table"><table><thead><tr><th scope="col">정답 문단 ID</th><th scope="col">Dense</th><th scope="col">CL 학습 후</th></tr></thead><tbody><tr><td>41:별점:1</td><td>상위 10위 밖</td><td>6위</td></tr><tr><td>43:별점:1</td><td>상위 10위 밖</td><td>3위</td></tr></tbody></table></div>
+</section>
+<section id="retrieval-gaps">
+<h2>5. 검색기가 놓친 강의와 근거</h2>
+<p>64문항 중 정답 근거가 있는 62문항에서 누락을 확인했다. 정답이 0건인 두 문항은 이 집계에서 제외했다. <strong>원문 상위 10개</strong>는 질문을 그대로 넣어 CL 검색 점수로 정렬한 결과다. <strong>최종 근거</strong>는 강의·필드별 선별 또는 평점 목록 전수 조회를 거쳐 실제 답변 입력이나 목록 결과에 사용한 근거다. 강의별 선별이 문단 상위 10개 밖에서도 근거를 가져올 수 있어, 두 집합을 따로 비교했다.</p>
+<div class="table"><table><thead><tr><th scope="col">누락 판정 기준</th><th scope="col">8에포크 · 현재 모델</th><th scope="col">2에포크 · 비교 실험</th></tr></thead><tbody><tr><td>질문 원문으로 검색한 상위 10개</td><td>12/62문항 · 문단 14개</td><td>7/62문항 · 문단 9개</td></tr><tr><td>답변 모델에 전달한 최종 근거</td><td>4/62문항 · 문단 6개</td><td>2/62문항 · 문단 3개</td></tr></tbody></table></div>
+<p>현재 모델의 원문 상위 10개에서 빠진 정답 문단은 14개였다. 그중 <strong>12개는 별점</strong>, 수업진행방식과 학습내용은 각각 1개였다. 원문 검색에서 누락이 있던 12문항에는 정답 강의명이 명시되지 않았다. 평점 목록 전수 조회로 확보한 근거를 분리해도, 서술형 검색과 비교 등을 포함한 54문항에서 7문항의 원문 상위 10개에 누락이 있었다.</p>
+<h3>현재 모델의 유형별 누락</h3>
+<div class="table"><table><thead><tr><th scope="col">질문 유형</th><th scope="col">정답 근거가 있는 문항</th><th scope="col">원문 상위 10개 누락 문항</th><th scope="col">최종 근거 누락 문항</th></tr></thead><tbody><tr><td>단일 사실</td><td>16</td><td>0</td><td>0</td></tr><tr><td>복수 사실</td><td>16</td><td>1</td><td>1</td></tr><tr><td>조건 목록</td><td>14</td><td>6</td><td>0</td></tr><tr><td>강의 비교</td><td>16</td><td>5</td><td>3</td></tr></tbody></table></div>
+<h3>최종 근거에서 빠진 네 문항</h3>
+<div class="table"><table><thead><tr><th scope="col">문항</th><th scope="col">빠진 강의와 필드</th><th scope="col">8에포크 원문 검색 순위</th><th scope="col">실제 누락 지점</th><th scope="col">2에포크 재계산 결과</th></tr></thead><tbody><tr><td>T2-03 설명형 · 서버 쪽 자바 웹앱 개발을 심화하는 수업에서 배우는 J로 시작하는 영속성 API와 직접 연습하는 시간 비중은?</td><td>백엔드프레임워크 (이승진) · 수업진행방식 / 백엔드프레임워크 (이승진) · 학습내용</td><td>수업진행방식 7위 / 학습내용 5위</td><td>원문 상위 10개에 두 문단이 모두 있었지만 강의 단위 후보에 백엔드프레임워크가 빠졌다. 대신 프론트엔드프레임워크와 JSP프로그래밍의 문단을 전달했다.</td><td>모든 정답 근거 확보</td></tr><tr><td>T4-01 설명형 · 노은하의 실행 자원 관리 강의와 홍성준의 첫 예측 모델 제작 수업에서 들은 사람들이 남긴 평균 점수를 각각 알려줘.</td><td>머신러닝입문 (홍성준) · 별점</td><td>별점 13위</td><td>두 대상이 추출됐지만 일반 검색으로 분류돼 대상별 검색이 실행되지 않았다. 머신러닝입문은 원문 상위 10개에도 들지 않았다.</td><td>누락 1개</td></tr><tr><td>T4-05 설명형 · 정인철의 연결 기기 소프트웨어 과목과 이종현의 센서 보드 시스템 제작 과목은 수강생 평가 점수가 각각 얼마야?</td><td>사물인터넷 (정인철) · 별점 / 임베디드시스템 (이종현) · 별점</td><td>별점 5위 / 별점 21위</td><td>두 대상이 추출됐지만 일반 검색으로 분류됐다. 사물인터넷은 원문 상위 10개에 있었고 임베디드시스템은 그 밖이었다. 둘 다 강의 단위 후보에 들어가지 못했다.</td><td>누락 2개</td></tr><tr><td>T4-07 설명형 · 이하규의 C 계열 객체 설계 과목, 김학수의 CPU와 기억 장치 구성 과목을 들은 학생들의 점수를 각각 적어줘.</td><td>C++프로그래밍 (이하규) · 별점</td><td>별점 8위</td><td>C++프로그래밍 평점은 원문 상위 10개에 있었다. 비교 대상별 검색이 실행되지 않아 최종 근거에는 두 교수의 컴퓨터구조 문단만 남았다.</td><td>모든 정답 근거 확보</td></tr></tbody></table></div>
+<p>최종 누락 6개 중 <strong>4개는 원문 검색 상위 10개에 이미 있었다</strong>. 네 문항 모두 답변 입력에서 해당 강의의 근거가 빠졌다. 비교 질문에서 추출한 두 대상을 일반 검색으로 넘기면, 검색 순위를 높여도 강의 단위 선별에서 같은 근거를 다시 놓칠 수 있다.</p>
+<h3>2에포크로 개선된 범위와 남은 오류</h3>
+<p>앞선 개발셋 28문항에서 Recall@3이 가장 높았던 2에포크를 골랐다. 같은 62문항에서 원문 Recall@10은 <strong>87.6% → 93.5%</strong>, 최종 근거 Recall은 <strong>95.2% → 97.6%</strong>이었다. 최종 입력에서 백엔드프레임워크의 문단 두 개와 C++프로그래밍의 평점을 다시 확보했다. 새로 빠진 최종 정답 문단은 없었다.</p>
+<p>남은 두 문항은 설명형 비교였다. 머신러닝입문 평점은 2에포크에서도 17위였으므로 대상별 검색으로 확인해야 한다. 사물인터넷과 임베디드시스템의 평점은 2에포크 원문 검색에서 각각 4위와 7위였지만 최종 입력에서는 모두 빠졌다. 이 경우에는 두 대상을 비교로 처리하고, 대상마다 평점 근거를 따로 배정하는 것이 직접적인 해결 방향이다. 2에포크 비교는 같은 질의 분석 기록으로 근거를 다시 계산한 결과이며, 답변 정확도는 별도 생성 평가가 필요하다.</p>
+<details><summary>원문 상위 10개에서 빠진 문항 전체</summary><div class="table"><table><thead><tr><th scope="col">문항 ID</th><th scope="col">8에포크 누락 문단과 실제 순위</th><th scope="col">2에포크 누락 문단과 실제 순위</th></tr></thead><tbody><tr><td>T2-04 설명형</td><td>프론트엔드프레임워크 (이승진) · 수업진행방식 60위</td><td>프론트엔드프레임워크 (이승진) · 수업진행방식 43위</td></tr><tr><td>T3-01 설명형</td><td>Java 프로젝트 (문성현) · 별점 12위</td><td>Java 프로젝트 (문성현) · 별점 26위 / 통계자료분석 및 실습 (윤명호) · 별점 16위</td></tr><tr><td>T3-01 공식형</td><td>Java 프로젝트 (문성현) · 별점 20위</td><td>Java 프로젝트 (문성현) · 별점 24위</td></tr><tr><td>T3-04 설명형</td><td>컴퓨터구조 (정인철) · 별점 20위</td><td>컴퓨터구조 (김학수) · 별점 11위 / 컴퓨터구조 (정인철) · 별점 20위</td></tr><tr><td>T3-04 공식형</td><td>컴퓨터구조 (정인철) · 별점 14위</td><td>컴퓨터구조 (정인철) · 별점 12위</td></tr><tr><td>T3-05 설명형</td><td>운영체제 (노은하) · 별점 60위</td><td>모든 정답 근거 확보</td></tr><tr><td>T3-07 설명형</td><td>심층신경망 (곽승우) · 학습내용 13위</td><td>모든 정답 근거 확보</td></tr><tr><td>T4-01 설명형</td><td>머신러닝입문 (홍성준) · 별점 13위</td><td>머신러닝입문 (홍성준) · 별점 17위</td></tr><tr><td>T4-02 설명형</td><td>인터넷보안 (이종현) · 별점 14위</td><td>모든 정답 근거 확보</td></tr><tr><td>T4-03 설명형</td><td>백엔드프레임워크 (이승진) · 별점 25위 / 데이터베이스 (홍은지) · 별점 22위</td><td>모든 정답 근거 확보</td></tr><tr><td>T4-04 설명형</td><td>프론트엔드프레임워크 (이승진) · 별점 62위 / C++프로그래밍 (이하규) · 별점 53위</td><td>프론트엔드프레임워크 (이승진) · 별점 19위</td></tr><tr><td>T4-05 설명형</td><td>임베디드시스템 (이종현) · 별점 21위</td><td>모든 정답 근거 확보</td></tr></tbody></table></div></details>
+<p><a href="retrieval-audit.json">문항별 정답 순위, 질의 분석, 최종 근거 원자료</a> · <a href="traces.jsonl">8에포크 답변 원문</a></p>
+</section>
+<section id="replay">
+<h2>6. 다시 확인하는 방법</h2>
+<p>아래 명령은 저장소 루트의 PowerShell에서 실행한다. 앞선 학습에 사용한 로컬 모델 환경과 동결 임베딩을 읽고, 새 폴더에 CL·RGL 파일을 만든 다음 가중치 배열을 대조한다. 재현 검증에 사용한 환경은 Python 3.12.16, PyTorch 2.11.0+cu128, NumPy 2.5.5였고, 어댑터 학습은 CPU 스레드 4개로 실행했다.</p>
+<details><summary>재학습과 저장 가중치 비교 명령</summary><pre><code>$python = '.\models\followup-runtime\Scripts\python.exe'
+$audit = '.\models\fine-tuning-audit'
+New-Item -ItemType Directory -Path $audit -ErrorAction Stop | Out-Null
+Copy-Item -LiteralPath '.\evaluation\runs\research-redesign-v2\benchmark.json' -Destination (Join-Path $audit 'benchmark.json')
+&amp; $python -B -X utf8 -m evaluation.espresso_study.redesign train --run $audit --cache $audit --model (Join-Path $audit 'lecture-evidence-v1.npz')
+if ($LASTEXITCODE -ne 0) { throw 'Training failed' }
+
+@'
+import numpy as np
+from pathlib import Path
+
+root = Path(&quot;models&quot;)
+keys = (&quot;query_down&quot;, &quot;query_up&quot;, &quot;passage_down&quot;, &quot;passage_up&quot;)
+for filename in (&quot;lecture-evidence-v1.npz&quot;, &quot;lecture-evidence-v1-rgl.npz&quot;):
+    with np.load(root / filename) as saved, np.load(root / &quot;fine-tuning-audit&quot; / filename) as replay:
+        assert all(np.array_equal(saved[key], replay[key]) for key in keys)
+        print(filename, &quot;four weight arrays match&quot;)
+'@ | &amp; $python -B -X utf8 -</code></pre></details>
+<details><summary>학습 입력·코드·모델 파일의 SHA-256</summary><div class="table"><table class="hashes"><thead><tr><th scope="col">파일</th><th scope="col">SHA-256</th></tr></thead><tbody><tr><td><a href="../../../models/espresso-remeasurement-v1/embeddings.npz">models/espresso-remeasurement-v1/embeddings.npz</a></td><td><code>aa294566e7b17d286ac018a7b052f0c8b5b99d260801d90d873a0b3d1e1525e8</code></td></tr><tr><td><a href="../../../models/lecture-evidence-v1.npz">models/lecture-evidence-v1.npz</a></td><td><code>8d81e0ab836c95bc08be24bb60ab425e23794764bb9593c23da6a9dd4274e506</code></td></tr><tr><td><a href="../../../models/lecture-evidence-v1-rgl.npz">models/lecture-evidence-v1-rgl.npz</a></td><td><code>2c134e0c563ac807ee21ad94a50e568134aee20f513d82c25f57857fddbedf44</code></td></tr><tr><td><a href="../../../evaluation/runs/espresso-remeasurement-v1/benchmark.json">evaluation/runs/espresso-remeasurement-v1/benchmark.json</a></td><td><code>af269d3dc87c713b00c67968069ef361843126789dc6e78405104cdbc1aacbdd</code></td></tr><tr><td><a href="../../../evaluation/runs/espresso-remeasurement-v1/pseudo-labels.jsonl">evaluation/runs/espresso-remeasurement-v1/pseudo-labels.jsonl</a></td><td><code>a2d3ac8acdc87a6de9d2cabe71b76a196399da7fdae246fbd280970d1d2ba4b4</code></td></tr><tr><td><a href="../../../evaluation/runs/research-redesign-v2/benchmark.json">evaluation/runs/research-redesign-v2/benchmark.json</a></td><td><code>9467939a1d36db4a4236e973000030f549c69aa39e8eed16f295d713ba1b2209</code></td></tr><tr><td><a href="../../../evaluation/runs/research-redesign-v2/metrics.json">evaluation/runs/research-redesign-v2/metrics.json</a></td><td><code>3b05fb22e540491aa0edcb2e81e338159a891b2d4336e1d8d8cc8a68dba086a6</code></td></tr><tr><td><a href="../../../evaluation/runs/research-redesign-v2/traces.jsonl">evaluation/runs/research-redesign-v2/traces.jsonl</a></td><td><code>4bb300117f52158ab9eeb929b2b8933b383395586d9568033b8ad012e919718c</code></td></tr><tr><td><a href="../../../data/cleaned_data.csv">data/cleaned_data.csv</a></td><td><code>9b332467cc78c53f362512e4518c6b6ace26019eb100b6e7bd543e8ede330789</code></td></tr><tr><td><a href="../../../evaluation/espresso_study/training.py">evaluation/espresso_study/training.py</a></td><td><code>1250217016631618e44903fca4a0ce2e6bd47f5a13d8962ae7977c447a64cacc</code></td></tr><tr><td><a href="../../../evaluation/espresso_study/redesign.py">evaluation/espresso_study/redesign.py</a></td><td><code>0936bcb511e5c14d8e5d4a4ac04c6a3a8259e6eed0502c78ad225a68efbc3582</code></td></tr><tr><td><a href="../../../utils/evidence_rag.py">utils/evidence_rag.py</a></td><td><code>b0a213c9259a9746ee4690f099fa3a600f3565ee97b66cd426b2ff33e8e49774</code></td></tr></tbody></table></div></details>
+</section>
+<section>
+<h2>발표에서 설명할 문장</h2>
+<blockquote><p>“고정된 Snowflake 임베딩 위에 질문과 문단을 위한 저차원 잔차 어댑터를 각각 학습했습니다. CSV에서 확인한 정답 문단의 유사도가 오답 후보보다 높아지도록 대조 학습을 적용했고, 학습된 가중치를 실제 검색 순위 계산에 연결했습니다. 같은 조건에서 RGL도 구현해 비교했고, 이 평가에서 Recall@10이 높았던 CL 모델을 재설계 챗봇에 적용했습니다.”</p></blockquote>
+</section>
+</main>
+</body>
+</html>
